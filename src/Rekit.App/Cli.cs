@@ -15,7 +15,7 @@ public static partial class Cli
     private static partial bool AttachConsole(int processId);
 
     private const string Help = """
-Rekit 0.2
+Rekit 0.5
 
 Usage:
   Rekit.exe                              open the capture window (or the restore window when run from a bundle)

@@ -3,27 +3,50 @@
 (Called "Rebuild" in the original spec.)
 
 A Windows 11 reinstall assistant. Before you wipe a PC, Rekit takes stock of what's on it and writes a
-bundle you can rebuild from. Later milestones restore that bundle onto the fresh install.
+bundle you can rebuild from, then restores that bundle onto the fresh install.
 
 Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`.
 
-## Status: M1, read-only inventory
+## Status: M1 to M5 built, waiting on a VM test
 
-M1 only reads. It changes nothing on the PC. The only files it writes are winget's export (into a temp
-folder) and the bundle in the folder you choose.
-
-What it scans:
-
-| Area | Source |
+| Milestone | What it does |
 | --- | --- |
-| Installed apps | `winget export`, `winget list`, registry uninstall keys (HKLM, HKLM WOW6432Node, HKCU) |
-| Store apps | winget's msstore source plus `Get-AppxPackage` (inbox Microsoft apps start unticked) |
-| Portable apps | folders you pick; each subfolder holding an exe is one app |
-| Runtimes | VC++, .NET, DirectX and friends, tagged so restore installs them first |
-| Game libraries | Steam `libraryfolders.vdf` and app manifests, Epic manifests, GOG registry, EA / Battle.net / Ubisoft uninstall entries, Xbox `.GamingRoot` |
-| Drivers | third-party (`oem*.inf`) drivers, listed only |
-| User folders | Desktop, Documents, Pictures, Videos, Music, Downloads: size and location. Skipped when not on the OS drive or inside OneDrive. Downloads is opt-in |
-| Config folders | the recipe suggester (below) |
+| M1 | Read-only inventory: apps, Store apps, portable apps, runtimes, game libraries, drivers, user folders, config folders |
+| M2 | Bundle build and a resumable restore engine (winget, Store) that survives reboots |
+| M3 | Recipe installers (hash-checked), portable apps, app configs with path rewriting, user folders |
+| M4 | Windows settings, NVIDIA Control Panel 3D settings, driver export, game library re-linking, known folders |
+| M5 | Checklist, autounattend.xml, Windows disk identification, bundle verify |
+
+Testing in a VM: see [docs/VM-TEST.md](docs/VM-TEST.md).
+
+### Safety rules
+
+- Capture only reads the PC. Everything it writes goes into the bundle folder.
+- Restore backs up any file it replaces as `<name>.rekit-bak`.
+- Every registry, power plan, known folder and NVIDIA change is logged with its earlier value in
+  `restore\changes.json`. `--revert-settings` undoes them, newest first.
+- **Dry run** writes `restore\plan.md` and changes nothing.
+- Recipe installers are checked against their pinned SHA-256 after download and again before running.
+
+### NVIDIA Control Panel settings
+
+Rekit reads, through NVIDIA's own API (NvAPI DRS), every "Manage 3D settings" value you changed from the
+driver default: the Global Settings tab and each program's settings, plus programs you added and profiles
+you created. On the new install it waits until the NVIDIA driver is there, backs up the new driver's
+settings, then writes your values one by one. It never copies the old driver's database file over a newer
+driver. The bundle also keeps a Profile Inspector `.nip` file and a full database backup as fallbacks.
+
+Pages outside "Manage 3D settings" (resolution, colour depth and range, vibrance, scaling, G-SYNC tick box,
+Surround, PhysX) aren't in that database; they go on the checklist.
+
+### Windows settings carried over
+
+Dark mode, transparency, accent colour on taskbar, file extensions, hidden files, Explorer's start page,
+compact view, taskbar alignment, Task View and search buttons, clock seconds, End task, Start layout and
+recommendations, mouse acceleration and speed, key repeat, Num Lock at startup, Sticky Keys shortcut,
+clipboard history, Game Mode, Game Bar, background recording, hardware-accelerated GPU scheduling, Fast
+Startup and the power plan (including custom and Ultimate Performance). Default apps, display layout, HDR,
+pins, wallpaper and sound devices go on the checklist instead.
 
 ### Tiers
 
@@ -54,31 +77,49 @@ Inspector, CapFrameX, RuneLite.
 
 ## Running it
 
-Run `Rekit.exe` as yourself (it doesn't need admin for M1).
+**Before the wipe:** run `Rekit.exe`, pick the bundle folder (it defaults to `RekitBundle` on your first
+non-OS drive), add portable folders if you have any, press **Scan**, review the tabs, then **Save bundle**.
+It builds the whole bundle and opens `checklist.html`. One admin prompt appears for the driver export.
+Work through the checklist, including `Rekit.exe --verify --bundle <dir>`.
 
-**Window:** pick the bundle folder (it defaults to `RekitBundle` on your first non-OS drive), add portable
-folders if you have any, press **Scan**, review the tabs, then **Save bundle**. The report opens when it's saved.
+**After the reinstall:** run `Rekit.exe` from the bundle folder (or let autounattend.xml start it), check
+the plan with **Dry run**, then **Start**. It asks for admin once, restarts when needed and carries on
+after you sign in. `restore\report.html` lists anything left for you.
 
 **Command line:**
 
 ```
-Rekit.exe --scan --out D:\RekitBundle
-Rekit.exe --scan --out D:\RekitBundle --portable D:\Tools --no-search
+Rekit.exe --build --out D:\RekitBundle          scan and build the bundle without the review step
+Rekit.exe --restore --bundle D:\RekitBundle --dry-run
+Rekit.exe --restore --bundle D:\RekitBundle
+Rekit.exe --verify --bundle D:\RekitBundle
+Rekit.exe --nvidia-diff --bundle D:\RekitBundle
+Rekit.exe --revert-settings --bundle D:\RekitBundle
 Rekit.exe --help
 ```
-
-The command line runs the same scan without the review step. Open the window afterwards to confirm matches.
 
 ## Bundle layout
 
 ```
 RekitBundle\
-  manifest.json          machine-readable inventory (schema 1)
-  report.md, report.html readable report with the manual-install checklist
+  Rekit.exe              the tool itself, so the bundle is all you need
+  manifest.json          inventory and what the build bundled (schema 2)
+  checklist.html/.md     read before you wipe
+  autounattend.xml       optional: copy to the root of the Windows install USB
+  hashes.json            SHA-256 of every bundled file, for --verify
+  report.md, report.html inventory report
   matches.json           matches you confirmed or fixed
   winget\apps.json       raw winget export
   recipes\suggested\     config folders you ticked, as recipes
-  logs\                  scan log
+  installers\<id>\       Tier C installers (hash-checked); _manual\ holds Tier D installers from Downloads
+  portable\<id>\         portable app folders
+  configs\<id>\          app config files, registry exports and command output
+  userdata\<folder>\     Desktop, Documents, Pictures ... copies (robocopy)
+  settings\settings.json Windows settings and power plan
+  nvidia\               profiles.json (customised settings), customized.nip, full-database.nvdrs
+  drivers\              pnputil export of third-party drivers
+  restore\              state, plan, report, change log and backups written during restore
+  logs\                  build and restore logs
 ```
 
 Paths in the manifest use tokens (`%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%DOCUMENTS%`,
@@ -86,13 +127,16 @@ Paths in the manifest use tokens (`%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`
 
 ## Not yet checked on real Windows
 
-Everything below is covered by unit tests with fakes on Linux, but hasn't run against a real PC yet:
+Everything is covered by unit tests with fakes on Linux (135 tests). These parts haven't run against a real
+PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 
-- winget output parsing (export JSON, list and search tables, especially the `…` truncation and other languages)
-- registry reads and known-folder lookups
-- the PowerShell scripts for Store apps and drivers
-- the WPF window itself
-- EA, Battle.net and Ubisoft library detection (best effort from uninstall entries) and the Xbox `.GamingRoot` format
+- winget output parsing on a real machine (other languages, truncated names)
+- NvAPI calls on your driver (struct versions, admin for saving, creating profiles and adding programs)
+- Steam accepting the edited `libraryfolders.vdf`
+- re-pointing known folders, `powercfg` import and Ultimate Performance
+- the elevated driver export, pre-flight driver import, the resume task and de-elevated per-user installers
+- autounattend.xml in real setup (BypassNRO may not work on the newest builds)
+- both WPF windows
 - SmartScreen will warn about the unsigned exe the first time
 
 ## Building
@@ -111,6 +155,6 @@ The WPF project builds on Linux too (`EnableWindowsTargeting`), so CI can run wi
 | Rekit.Core | models, manifest, report, path tokens, name matching, I/O abstractions |
 | Rekit.Inventory | scanners, winget matching, Windows implementations, capture writer |
 | Rekit.Recipes | YAML recipe model, loader, matcher, starter recipes |
-| Rekit.Engine | restore engine (M2 onward; placeholder) |
+| Rekit.Engine | bundle build, restore engine and steps, NvAPI, checklist and autounattend |
 | Rekit.App | WPF window and command line |
 | Rekit.Tests | xUnit tests against fakes |
