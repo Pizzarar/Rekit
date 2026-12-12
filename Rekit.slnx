@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Rekit.App/Rekit.App.csproj" />
+    <Project Path="src/Rekit.Core/Rekit.Core.csproj" />
+    <Project Path="src/Rekit.Engine/Rekit.Engine.csproj" />
+    <Project Path="src/Rekit.Inventory/Rekit.Inventory.csproj" />
+    <Project Path="src/Rekit.Recipes/Rekit.Recipes.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Rekit.Tests/Rekit.Tests.csproj" />
+  </Folder>
+</Solution>

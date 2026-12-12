@@ -1,9 +1,11 @@
-# Rebuild
+# Rekit
 
-A Windows 11 reinstall assistant. Before you wipe a PC, Rebuild takes stock of what's on it and writes a
+(Called "Rebuild" in the original spec.)
+
+A Windows 11 reinstall assistant. Before you wipe a PC, Rekit takes stock of what's on it and writes a
 bundle you can rebuild from. Later milestones restore that bundle onto the fresh install.
 
-Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rebuild.exe`.
+Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`.
 
 ## Status: M1, read-only inventory
 
@@ -52,17 +54,17 @@ Inspector, CapFrameX, RuneLite.
 
 ## Running it
 
-Run `Rebuild.exe` as yourself (it doesn't need admin for M1).
+Run `Rekit.exe` as yourself (it doesn't need admin for M1).
 
-**Window:** pick the bundle folder (it defaults to `RebuildBundle` on your first non-OS drive), add portable
+**Window:** pick the bundle folder (it defaults to `RekitBundle` on your first non-OS drive), add portable
 folders if you have any, press **Scan**, review the tabs, then **Save bundle**. The report opens when it's saved.
 
 **Command line:**
 
 ```
-Rebuild.exe --scan --out D:\RebuildBundle
-Rebuild.exe --scan --out D:\RebuildBundle --portable D:\Tools --no-search
-Rebuild.exe --help
+Rekit.exe --scan --out D:\RekitBundle
+Rekit.exe --scan --out D:\RekitBundle --portable D:\Tools --no-search
+Rekit.exe --help
 ```
 
 The command line runs the same scan without the review step. Open the window afterwards to confirm matches.
@@ -70,7 +72,7 @@ The command line runs the same scan without the review step. Open the window aft
 ## Bundle layout
 
 ```
-RebuildBundle\
+RekitBundle\
   manifest.json          machine-readable inventory (schema 1)
   report.md, report.html readable report with the manual-install checklist
   matches.json           matches you confirmed or fixed
@@ -97,7 +99,7 @@ Everything below is covered by unit tests with fakes on Linux, but hasn't run ag
 
 ```
 dotnet test
-dotnet publish src/Rebuild.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
 
 The WPF project builds on Linux too (`EnableWindowsTargeting`), so CI can run without Windows.
@@ -106,9 +108,9 @@ The WPF project builds on Linux too (`EnableWindowsTargeting`), so CI can run wi
 
 | Project | Purpose |
 | --- | --- |
-| Rebuild.Core | models, manifest, report, path tokens, name matching, I/O abstractions |
-| Rebuild.Inventory | scanners, winget matching, Windows implementations, capture writer |
-| Rebuild.Recipes | YAML recipe model, loader, matcher, starter recipes |
-| Rebuild.Engine | restore engine (M2 onward; placeholder) |
-| Rebuild.App | WPF window and command line |
-| Rebuild.Tests | xUnit tests against fakes |
+| Rekit.Core | models, manifest, report, path tokens, name matching, I/O abstractions |
+| Rekit.Inventory | scanners, winget matching, Windows implementations, capture writer |
+| Rekit.Recipes | YAML recipe model, loader, matcher, starter recipes |
+| Rekit.Engine | restore engine (M2 onward; placeholder) |
+| Rekit.App | WPF window and command line |
+| Rekit.Tests | xUnit tests against fakes |

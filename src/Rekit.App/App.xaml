@@ -1,0 +1,11 @@
+<Application x:Class="Rekit.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Rekit.App"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <local:BytesConverter x:Key="Bytes" />
+    <local:DateConverter x:Key="Date" />
+    <BooleanToVisibilityConverter x:Key="BoolVis" />
+  </Application.Resources>
+</Application>
