@@ -43,10 +43,14 @@ public static class BundleBuilder
     }
 
     /// <summary>The standard parts, in build order.</summary>
-    public static List<IBundlePart> DefaultParts() => [new CopySelfPart(), .. Extra.Select(f => f())];
-
-    /// <summary>Parts added by later milestones.</summary>
-    public static readonly List<Func<IBundlePart>> Extra = new();
+    public static List<IBundlePart> DefaultParts() =>
+    [
+        new CopySelfPart(),
+        new Capture.InstallersPart(),
+        new Capture.PortablePart(),
+        new Capture.ConfigsPart(),
+        new Capture.UserFoldersPart(),
+    ];
 }
 
 /// <summary>Puts Rekit.exe in the bundle root so restore needs nothing but the bundle.</summary>

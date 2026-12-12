@@ -134,24 +134,7 @@ public sealed partial class WindowsPlatform : IPlatform
         return await _proc.RunAsync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script], timeout + TimeSpan.FromMinutes(2), ct);
     }
 
-    public static List<string> SplitArgs(string args)
-    {
-        var list = new List<string>();
-        var cur = new System.Text.StringBuilder();
-        var quoted = false;
-        foreach (var c in args)
-        {
-            if (c == '"') { quoted = !quoted; continue; }
-            if (char.IsWhiteSpace(c) && !quoted)
-            {
-                if (cur.Length > 0) { list.Add(cur.ToString()); cur.Clear(); }
-                continue;
-            }
-            cur.Append(c);
-        }
-        if (cur.Length > 0) list.Add(cur.ToString());
-        return list;
-    }
+    public static List<string> SplitArgs(string args) => WindowsArgs.Split(args);
 
     public async Task DownloadAsync(string url, string dest, CancellationToken ct)
     {

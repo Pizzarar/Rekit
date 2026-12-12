@@ -33,6 +33,8 @@ public sealed class TestRestore
     public RecipeSet Recipes { get; set; } = new();
     public List<string> Log { get; } = new();
     public HashSet<string> Installed { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public HashSet<string> RegKeys { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<string> Imported { get; } = new();
 
     public TestRestore()
     {
@@ -46,6 +48,19 @@ public sealed class TestRestore
     private ProcessResult? DefaultHandler(string file, string[] args)
     {
         if (Extra?.Invoke(file, args) is { } r) return r;
+        if (file == "robocopy.exe")
+        {
+            if (!Fs.DirectoryExists(args[0])) return new ProcessResult(16, "source missing", "", false);
+            var n = Fs.CopyTree(args[0], args[1]);
+            return new ProcessResult(n > 0 ? 1 : 0, "", "", false);
+        }
+        if (file == "reg.exe" && args[0] == "export")
+        {
+            if (!RegKeys.Contains(args[1])) return new ProcessResult(1, "", "ERROR: The system was unable to find the specified registry key", false);
+            Fs.WriteAllBytes(args[2], [0xFF, 0xFE, .. System.Text.Encoding.Unicode.GetBytes("Windows Registry Editor Version 5.00\r\n\r\n[" + args[1] + "]\r\n\"Path\"=\"C:\\\\Users\\\\aub\\\\x\"\r\n")]);
+            return Ok("");
+        }
+        if (file == "reg.exe" && args[0] == "import") { Imported.Add(args[1]); return Ok(""); }
         if (file == "winget")
         {
             if (args[0] == "--version") return Ok("v1.9.25200");
