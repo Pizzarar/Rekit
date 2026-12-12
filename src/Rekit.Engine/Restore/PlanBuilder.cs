@@ -22,6 +22,12 @@ public static class PlanBuilder
             steps.AddRange(b.Configs.Where(c => c.Skipped is null).Select(c => new ConfigStep(c)));
         }
 
+        steps.AddRange(m.UserFolders.Where(KnownFolderStep.Applies).Select(f => new KnownFolderStep(f)));
+        if (b?.SettingsFile is not null) steps.Add(new SettingsStep());
+        if (b?.NvidiaFile is not null) steps.Add(new NvidiaStep());
+        foreach (var lib in m.Libraries)
+            steps.Add(lib.Launcher == "steam" ? new SteamLibraryStep(lib) : new LauncherGuideStep(lib));
+
         foreach (var extra in Extra) steps.AddRange(extra(ctx));
         return steps;
     }

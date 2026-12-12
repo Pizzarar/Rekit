@@ -22,6 +22,8 @@ public sealed class BundleOptions
     public long ManualInstallerBudget { get; set; } = 2L * 1024 * 1024 * 1024;
     /// <summary>The running Rekit.exe, copied into the bundle so restore works from the bundle alone.</summary>
     public string? SelfExe { get; set; }
+    /// <summary>Runs "pnputil /export-driver" elevated when the build itself isn't (the app relaunches itself with runas). Returns the exit code.</summary>
+    public Func<string, CancellationToken, Task<int>>? ExportDriversElevated { get; set; }
 }
 
 /// <summary>What a bundle part reads and writes. Capture only writes into the bundle folder.</summary>

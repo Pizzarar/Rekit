@@ -50,6 +50,9 @@ public static class BundleBuilder
         new Capture.PortablePart(),
         new Capture.ConfigsPart(),
         new Capture.UserFoldersPart(),
+        new Capture.SettingsPart(),
+        new Capture.NvidiaPart(),
+        new Capture.DriversPart(),
     ];
 }
 

@@ -19,7 +19,7 @@ public static class AppServices
     public static INvidiaDrs Nvidia() => NvidiaFactory();
 
     /// <summary>Replaced in M4 with the NvAPI-backed implementation.</summary>
-    public static Func<INvidiaDrs> NvidiaFactory { get; set; } = () => new NoNvidia();
+    public static Func<INvidiaDrs> NvidiaFactory { get; set; } = () => OperatingSystem.IsWindows() ? new Rekit.Engine.Nvidia.NvidiaDrs() : new NoNvidia();
 
     public static RecipeSet Recipes(string bundleRoot) =>
         RecipeLoader.LoadAll(new WindowsFileSystem(), [Path.Combine(bundleRoot, "recipes")]);
@@ -36,6 +36,7 @@ public static class AppServices
         var reg = new WindowsRegistryReader();
         var proc = new ProcessRunner();
         opt.SelfExe ??= SelfExe;
+        if (SelfExe is not null) opt.ExportDriversElevated ??= ExportDriversElevatedAsync;
         return new BundleContext
         {
             Bundle = new BundleLayout(bundleRoot),
@@ -104,6 +105,25 @@ public static class AppServices
         catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) // user cancelled UAC
         {
             return false;
+        }
+    }
+
+    /// <summary>Runs "Rekit.exe --export-drivers dir" as admin (one UAC prompt) and waits. 1223 when the user says no.</summary>
+    public static async Task<int> ExportDriversElevatedAsync(string dir, CancellationToken ct)
+    {
+        var psi = new ProcessStartInfo(SelfExe!) { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
+        psi.ArgumentList.Add("--export-drivers");
+        psi.ArgumentList.Add(dir);
+        try
+        {
+            using var p = Process.Start(psi);
+            if (p is null) return -1;
+            await p.WaitForExitAsync(ct);
+            return p.ExitCode;
+        }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            return 1223;
         }
     }
 
