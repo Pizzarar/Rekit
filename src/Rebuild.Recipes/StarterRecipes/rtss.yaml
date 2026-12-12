@@ -1,0 +1,10 @@
+id: rtss
+name: RivaTuner Statistics Server
+match: { wingetId: Guru3D.RTSS, displayName: "RivaTuner Statistics Server*" }
+capture:
+  files:
+    - path: "%ProgramFiles(x86)%\\RivaTuner Statistics Server\\Profiles"
+restore:
+  requiresAppClosed: [RTSS.exe]
+  pathRewrite: true
+exclude: ["*.log"]

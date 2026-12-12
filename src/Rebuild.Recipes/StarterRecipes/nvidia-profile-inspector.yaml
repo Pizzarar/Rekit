@@ -1,0 +1,9 @@
+id: nvidia-profile-inspector
+name: NVIDIA driver profile settings
+# The driver itself installs fresh from NVIDIA (spec §8). This recipe only carries customized profiles.
+# M3: export customized profiles to a .nip with NVIDIA Profile Inspector; confirm its command-line switch on your copy before enabling.
+match: { displayName: "NVIDIA Graphics Driver*", publisher: "NVIDIA*" }
+capture:
+  files: []
+restore:
+  pathRewrite: false

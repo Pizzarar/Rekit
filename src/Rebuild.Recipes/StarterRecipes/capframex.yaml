@@ -1,0 +1,14 @@
+id: capframex
+name: CapFrameX
+# Paths to confirm on your PC during capture (spec §6).
+match: { wingetId: CXWorld.CapFrameX, displayName: "CapFrameX*" }
+capture:
+  files:
+    - path: "%APPDATA%\\CapFrameX"
+      optional: true
+    - path: "%DOCUMENTS%\\CapFrameX\\Configuration"
+      optional: true
+restore:
+  requiresAppClosed: [CapFrameX.exe]
+  pathRewrite: true
+exclude: ["*.log", "Logs"]

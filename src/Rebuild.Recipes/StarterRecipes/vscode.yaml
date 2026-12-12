@@ -1,0 +1,19 @@
+id: vscode
+name: Visual Studio Code
+match: { wingetId: Microsoft.VisualStudioCode, displayName: "Microsoft Visual Studio Code*" }
+capture:
+  files:
+    - path: "%APPDATA%\\Code\\User\\settings.json"
+    - path: "%APPDATA%\\Code\\User\\keybindings.json"
+      optional: true
+    - path: "%APPDATA%\\Code\\User\\snippets"
+      optional: true
+  commands:
+    - run: "code --list-extensions"
+      output: extensions.txt
+restore:
+  requiresAppClosed: [Code.exe]
+  pathRewrite: true
+  commands:
+    - run: "code --install-extension {line} --force"   # once per line of extensions.txt
+exclude: ["*.log", "*cache*", "workspaceStorage", "globalStorage"]

@@ -1,0 +1,10 @@
+id: runelite
+name: RuneLite
+match: { wingetId: RuneLite.RuneLite, displayName: "RuneLite*", pathExists: "%USERPROFILE%\\.runelite" }
+capture:
+  files:
+    - path: "%USERPROFILE%\\.runelite"
+restore:
+  requiresAppClosed: [RuneLite.exe]
+  pathRewrite: true
+exclude: ["cache", "logs", "repository2", "*.log"]

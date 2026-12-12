@@ -1,0 +1,11 @@
+id: msi-afterburner
+name: MSI Afterburner
+match: { wingetId: Guru3D.Afterburner, displayName: "MSI Afterburner*" }
+capture:
+  files:
+    - path: "%ProgramFiles(x86)%\\MSI Afterburner\\Profiles"
+restore:
+  requiresAppClosed: [MSIAfterburner.exe]
+  requiresFirstRun: false
+  pathRewrite: true
+exclude: ["*.log", "*cache*"]

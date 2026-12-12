@@ -1,0 +1,11 @@
+id: powershell
+name: PowerShell profiles
+match: { wingetId: Microsoft.PowerShell, pathExists: "%DOCUMENTS%\\WindowsPowerShell" }
+capture:
+  files:
+    - path: "%DOCUMENTS%\\PowerShell\\Microsoft.PowerShell_profile.ps1"
+      optional: true
+    - path: "%DOCUMENTS%\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1"
+      optional: true
+restore:
+  pathRewrite: true
