@@ -46,6 +46,7 @@ public static class BundleBuilder
     public static List<IBundlePart> DefaultParts() =>
     [
         new CopySelfPart(),
+        new Capture.OsDiskPart(),
         new Capture.InstallersPart(),
         new Capture.PortablePart(),
         new Capture.ConfigsPart(),
@@ -53,6 +54,9 @@ public static class BundleBuilder
         new Capture.SettingsPart(),
         new Capture.NvidiaPart(),
         new Capture.DriversPart(),
+        new Capture.AutounattendPart(),
+        new Capture.ChecklistPart(),
+        new Capture.IndexPart(),
     ];
 }
 

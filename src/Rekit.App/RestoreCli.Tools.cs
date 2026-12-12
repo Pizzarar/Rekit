@@ -53,13 +53,33 @@ public static partial class RestoreCli
         return r.Started ? r.ExitCode : -1;
     }
 
-    public static int Checklist(string[] args) => NotYet().Result;
-    public static int Autounattend(string[] args) => NotYet().Result;
-    public static int Verify(string[] args) => NotYet().Result;
-
-    private static Task<int> NotYet()
+    public static int Checklist(string[] args)
     {
-        Console.Error.WriteLine("Not in this build yet.");
-        return Task.FromResult(2);
+        var ctx = AppServices.RestoreContext(Bundle(args), true, _ => { });
+        ChecklistPart.Write(ctx.Fs, ctx.Manifest, ctx.Bundle);
+        Console.WriteLine("Wrote " + ctx.Bundle.ChecklistHtml);
+        return 0;
+    }
+
+    public static int Autounattend(string[] args)
+    {
+        var bundle = Bundle(args);
+        var opt = BuildOptions(args);
+        var ctx = AppServices.BundleContext(bundle, opt, _ => { });
+        new AutounattendPart().RunAsync(ctx, default).GetAwaiter().GetResult();
+        File.WriteAllText(ctx.Bundle.Manifest, Rekit.Core.Manifest.ManifestSerializer.Serialize(ctx.Manifest));
+        Console.WriteLine("Wrote " + ctx.Bundle.Autounattend + ". Copy it to the root of your Windows install USB stick.");
+        return 0;
+    }
+
+    public static int Verify(string[] args)
+    {
+        var ctx = AppServices.RestoreContext(Bundle(args), true, _ => { });
+        Console.WriteLine("Reading every file in the bundle back; this can take a while...");
+        var r = Rekit.Engine.Docs.BundleVerifier.Verify(ctx.Fs, ctx.Bundle, ctx.Manifest);
+        if (r.Ok) { Console.WriteLine($"Bundle OK: {r.Checked} file(s) checked."); return 0; }
+        Console.WriteLine($"{r.Problems.Count} problem(s):");
+        foreach (var p in r.Problems) Console.WriteLine("  " + p);
+        return 1;
     }
 }

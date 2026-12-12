@@ -37,6 +37,8 @@ public static class AppServices
         var proc = new ProcessRunner();
         opt.SelfExe ??= SelfExe;
         if (SelfExe is not null) opt.ExportDriversElevated ??= ExportDriversElevatedAsync;
+        opt.Locale ??= System.Globalization.CultureInfo.CurrentCulture.Name is { Length: > 0 } c ? c : null;
+        opt.TimeZone ??= TimeZoneInfo.Local.Id;
         return new BundleContext
         {
             Bundle = new BundleLayout(bundleRoot),

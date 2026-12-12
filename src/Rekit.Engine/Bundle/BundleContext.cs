@@ -18,6 +18,10 @@ public sealed class BundleOptions
     public bool WriteAutounattend { get; set; } = true;
     /// <summary>Adds the BypassNRO line to autounattend.xml so setup lets you make a local account offline.</summary>
     public bool BypassNro { get; set; }
+    /// <summary>Windows locale for autounattend.xml, e.g. en-US. Null leaves the language pages in setup.</summary>
+    public string? Locale { get; set; }
+    /// <summary>Windows time zone id for autounattend.xml, e.g. "Eastern Standard Time".</summary>
+    public string? TimeZone { get; set; }
     /// <summary>Tier D installers from Downloads are copied while their total stays under this.</summary>
     public long ManualInstallerBudget { get; set; } = 2L * 1024 * 1024 * 1024;
     /// <summary>The running Rekit.exe, copied into the bundle so restore works from the bundle alone.</summary>

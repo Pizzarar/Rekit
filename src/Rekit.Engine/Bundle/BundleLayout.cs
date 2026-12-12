@@ -15,6 +15,7 @@ public sealed class BundleLayout
     public string ChecklistHtml => Path("checklist.html");
     public string Autounattend => Path("autounattend.xml");
     public string Drivers => Path("drivers");
+    public string Hashes => Path("hashes.json");
     public string Logs => Path("logs");
     public string RestoreDir => Path("restore");
     public string ChangeLog => Path(@"restore\changes.json");
