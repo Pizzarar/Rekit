@@ -1,0 +1,176 @@
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Rekit.Engine.Restore;
+
+namespace Rekit.App.ViewModels;
+
+public sealed partial class StepRow : ObservableObject
+{
+    public string Id { get; init; } = "";
+    public string Phase { get; init; } = "";
+    public string Title { get; init; } = "";
+    [ObservableProperty] private string _status = "";
+    [ObservableProperty] private string? _message;
+    [ObservableProperty] private string? _link;
+}
+
+public sealed partial class RestoreViewModel : ObservableObject
+{
+    private readonly string _bundle;
+    private CancellationTokenSource? _cts;
+
+    public RestoreViewModel(string bundleRoot)
+    {
+        _bundle = bundleRoot;
+        try
+        {
+            var m = AppServices.LoadManifest(bundleRoot);
+            Header = $"Bundle from {m.Machine.Name} ({m.Machine.User}), captured {m.CapturedAt.ToLocalTime():g}. {m.Apps.Count} apps.";
+            Load();
+        }
+        catch (Exception ex)
+        {
+            Header = "Couldn't read the bundle: " + ex.Message;
+        }
+        Status = AppServices.IsElevated
+            ? "Read the checklist first if you haven't, then press Start. You can stop at any point; Start picks up where it left off."
+            : "Not running as admin. Press Start and Windows will ask once for permission.";
+    }
+
+    public string BundleRoot => _bundle;
+    public ObservableCollection<StepRow> Steps { get; } = new();
+    public ObservableCollection<string> Log { get; } = new();
+    [ObservableProperty] private string _header = "";
+    [ObservableProperty] private string _status = "";
+    [ObservableProperty] private string _counts = "";
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartCommand), nameof(RetryFailedCommand), nameof(StopCommand), nameof(DryRunCommand))]
+    [NotifyPropertyChangedFor(nameof(NotBusy))]
+    private bool _busy;
+    public bool NotBusy => !Busy;
+
+    private RestoreEngine NewEngine(bool dryRun, Action<string> log)
+    {
+        var ctx = AppServices.RestoreContext(_bundle, dryRun, log);
+        return new RestoreEngine(ctx, PlanBuilder.Build(ctx));
+    }
+
+    private void Load()
+    {
+        var e = NewEngine(true, _ => { });
+        Steps.Clear();
+        foreach (var s in e.State.Steps)
+            Steps.Add(new StepRow { Id = s.Id, Phase = s.Phase, Title = s.Title, Status = RestoreReport.Label(s.Status), Message = s.Message, Link = s.Link });
+        UpdateCounts();
+    }
+
+    private void UpdateCounts()
+    {
+        int C(string l) => Steps.Count(s => s.Status == l);
+        Counts = $"{C("done")} done · {C("already in place")} already in place · {C("failed")} failed · {C("needs you")} need you · {C("waiting")} waiting · {C("not run yet")} to go";
+    }
+
+    private void OnStep(StepState s) => Application.Current.Dispatcher.BeginInvoke(() =>
+    {
+        var row = Steps.FirstOrDefault(r => r.Id == s.Id);
+        if (row is null) return;
+        row.Status = s.Status == StepStatus.Running ? "running…" : RestoreReport.Label(s.Status);
+        row.Message = s.Message;
+        row.Link = s.Link;
+        UpdateCounts();
+    });
+
+    private void AddLog(string line) => Application.Current.Dispatcher.BeginInvoke(() =>
+    {
+        Log.Add(line);
+        if (Log.Count > 2000) Log.RemoveAt(0);
+    });
+
+    private bool CanRun() => !Busy;
+
+    [RelayCommand(CanExecute = nameof(CanRun))]
+    private Task Start() => Run(retryFailed: false);
+
+    [RelayCommand(CanExecute = nameof(CanRun))]
+    private Task RetryFailed() => Run(retryFailed: true);
+
+    public async Task Run(bool retryFailed)
+    {
+        if (!AppServices.IsElevated)
+        {
+            if (AppServices.Relaunch(["--restore-ui", "--bundle", _bundle, "--start"], elevated: true))
+            {
+                Application.Current.Shutdown();
+                return;
+            }
+            Status = "Windows didn't grant admin rights; running without them. Machine-wide installers will ask one by one.";
+        }
+
+        Busy = true;
+        _cts = new CancellationTokenSource();
+        var log = AppServices.FileLog(Path.Combine(_bundle, "logs", "restore.log"), AddLog);
+        try
+        {
+            var engine = NewEngine(false, log);
+            engine.StepChanged += OnStep;
+            Status = "Restoring. Leave this window open; if Windows restarts, Rekit opens again after you sign in.";
+            var r = await Task.Run(() => engine.RunAsync(new RestoreRunOptions
+            {
+                RetryFailed = retryFailed,
+                ResumeExe = AppServices.SelfExe,
+                ResumeArgs = AppServices.ResumeArgs(_bundle),
+            }, _cts.Token));
+            Status = r.RebootNeeded
+                ? "Windows needs a restart to finish. Restart now; Rekit carries on after you sign in."
+                : r.Deferred > 0
+                    ? $"{r.Deferred} step(s) are waiting (usually the NVIDIA driver). Install it, restart, and Rekit tries again at sign-in."
+                    : $"Finished: {r.Done} done, {r.Skipped} already in place, {r.Failed} failed, {r.NeedsUser} need you. Open the report for what's left.";
+            if (!r.RebootNeeded) AppServices.Open(Path.Combine(_bundle, "restore", "report.html"));
+        }
+        catch (OperationCanceledException)
+        {
+            Status = "Stopped. Press Start to carry on from here.";
+        }
+        catch (Exception ex)
+        {
+            Status = "Restore stopped with an error: " + ex.Message;
+            log("ERROR " + ex);
+        }
+        finally
+        {
+            Busy = false;
+            Load();
+        }
+    }
+
+    private bool CanStop() => Busy;
+
+    [RelayCommand(CanExecute = nameof(CanStop))]
+    private void Stop() => _cts?.Cancel();
+
+    [RelayCommand(CanExecute = nameof(CanRun))]
+    private void DryRun()
+    {
+        var plan = NewEngine(true, _ => { }).DescribePlan();
+        var f = Path.Combine(_bundle, "restore", "plan.md");
+        Directory.CreateDirectory(Path.GetDirectoryName(f)!);
+        File.WriteAllText(f, plan);
+        AppServices.Open(f);
+        Status = "Wrote the plan to restore\\plan.md. Nothing was changed.";
+    }
+
+    [RelayCommand]
+    private void OpenChecklist() => AppServices.Open(Path.Combine(_bundle, "checklist.html"));
+
+    [RelayCommand]
+    private void OpenReport() => AppServices.Open(Path.Combine(_bundle, "restore", "report.html"));
+
+    [RelayCommand]
+    private void OpenLink(string? link)
+    {
+        if (!string.IsNullOrWhiteSpace(link)) AppServices.Open(link);
+    }
+}

@@ -17,7 +17,12 @@ public partial class App : Application
         }
 
         DispatcherUnhandledException += OnUnhandled;
-        var w = new MainWindow();
+        Window w;
+        var bundle = Cli.RestoreBundle(e.Args);
+        if (bundle is not null)
+            w = new RestoreWindow(bundle, autoStart: e.Args.Contains("--start") || e.Args.Contains("--resume"));
+        else
+            w = new MainWindow();
         MainWindow = w;
         w.Show();
     }

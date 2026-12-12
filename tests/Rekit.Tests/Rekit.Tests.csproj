@@ -13,5 +13,6 @@
     <ProjectReference Include="..\..\src\Rekit.Core\Rekit.Core.csproj" />
     <ProjectReference Include="..\..\src\Rekit.Inventory\Rekit.Inventory.csproj" />
     <ProjectReference Include="..\..\src\Rekit.Recipes\Rekit.Recipes.csproj" />
+    <ProjectReference Include="..\..\src\Rekit.Engine\Rekit.Engine.csproj" />
   </ItemGroup>
 </Project>

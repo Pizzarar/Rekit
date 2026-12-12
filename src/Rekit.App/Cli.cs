@@ -15,13 +15,24 @@ public static partial class Cli
     private static partial bool AttachConsole(int processId);
 
     private const string Help = """
-Rekit 0.1 (M1: read-only inventory)
+Rekit 0.2
 
 Usage:
-  Rekit.exe                         open the window
-  Rekit.exe --scan --out <dir> [options]
+  Rekit.exe                              open the capture window (or the restore window when run from a bundle)
+  Rekit.exe --scan  --out <dir> [scan options]    inventory only (writes manifest.json and the report)
+  Rekit.exe --build --out <dir> [scan options] [build options]
+                                          inventory plus the full bundle (installers, configs, user folders,
+                                          drivers, settings, NVIDIA profiles, checklist, autounattend.xml)
+  Rekit.exe --restore --bundle <dir> [--dry-run] [--retry-failed]
+                                          restore on the new install, in this console
+  Rekit.exe --restore-ui --bundle <dir> [--start]  restore window
+  Rekit.exe --revert-settings --bundle <dir>       undo every Windows/NVIDIA setting Rekit changed
+  Rekit.exe --checklist --bundle <dir>             rewrite checklist.html
+  Rekit.exe --autounattend --bundle <dir> [--bypass-nro]  rewrite autounattend.xml
+  Rekit.exe --verify --bundle <dir>                check every file in the bundle against its recorded hash
+  Rekit.exe --nvidia-diff --bundle <dir>           compare the bundle's NVIDIA settings with the driver's now
 
-Options:
+Scan options:
   --out <dir>            bundle folder to write (default: <first non-OS drive>\RekitBundle)
   --portable <dir>       a folder of portable apps; repeat for more
   --recipes <dir>        extra recipe folder; repeat for more (<out>\recipes is always read)
@@ -32,12 +43,33 @@ Options:
   --no-configs           skip the config folder suggestions
   --quick                don't measure user folder sizes
 
-Writes manifest.json, report.md, report.html, winget\apps.json, matches.json,
-recipes\suggested\*.yaml and logs\ into the bundle folder. Nothing else on the PC is changed.
+Build options:
+  --no-installers --no-portable --no-configs-copy --no-userdata --no-driver-export
+  --no-settings --no-nvidia --no-autounattend --bypass-nro
+
+Capture only reads the PC and writes into the bundle folder. Restore logs every registry change with its
+earlier value (restore\changes.json) and backs up any file it replaces as <name>.rekit-bak.
 """;
 
-    public static bool IsCli(string[] args) =>
-        args.Any(a => a is "--scan" or "--help" or "-h" or "/?");
+    private static readonly string[] Commands = ["--scan", "--build", "--restore", "--revert-settings", "--checklist", "--autounattend", "--verify", "--nvidia-diff", "--export-drivers", "--help", "-h", "/?"];
+
+    public static bool IsCli(string[] args) => args.Any(a => Commands.Contains(a));
+
+    /// <summary>The bundle to open in the restore window, or null for the capture window.</summary>
+    public static string? RestoreBundle(string[] args)
+    {
+        if (args.Contains("--restore-ui")) return BundleArg(args) ?? ExeDir();
+        if (args.Length == 0 && ExeDir() is { } d && File.Exists(Path.Combine(d, "manifest.json"))) return d;
+        return null;
+    }
+
+    private static string? ExeDir() => AppServices.SelfExe is { } e ? Path.GetDirectoryName(e) : null;
+
+    public static string? BundleArg(string[] args)
+    {
+        var i = Array.IndexOf(args, "--bundle");
+        return i >= 0 && i + 1 < args.Length ? Path.GetFullPath(args[i + 1]) : null;
+    }
 
     public static async Task<int> RunAsync(string[] args)
     {
@@ -48,6 +80,23 @@ recipes\suggested\*.yaml and logs\ into the bundle folder. Nothing else on the P
             Console.WriteLine(Help);
             return 0;
         }
+        try
+        {
+            if (args.Contains("--restore")) return await RestoreCli.RestoreAsync(args);
+            if (args.Contains("--revert-settings")) return await RestoreCli.RevertAsync(args);
+            if (args.Contains("--checklist")) return RestoreCli.Checklist(args);
+            if (args.Contains("--autounattend")) return RestoreCli.Autounattend(args);
+            if (args.Contains("--verify")) return RestoreCli.Verify(args);
+            if (args.Contains("--nvidia-diff")) return RestoreCli.NvidiaDiff(args);
+            if (args.Contains("--export-drivers")) return await RestoreCli.ExportDriversAsync(args);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine(ex.Message);
+            return 1;
+        }
+        var build = args.Contains("--build");
+        var bopt = RestoreCli.BuildOptions(args);
 
         string? outDir = null;
         var portable = new List<string>();
@@ -60,7 +109,8 @@ recipes\suggested\*.yaml and logs\ into the bundle folder. Nothing else on the P
             {
                 switch (args[i])
                 {
-                    case "--scan": break;
+                    case "--scan": case "--build": break;
+                    case var o when RestoreCli.BuildFlags.Contains(o): break;
                     case "--out": outDir = Next(); break;
                     case "--portable": portable.Add(Next()); break;
                     case "--recipes": recipes.Add(Next()); break;
@@ -110,6 +160,12 @@ recipes\suggested\*.yaml and logs\ into the bundle folder. Nothing else on the P
             var outcome = await service.ScanAsync(opt, new SyncProgress(s => Console.WriteLine("  " + s)));
             var files = CaptureWriter.Write(outDir, outcome);
             PrintSummary(outcome.Result, files);
+            if (build)
+            {
+                Console.WriteLine();
+                Console.WriteLine("Building the bundle. This copies files into it and changes nothing else on this PC.");
+                await RestoreCli.BuildBundleAsync(outDir, bopt);
+            }
             return 0;
         }
         catch (Exception ex)

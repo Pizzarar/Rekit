@@ -139,7 +139,7 @@ public class ManifestTests
         scan.Apps[0].Recipes.Add("steam-cfg");
         var m = ManifestBuilder.Build(scan, PathTokens.FromSystem(new FakeSystemInfo()), "0.1.0");
 
-        Assert.Equal(1, m.Schema);
+        Assert.Equal(RekitManifest.CurrentSchema, m.Schema);
         Assert.Equal(4, m.Apps.Count);
         Assert.Equal("Microsoft.VCRedist.2015+.x64", m.Apps[0].Id); // runtimes first
         Assert.Equal("14.4", m.Apps[0].Version); // pinned
@@ -156,7 +156,7 @@ public class ManifestTests
         Assert.Single(m.Warnings);
 
         var json = ManifestSerializer.Serialize(m);
-        Assert.Contains("\"schema\": 1", json);
+        Assert.Contains("\"schema\": 2", json);
         Assert.Contains("\"id\": \"Valve.Steam\"", json);
         var back = ManifestSerializer.Deserialize(json);
         Assert.Equal(m.Apps.Count, back.Apps.Count);

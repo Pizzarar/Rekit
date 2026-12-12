@@ -4,7 +4,7 @@ using Rekit.Core.Paths;
 
 namespace Rekit.Tests.Fakes;
 
-public sealed class FakeFileSystem : IFileSystem
+public sealed class FakeFileSystem : IFileStore
 {
     private sealed class Node
     {
@@ -73,11 +73,51 @@ public sealed class FakeFileSystem : IFileSystem
     public byte[] ReadAllBytes(string path) =>
         _nodes.TryGetValue(N(path), out var n) && !n.Dir ? n.Data : throw new FileNotFoundException(path);
 
+    // ---- writes (IFileStore) ----
+    public List<string> Writes { get; } = new();
+
+    public void CreateDirectory(string path) => Dir(path);
+    public void WriteAllBytes(string path, byte[] data) { Bytes(path, data); Writes.Add(N(path)); }
+    public void WriteAllText(string path, string text) => WriteAllBytes(path, System.Text.Encoding.UTF8.GetBytes(text));
+
+    public void CopyFile(string source, string dest, bool overwrite)
+    {
+        if (!FileExists(source)) throw new FileNotFoundException(source);
+        if (!overwrite && FileExists(dest)) throw new IOException("exists: " + dest);
+        WriteAllBytes(dest, (byte[])ReadAllBytes(source).Clone());
+    }
+
+    public void MoveFile(string source, string dest) { CopyFile(source, dest, false); DeleteFile(source); }
+
+    public void DeleteFile(string path) => _nodes.Remove(N(path));
+
+    public string Sha256(string path) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(ReadAllBytes(path)));
+
+    /// <summary>Copies every file under one folder to another (what a fake robocopy does).</summary>
+    public int CopyTree(string source, string dest, Func<string, bool>? skip = null)
+    {
+        var src = N(source);
+        var n = 0;
+        foreach (var kv in _nodes.Where(kv => !kv.Value.Dir && PathUtil.IsUnder(kv.Key, src)).ToList())
+        {
+            var rel = kv.Key[src.Length..].TrimStart('\\');
+            if (skip?.Invoke(rel) == true) continue;
+            var target = PathUtil.Combine(dest, rel);
+            EnsureParents(N(target));
+            _nodes[N(target)] = new Node { Data = kv.Value.Data, Write = kv.Value.Write };
+            n++;
+        }
+        if (!DirectoryExists(dest)) Dir(dest);
+        return n;
+    }
+
+    public IEnumerable<string> AllFiles(string under) => _nodes.Where(kv => !kv.Value.Dir && PathUtil.IsUnder(kv.Key, N(under))).Select(kv => kv.Key).ToList();
+
     private static FsEntry ToEntry(string key, Node n) =>
         new(key, PathUtil.GetFileName(key), n.Dir, n.Reparse, n.Length ?? n.Data.Length, n.Write);
 }
 
-public sealed class FakeRegistry : IRegistryReader
+public sealed class FakeRegistry : IRegistry
 {
     private readonly Dictionary<string, Dictionary<string, object>> _keys = new(StringComparer.OrdinalIgnoreCase);
 
@@ -119,6 +159,26 @@ public sealed class FakeRegistry : IRegistryReader
         _keys.TryGetValue(K(hive, view, path), out var d) && d.TryGetValue(name, out var v) ? v : null;
 
     public bool KeyExists(RegHive hive, RegView view, string path) => _keys.ContainsKey(K(hive, view, path));
+
+    private readonly Dictionary<string, RegKind> _kinds = new(StringComparer.OrdinalIgnoreCase);
+
+    public RegKind? GetValueKind(RegHive hive, RegView view, string path, string name)
+    {
+        if (GetValue(hive, view, path, name) is not { } v) return null;
+        if (_kinds.TryGetValue(K(hive, view, path) + "|" + name, out var k)) return k;
+        return v switch { int => RegKind.DWord, long => RegKind.QWord, string[] => RegKind.MultiString, byte[] => RegKind.Binary, _ => RegKind.String };
+    }
+
+    public void SetValue(RegHive hive, RegView view, string path, string name, object value, RegKind kind)
+    {
+        Set(hive, view, path, name, value);
+        _kinds[K(hive, view, path) + "|" + name] = kind;
+    }
+
+    public void DeleteValue(RegHive hive, RegView view, string path, string name)
+    {
+        if (_keys.TryGetValue(K(hive, view, path), out var d)) d.Remove(name);
+    }
 }
 
 public sealed class FakeProcessRunner : IProcessRunner

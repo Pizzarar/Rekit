@@ -42,6 +42,8 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _scanStore = true;
     [ObservableProperty] private bool _scanDrivers = true;
     [ObservableProperty] private bool _suggestConfigs = true;
+    /// <summary>Adds BypassNRO to autounattend.xml so Windows setup allows a local account without internet.</summary>
+    [ObservableProperty] private bool _bypassNro;
     public ObservableCollection<string> PortableFolders { get; } = new();
     [ObservableProperty] private string? _selectedPortable;
 
@@ -253,8 +255,14 @@ public sealed partial class MainViewModel : ObservableObject
             var outcome = _outcome;
             var dir = OutDir;
             var files = await Task.Run(() => CaptureWriter.Write(dir, outcome));
-            Status = $"Saved {files.Manifest} and the report.";
-            Process.Start(new ProcessStartInfo(files.ReportHtml) { UseShellExecute = true });
+            Status = "Inventory saved. Building the bundle (installers, configs, user folders, drivers, settings)…";
+            var log = AppServices.FileLog(Path.Combine(dir, "logs", $"build-{DateTime.Now:yyyyMMdd-HHmmss}.log"));
+            var ctx = AppServices.BundleContext(dir, new Rekit.Engine.Bundle.BundleOptions { BypassNro = BypassNro }, log);
+            var progress = new Progress<string>(s => Status = "Building the bundle: " + s + "…");
+            await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, Rekit.Engine.Bundle.BundleBuilder.DefaultParts(), progress));
+            var problems = ctx.Info.Problems.Count;
+            Status = $"Bundle saved to {dir}." + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
+            AppServices.Open(File.Exists(ctx.Bundle.ChecklistHtml) ? ctx.Bundle.ChecklistHtml : files.ReportHtml);
         }
         catch (Exception ex)
         {

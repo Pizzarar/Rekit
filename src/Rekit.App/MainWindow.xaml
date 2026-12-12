@@ -58,6 +58,7 @@
         <CheckBox Content="winget search for unmatched apps" IsChecked="{Binding UseWingetSearch}" />
         <CheckBox Content="Store apps" IsChecked="{Binding ScanStore}" />
         <CheckBox Content="Drivers" IsChecked="{Binding ScanDrivers}" />
+        <CheckBox Content="Local account during setup (BypassNRO)" IsChecked="{Binding BypassNro}" ToolTip="Adds a line to autounattend.xml so Windows setup lets you skip the Microsoft account and internet." />
         <CheckBox Content="Suggest config folders" IsChecked="{Binding SuggestConfigs}" />
         <CheckBox Content="Measure user folders" IsChecked="{Binding MeasureUserFolders}" />
         <CheckBox Content="Copy Downloads too" IsChecked="{Binding IncludeDownloads}" />

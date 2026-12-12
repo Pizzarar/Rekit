@@ -14,7 +14,7 @@ public sealed partial class WindowsSystemInfo : ISystemInfo
 
     public WindowsSystemInfo(IRegistryReader reg) => _reg = reg;
 
-    private static readonly Dictionary<string, Guid> KnownFolders = new(StringComparer.OrdinalIgnoreCase)
+    public static readonly Dictionary<string, Guid> KnownFolders = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Desktop"] = new("B4BFCC3A-DB2C-424C-B029-7FE99A87C641"),
         ["Documents"] = new("FDD39AD0-238F-46AF-ADB4-6C85480369C7"),

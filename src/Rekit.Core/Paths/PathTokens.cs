@@ -41,6 +41,15 @@ public sealed class PathTokens
         return new PathTokens(list);
     }
 
+    /// <summary>Token and path pairs, longest path first.</summary>
+    public IReadOnlyList<(string Token, string Value)> Pairs => _map;
+
+    public static PathTokens FromDictionary(IReadOnlyDictionary<string, string> map) =>
+        new(map.Select(kv => (kv.Key, kv.Value)));
+
+    public Dictionary<string, string> ToDictionary() =>
+        _map.ToDictionary(m => m.Token, m => m.Value, StringComparer.OrdinalIgnoreCase);
+
     public string Tokenize(string path)
     {
         var p = PathUtil.Normalize(path);

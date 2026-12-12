@@ -18,6 +18,7 @@ public static class ManifestBuilder
                 User = scan.Machine.User,
                 OsBuild = scan.Machine.OsBuild,
                 OsDrive = scan.Machine.OsDrive,
+                Paths = tokens.ToDictionary(),
             },
         };
 

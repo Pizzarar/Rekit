@@ -1,0 +1,87 @@
+using Rekit.Core.Abstractions;
+using Rekit.Core.Manifest;
+using Rekit.Engine.Bundle;
+using Rekit.Engine.Restore;
+using Rekit.Recipes;
+
+namespace Rekit.Tests.Fakes;
+
+/// <summary>A bundle at D:\RekitBundle on a fake machine, with every dependency faked.</summary>
+public sealed class TestRestore
+{
+    public const string Root = @"D:\RekitBundle";
+    public FakeFileSystem Fs { get; } = new();
+    public FakeRegistry Reg { get; } = new();
+    public FakeProcessRunner Proc { get; } = new();
+    public FakeSystemInfo Sys { get; } = new();
+    public FakePlatform Platform { get; } = new();
+    public FakeNvidia Nvidia { get; } = new();
+    public RekitManifest Manifest { get; } = new()
+    {
+        CapturedAt = new DateTime(2026, 12, 12, 15, 0, 0, DateTimeKind.Utc),
+        Machine = new ManifestMachine
+        {
+            Name = "BIGPP", User = "aub", OsDrive = "C:",
+            Paths = new()
+            {
+                ["%USERPROFILE%"] = @"C:\Users\aub",
+                ["%APPDATA%"] = @"C:\Users\aub\AppData\Roaming",
+                ["%LOCALAPPDATA%"] = @"C:\Users\aub\AppData\Local",
+            },
+        },
+    };
+    public RecipeSet Recipes { get; set; } = new();
+    public List<string> Log { get; } = new();
+    public HashSet<string> Installed { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public TestRestore()
+    {
+        Platform.Fs = Fs;
+        Fs.Dir(Root);
+        Proc.Handler = DefaultHandler;
+    }
+
+    public Func<string, string[], ProcessResult?>? Extra { get; set; }
+
+    private ProcessResult? DefaultHandler(string file, string[] args)
+    {
+        if (Extra?.Invoke(file, args) is { } r) return r;
+        if (file == "winget")
+        {
+            if (args[0] == "--version") return Ok("v1.9.25200");
+            if (args[0] == "source") return Ok("");
+            if (args[0] == "list") return Installed.Contains(args[2]) ? Ok("Name Id Version\n----\nX " + args[2] + " 1.0") : new ProcessResult(Rekit.Engine.Tools.Winget.NoApplicationsFound, "No installed package found", "", false);
+            if (args[0] == "install") { Installed.Add(args[2]); return Ok("Successfully installed"); }
+        }
+        return Ok("");
+    }
+
+    public static ProcessResult Ok(string stdout) => new(0, stdout, "", false);
+
+    public BundleLayout Layout => new(Root);
+
+    public RestoreContext Context(bool dryRun = false) => new()
+    {
+        Bundle = Layout, Manifest = Manifest, Fs = Fs, Reg = Reg, Proc = Proc, Sys = Sys, Platform = Platform, Nvidia = Nvidia,
+        Recipes = Recipes, DryRun = dryRun, LogSink = Log.Add,
+    };
+
+    public BundleContext BundleContext(BundleOptions? opt = null) => new()
+    {
+        Bundle = Layout, Manifest = Manifest, Fs = Fs, Reg = Reg, Proc = Proc, Sys = Sys, Platform = Platform, Nvidia = Nvidia,
+        Recipes = Recipes, Options = opt ?? new BundleOptions(), LogSink = Log.Add,
+    };
+
+    public RestoreEngine Engine(RestoreContext? ctx = null)
+    {
+        ctx ??= Context();
+        return new RestoreEngine(ctx, PlanBuilder.Build(ctx));
+    }
+
+    public ManifestApp App(string id, string name, string source = "winget", string category = "app")
+    {
+        var a = new ManifestApp { Id = id, Name = name, Source = source, Tier = source switch { "winget" => "A", "msstore" => "B", "recipe" => "C", "portable" => "E", _ => "D" }, Category = category };
+        Manifest.Apps.Add(a);
+        return a;
+    }
+}

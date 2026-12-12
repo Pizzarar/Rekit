@@ -267,7 +267,7 @@ public class EndToEndTests
             var files = CaptureWriter.Write(dir, outcome);
             var json = File.ReadAllText(files.Manifest);
             using var doc = JsonDocument.Parse(json);
-            Assert.Equal(1, doc.RootElement.GetProperty("schema").GetInt32());
+            Assert.Equal(Rekit.Core.Manifest.RekitManifest.CurrentSchema, doc.RootElement.GetProperty("schema").GetInt32());
             Assert.Contains(doc.RootElement.GetProperty("apps").EnumerateArray(), a => a.TryGetProperty("id", out var w) && w.GetString() == "Valve.Steam");
             Assert.True(File.Exists(Path.Combine(dir, "winget", "apps.json")));
             Assert.True(Directory.GetFiles(Path.Combine(dir, "recipes", "suggested"), "*.yaml").Length >= 1);
