@@ -1,2 +1,0 @@
-restore exit 3 in 4.4 min
-second restore exit 3

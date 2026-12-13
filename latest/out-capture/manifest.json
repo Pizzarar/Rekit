@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "tool": "Rekit",
-  "toolVersion": "1.0.0",
-  "capturedAt": "2026-12-13T11:19:38.651502Z",
+  "toolVersion": "1.1.0",
+  "capturedAt": "2026-12-13T15:17:31.2487208Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -905,8 +905,8 @@
     {
       "name": "Documents",
       "path": "%DOCUMENTS%",
-      "sizeBytes": 422,
-      "fileCount": 2,
+      "sizeBytes": 629146041,
+      "fileCount": 4,
       "action": "Copy",
       "include": true
     },
@@ -943,6 +943,9 @@
       "include": false
     }
   ],
+  "skipPaths": [
+    "%DOCUMENTS%\\rekit-ci-disk.iso"
+  ],
   "warnings": [
     {
       "severity": "warning",
@@ -951,8 +954,8 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T11:20:09.3110793Z",
-    "toolVersion": "1.0.0",
+    "builtAt": "2026-12-13T15:21:12.6720919Z",
+    "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
       {
@@ -1016,7 +1019,43 @@
         "items": 1
       }
     ],
-    "userData": [],
+    "userData": [
+      {
+        "name": "Desktop",
+        "dir": "userdata\\Desktop",
+        "files": 2,
+        "bytes": 1464,
+        "verified": true
+      },
+      {
+        "name": "Documents",
+        "dir": "userdata\\Documents",
+        "files": 3,
+        "bytes": 441,
+        "verified": true
+      },
+      {
+        "name": "Pictures",
+        "dir": "userdata\\Pictures",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      },
+      {
+        "name": "Videos",
+        "dir": "userdata\\Videos",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      },
+      {
+        "name": "Music",
+        "dir": "userdata\\Music",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      }
+    ],
     "manualInstallers": [],
     "driversExported": true,
     "driverInfCount": 12,

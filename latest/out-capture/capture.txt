@@ -27,15 +27,21 @@ Scanning runnervm97w80. This only reads; nothing on the PC changes.
   Reading portable folders
   Matching recipes
   Left out 12 component(s) that come back with their parent app
+  Checking when each app was last opened
+  Last opened known for 0 of 81 apps (Prefetch unreadable; run as administrator for more); 0 not opened in 90 days left out
   Listing third-party drivers
   Sizing user folders
   Looking for config folders to carry over
+  Finding the biggest files and folders on C:
+  12 big items on C:; 1 kept out of the bundle (600 MB)
   Scan finished
 
 Apps to reinstall: 66  (A winget 59, B Store 0, C recipe 0, D manual 2, E portable 5)
 Excluded: 15   To confirm: 2
 Game libraries: 0   Config folders ticked: 1 of 7
-User folders to copy: Desktop 1.4 KB, Documents 422 B, Pictures 504 B, Videos 504 B, Music 504 B
+User folders to copy: Desktop 1.4 KB, Documents 600 MB, Pictures 504 B, Videos 504 B, Music 504 B
+Last opened known for 0 of 81 apps; left out as unused: none
+Big items on the OS drive: 12; left out of the bundle: C:\Users\runneradmin\Documents\rekit-ci-disk.iso (600 MB)
 Warning: 2 app(s) were matched by name. Confirm them on the review screen.
 
 Wrote D:\RekitBundle\manifest.json
@@ -48,6 +54,7 @@ Building the bundle. This copies files into it and changes nothing else on this 
   Download recipe installers
   Copy portable apps
   Capture app configs
+  Copy user folders
   Write the install-first list (priority.json)
   Capture Windows settings
   Capture NVIDIA settings
@@ -55,5 +62,5 @@ Building the bundle. This copies files into it and changes nothing else on this 
   Write autounattend.xml
   Write the checklist
   Record file hashes for Verify
-Bundle built: 0 installers, 5 portable apps, 3 app configs, 0 user folders, 12 driver files, NVIDIA settings 0.
+Bundle built: 0 installers, 5 portable apps, 3 app configs, 5 user folders, 12 driver files, NVIDIA settings 0.
 Read before you wipe: D:\RekitBundle\checklist.html

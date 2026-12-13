@@ -4,4 +4,5 @@ logs                0.0 MB
 portable          148.6 MB
 recipes             0.0 MB
 settings            0.0 MB
+userdata            0.0 MB
 winget              0.0 MB

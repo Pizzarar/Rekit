@@ -1,2 +1,2 @@
 Reading every file in the bundle back; this can take a while...
-Bundle OK: 1042 file(s) checked.
+Bundle OK: 1050 file(s) checked.

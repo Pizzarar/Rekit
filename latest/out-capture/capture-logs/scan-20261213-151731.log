@@ -1,0 +1,20 @@
+15:17:31 Reading machine info and drives
+15:17:31 Loading recipes
+15:17:31 Reading registry uninstall keys
+15:17:31 Found 67 programs in the registry
+15:17:31 Running winget export and list
+15:17:36 winget v1.11.510: 58 packages exported, 79 rows listed
+15:17:36 Reading Store apps
+15:17:38 Finding game libraries
+15:17:38 Matching apps to winget
+15:18:21 Reading portable folders
+15:18:21 Matching recipes
+15:18:21 Left out 12 component(s) that come back with their parent app
+15:18:21 Checking when each app was last opened
+15:18:21 Last opened known for 0 of 81 apps (Prefetch unreadable; run as administrator for more); 0 not opened in 90 days left out
+15:18:21 Listing third-party drivers
+15:18:27 Sizing user folders
+15:18:27 Looking for config folders to carry over
+15:18:28 Finding the biggest files and folders on C:
+15:21:12 12 big items on C:; 1 kept out of the bundle (600 MB)
+15:21:12 Scan finished
