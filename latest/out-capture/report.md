@@ -1,25 +1,25 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 10:00 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 10:23 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 78 |
-| Reinstall automatically (A, B, C, E) | 66 (85%) |
+| Apps included | 67 |
+| Reinstall automatically (A, B, C, E) | 66 (99%) |
 | Tier A: winget | 61 |
 | Tier B: Microsoft Store | 0 |
 | Tier C: recipe installer | 0 |
-| Tier D: manual | 12 |
+| Tier D: manual | 1 |
 | Tier E: portable folder | 5 |
-| Excluded on review | 3 |
+| Excluded on review | 14 |
 | Matches to confirm | 4 |
 | Game libraries | 0 |
-| Third-party drivers | 2 |
+| Third-party drivers | 1 |
 | Config folders suggested (ticked) | 7 (1) |
 
-The spec target is at least 90% automatic. This PC is at 85%. Confirming likely matches, adding recipes, or excluding apps you don't need raises it.
+The spec target is at least 90% automatic. This PC meets it.
 
 ## Warnings
 
@@ -28,17 +28,6 @@ The spec target is at least 90% automatic. This PC is at 85%. Confirming likely 
 ## Manual reinstalls (Tier D)
 
 - [ ] Contoso Widget Studio 3.2.1 (Contoso Ltd): https://example.com/widget
-- [ ] IIS 10.0 Express 10.0.11304 (Microsoft Corporation)
-- [ ] Microsoft .NET SDK 11.0.100 (x64) from Visual Studio 44.11.32122 (Microsoft Corporation)
-- [ ] Microsoft SQL Server 2016 Management Objects  (x64) 13.2.5026.0 (Microsoft Corporation): http://go.microsoft.com/fwlink/?LinkId=149838
-- [ ] Microsoft System CLR Types for SQL Server 2016 13.2.5026.0 (Microsoft Corporation): http://go.microsoft.com/fwlink/?LinkId=TestMSI
-- [ ] Microsoft Visual Studio Installer 4.12.34.54489 (Microsoft Corporation)
-- [ ] Microsoft Visual Studio Tools for Applications 2022 17.1.37110 (Microsoft Corporation)
-- [ ] Microsoft Windows Application Compatibility Fix Database
-- [ ] Mozilla Maintenance Service 161.0.1 (Mozilla)
-- [ ] PowerShell Extensions for SQL Server 2016 13.2.5026.0 (Microsoft Corporation): http://go.microsoft.com/fwlink/?LinkId=SQLServerPowerShell
-- [ ] vs_CoreEditorFonts 17.7.40001 (Microsoft Corporation)
-- [ ] Windows SDK AddOn 10.1.0.0 (Microsoft Corporation)
 
 ## Matches to confirm
 
@@ -117,17 +106,6 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | WinMerge x64 (Current user, 64-bit) | 2.16.60.2 | Thingamahoochie Software | A | `WinMerge.WinMerge` |  |  |
 | WiX Toolset v3.14.1.8722 | 3.14.1.8722 | .NET Foundation | A | `WiXToolset.WiXToolset` |  |  |
 | Contoso Widget Studio | 3.2.1 | Contoso Ltd | D |  |  |  |
-| IIS 10.0 Express | 10.0.11304 | Microsoft Corporation | D |  |  |  |
-| Microsoft .NET SDK 11.0.100 (x64) from Visual Studio | 44.11.32122 | Microsoft Corporation | D |  |  |  |
-| Microsoft SQL Server 2016 Management Objects  (x64) | 13.2.5026.0 | Microsoft Corporation | D |  |  |  |
-| Microsoft System CLR Types for SQL Server 2016 | 13.2.5026.0 | Microsoft Corporation | D |  |  |  |
-| Microsoft Visual Studio Installer | 4.12.34.54489 | Microsoft Corporation | D |  |  |  |
-| Microsoft Visual Studio Tools for Applications 2022 | 17.1.37110 | Microsoft Corporation | D |  |  |  |
-| Microsoft Windows Application Compatibility Fix Database |  |  | D |  |  |  |
-| Mozilla Maintenance Service | 161.0.1 | Mozilla | D |  |  |  |
-| PowerShell Extensions for SQL Server 2016 | 13.2.5026.0 | Microsoft Corporation | D |  |  |  |
-| vs_CoreEditorFonts | 17.7.40001 | Microsoft Corporation | D |  |  |  |
-| Windows SDK AddOn | 10.1.0.0 | Microsoft Corporation | D |  |  |  |
 | Apache24 |  |  | E | `C:\Tools\Apache24` |  |  |
 | HelloPortable |  |  | E | `C:\Tools\HelloPortable` |  |  |
 | nginx-1.31.10 |  |  | E | `C:\Tools\nginx-1.31.10` |  |  |
@@ -136,7 +114,18 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 
 ### Excluded
 
+- IIS 10.0 Express (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft .NET SDK 11.0.100 (x64) from Visual Studio (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft SQL Server 2016 Management Objects  (x64) (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft System CLR Types for SQL Server 2016 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft Visual Studio Installer (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft Visual Studio Tools for Applications 2022 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft Windows Application Compatibility Fix Database (D): Part of Windows; it comes back with Windows itself
+- Mozilla Maintenance Service (D): Installed by Firefox; it comes back when Mozilla Firefox (x64 en-US) reinstalls
+- PowerShell Extensions for SQL Server 2016 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- vs_CoreEditorFonts (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Windows Feedback Hub (D)
+- Windows SDK AddOn (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Windows Terminal (A)
 - Winget Source (D)
 
@@ -175,19 +164,18 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-5 Ex Virtual Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
-| ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
+| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 25.3 GB | 149.9 GB |
-| D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
+| C: (OS) | Fixed | NTFS | Windows | 28.1 GB | 149.9 GB |
+| D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-5 Ex Virtual Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (3.3 KB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

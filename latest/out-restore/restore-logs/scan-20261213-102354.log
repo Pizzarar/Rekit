@@ -1,0 +1,16 @@
+10:23:54 Reading machine info and drives
+10:23:54 Loading recipes
+10:23:54 Reading registry uninstall keys
+10:23:54 Found 67 programs in the registry
+10:23:54 Running winget export and list
+10:24:05 winget v1.11.510: 58 packages exported, 79 rows listed
+10:24:05 Reading Store apps
+10:24:06 Finding game libraries
+10:24:06 Matching apps to winget
+10:24:16 Reading portable folders
+10:24:17 Matching recipes
+10:24:17 Left out 11 component(s) that come back with their parent app
+10:24:17 Listing third-party drivers
+10:24:22 Sizing user folders
+10:24:22 Looking for config folders to carry over
+10:24:23 Scan finished

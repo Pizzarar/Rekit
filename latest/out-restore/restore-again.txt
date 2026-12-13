@@ -1,0 +1,4 @@
+10:37:23 Registered the sign-in task that resumes Rekit after a restart.
+Done 22, already in place 50, failed 1, need you 0, waiting 0.
+Restart Windows to finish; Rekit carries on after you sign in.
+Report: D:\RekitBundle\restore\report.html

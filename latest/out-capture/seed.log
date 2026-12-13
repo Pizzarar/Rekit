@@ -13,6 +13,7 @@
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  0%
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1%
   ███████████████████▒▒▒▒▒▒▒▒▒▒▒  66%
+  ██████████████████████▒▒▒▒▒▒▒▒  74%
   ██████████████████████▒▒▒▒▒▒▒▒  76%
   █████████████████████████▒▒▒▒▒  85%
   ███████████████████████████▒▒▒  93%
@@ -31,6 +32,8 @@ Downloading https://github.com/notepad-plus-plus/notepad-plus-plus/releases/down
    \ 
    | 
    / 
+   - 
+   \ 
                                                                                                                         
 
   ██████████████████████████████  6.72 MB / 6.72 MB
@@ -82,17 +85,11 @@ Starting package install...
    | 
    / 
    - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -114,10 +111,15 @@ Downloading https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.
    | 
    / 
    - 
+   \ 
+   | 
+   / 
+   - 
+   \ 
+   | 
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 44.1 MB
-  ██████████████████████████████  44.1 MB / 44.1 MB
   ██████████████████████████████  44.1 MB / 44.1 MB
 Successfully verified installer hash
 Starting package install...
@@ -164,11 +166,11 @@ Starting package install...
    / 
    - 
    \ 
-   | 
-   / 
-   - 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -193,12 +195,11 @@ Starting package install...
    \ 
    | 
    / 
-   - 
-   \ 
-   | 
-   / 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -214,14 +215,11 @@ Downloading https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32
    - 
    \ 
    | 
-   / 
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 48.2 MB
-  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  13.0 MB / 48.2 MB
-  ██████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  24.0 MB / 48.2 MB
-  ████████████████████▒▒▒▒▒▒▒▒▒▒  33.0 MB / 48.2 MB
-  ███████████████████████████▒▒▒  44.2 MB / 48.2 MB
+  █████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  21.0 MB / 48.2 MB
+  █████████████████████████▒▒▒▒▒  41.0 MB / 48.2 MB
   ██████████████████████████████  48.2 MB / 48.2 MB
 Successfully verified installer hash
 Starting package install...
@@ -259,10 +257,11 @@ Starting package install...
    | 
    / 
    - 
-   \ 
-   | 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -318,17 +317,11 @@ Starting package install...
    - 
    \ 
    | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -344,13 +337,12 @@ Downloading https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/
    \ 
    | 
    / 
-   - 
                                                                                                                         
 
-  ████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  9.00 MB / 66.2 MB
-  █████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  29.0 MB / 66.2 MB
-  ████████████████████▒▒▒▒▒▒▒▒▒▒  45.2 MB / 66.2 MB
-  █████████████████████████████▒  64.2 MB / 66.2 MB
+  ███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  8.20 MB / 66.2 MB
+  ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25.2 MB / 66.2 MB
+  ████████████████████▒▒▒▒▒▒▒▒▒▒  44.2 MB / 66.2 MB
+  ███████████████████████████▒▒▒  61.2 MB / 66.2 MB
   ██████████████████████████████  66.2 MB / 66.2 MB
 Successfully verified installer hash
 Starting package install...
@@ -369,8 +361,12 @@ Starting package install...
    / 
    - 
    \ 
+   | 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -383,10 +379,11 @@ Downloading https://github.com/audacity/audacity/releases/download/Audacity-4.0.
    \ 
    | 
    / 
+   - 
                                                                                                                         
 
-  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  9.00 MB / 47.5 MB
-  ████████████████████▒▒▒▒▒▒▒▒▒▒  33.0 MB / 47.5 MB
+  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  8.51 MB / 47.5 MB
+  ████████████████████▒▒▒▒▒▒▒▒▒▒  32.5 MB / 47.5 MB
   ██████████████████████████████  47.5 MB / 47.5 MB
 Successfully verified installer hash
 Starting package install...
@@ -411,10 +408,11 @@ Starting package install...
    \ 
    | 
    / 
-   - 
-   \ 
                                                                                                                         
 Successfully installed
+
+   - 
+                                                                                                                        
 
    - 
                                                                                                                         
@@ -430,11 +428,11 @@ Downloading https://github.com/obsproject/obs-studio/releases/download/33.0.3/OB
                                                                                                                         
 
   █▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  9.00 MB /  184 MB
-  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  32.8 MB /  184 MB
-  █████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  56.8 MB /  184 MB
-  █████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  80.8 MB /  184 MB
-  █████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒   108 MB /  184 MB
-  ███████████████████████▒▒▒▒▒▒▒   144 MB /  184 MB
+  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  33.0 MB /  184 MB
+  █████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  57.0 MB /  184 MB
+  █████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  81.0 MB /  184 MB
+  █████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒   109 MB /  184 MB
+  ███████████████████████▒▒▒▒▒▒▒   146 MB /  184 MB
   ██████████████████████████████   184 MB /  184 MB
 Successfully verified installer hash
 Starting package install...
@@ -569,8 +567,5 @@ Starting package install...
    / 
    - 
    \ 
-   | 
-   / 
-   - 
                                                                                                                         
 Successfully installed

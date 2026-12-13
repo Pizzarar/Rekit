@@ -1,15 +1,11 @@
 # Rekit checklist: read before you wipe
 
-Bundle for runnervm97w80 at C:\RekitBundle, built 2026-12-13. Tick these off in order.
-
-## Fix these first
-
-- [ ] [Bundle] The bundle is on the OS drive (C:). Windows setup will erase it; move it to another drive before reinstalling.
+Bundle for runnervm97w80 at D:\RekitBundle, built 2026-12-13. Tick these off in order.
 
 ## Before you wipe
 
-- [ ] Check the bundle reads back intact: Rekit.exe --verify --bundle "C:\RekitBundle". Fix anything it lists.
-- [ ] If BitLocker or Device Encryption is on for the bundle drive (C:), save its recovery key now (account.microsoft.com/devices/recoverykey, or manage-bde -protectors -get C:). A fresh Windows can't open that drive without it.
+- [ ] Check the bundle reads back intact: Rekit.exe --verify --bundle "D:\RekitBundle". Fix anything it lists.
+- [ ] If BitLocker or Device Encryption is on for the bundle drive (D:), save its recovery key now (account.microsoft.com/devices/recoverykey, or manage-bde -protectors -get D:). A fresh Windows can't open that drive without it.
 - [ ] Windows activation: Settings > System > Activation should say the digital licence is linked to your Microsoft account. If it doesn't, sign in with your Microsoft account there first.
 - [ ] Sign out of, or deactivate, apps with a limited number of activations (Adobe, DAWs and plugins, some games) so the seat isn't used up.
 - [ ] Have these to hand: Microsoft account password, password manager master password, authenticator app backup, and game launcher logins.
@@ -24,23 +20,12 @@ Bundle for runnervm97w80 at C:\RekitBundle, built 2026-12-13. Tick these off in 
 Download links where Rekit knows them:
 
 - [ ] Contoso Widget Studio https://example.com/widget
-- [ ] IIS 10.0 Express
-- [ ] Microsoft .NET SDK 11.0.100 (x64) from Visual Studio
-- [ ] Microsoft SQL Server 2016 Management Objects  (x64) http://go.microsoft.com/fwlink/?LinkId=149838
-- [ ] Microsoft System CLR Types for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=TestMSI
-- [ ] Microsoft Visual Studio Installer
-- [ ] Microsoft Visual Studio Tools for Applications 2022
-- [ ] Microsoft Windows Application Compatibility Fix Database
-- [ ] Mozilla Maintenance Service
-- [ ] PowerShell Extensions for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=SQLServerPowerShell
-- [ ] vs_CoreEditorFonts
-- [ ] Windows SDK AddOn
 
 ## Installing Windows
 
 - [ ] Make the Windows installer on a separate USB stick (Microsoft's Media Creation Tool), not on the bundle drive.
 - [ ] Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.
-- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial B179_DC1D_F108_4DC6_A3B8_DFC5_3F3B_FA01.. In setup's disk list, delete only that disk's partitions.
+- [ ] Wipe only the Windows disk: disk 0, Msft Virtual Disk, 150 GB, SAS. In setup's disk list, delete only that disk's partitions.
 - [ ] Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.
 - [ ] Use a network cable so winget can download apps straight away.
 
@@ -58,11 +43,11 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 
 ### Then
 
-- [ ] Rekit opens by itself after the first sign-in. If it doesn't, run Rekit.exe from the bundle folder (C:\RekitBundle).
+- [ ] Rekit opens by itself after the first sign-in. If it doesn't, run Rekit.exe from the bundle folder (D:\RekitBundle).
 - [ ] Let it restart when it asks; it carries on after you sign back in.
 - [ ] Install your graphics driver if Rekit didn't.
 - [ ] Read restore\report.html for anything that failed or needs you.
-- [ ] Changed your mind on a setting? Rekit.exe --revert-settings --bundle "C:\RekitBundle" puts every Windows and NVIDIA setting Rekit changed back.
+- [ ] Changed your mind on a setting? Rekit.exe --revert-settings --bundle "D:\RekitBundle" puts every Windows and NVIDIA setting Rekit changed back.
 
 ## Set again by hand
 

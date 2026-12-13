@@ -1,7 +1,7 @@
 # Rekit restore plan (dry run)
 
-Bundle: C:\RekitBundle
-Captured 2026-12-13 10:00 UTC on runnervm97w80
+Bundle: D:\RekitBundle
+Captured 2026-12-13 10:23 UTC on runnervm97w80
 
 
 ## Pre-flight
@@ -91,4 +91,4 @@ Captured 2026-12-13 10:00 UTC on runnervm97w80
 ## Windows settings
 - **Apply Windows settings**: Set: Dark mode (apps and Windows), Show file name extensions, Show hidden files, Search on the taskbar (hidden / icon / box), Mouse acceleration (Enhance pointer precision), Pointer speed, Keyboard repeat delay and rate, Num Lock at sign-in, Sticky / Toggle / Filter keys shortcuts, Fast Startup. Power plan: High performance. Each change is logged so Revert can undo it.
 
-Dry run: nothing was changed. Plan saved to C:\RekitBundle\restore\plan.md
+Dry run: nothing was changed. Plan saved to D:\RekitBundle\restore\plan.md

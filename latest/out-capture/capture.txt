@@ -1,4 +1,3 @@
-Warning: C:\RekitBundle is on the OS drive (C:). A reinstall wipes it; copy the bundle somewhere safe.
 Scanning runnervm97w80. This only reads; nothing on the PC changes.
   Reading machine info and drives
   Loading recipes
@@ -27,19 +26,20 @@ Scanning runnervm97w80. This only reads; nothing on the PC changes.
   winget search 16/16: Windows Software Development Kit - Windows 10.0.26100.7705
   Reading portable folders
   Matching recipes
+  Left out 11 component(s) that come back with their parent app
   Listing third-party drivers
   Sizing user folders
   Looking for config folders to carry over
   Scan finished
 
-Apps to reinstall: 78  (A winget 61, B Store 0, C recipe 0, D manual 12, E portable 5)
-Excluded: 3   To confirm: 4
+Apps to reinstall: 67  (A winget 61, B Store 0, C recipe 0, D manual 1, E portable 5)
+Excluded: 14   To confirm: 4
 Game libraries: 0   Config folders ticked: 1 of 7
 User folders to copy: Desktop 1.4 KB, Documents 422 B, Pictures 504 B, Videos 504 B, Music 504 B
 Warning: 4 app(s) were matched by name. Confirm them on the review screen.
 
-Wrote C:\RekitBundle\manifest.json
-Wrote C:\RekitBundle\report.html
+Wrote D:\RekitBundle\manifest.json
+Wrote D:\RekitBundle\report.html
 Open the window (run Rekit with no options) to review matches and ticks before you rely on it.
 
 Building the bundle. This copies files into it and changes nothing else on this PC.
@@ -56,5 +56,4 @@ Building the bundle. This copies files into it and changes nothing else on this 
   Write the checklist
   Record file hashes for Verify
 Bundle built: 0 installers, 5 portable apps, 3 app configs, 0 user folders, 12 driver files, NVIDIA settings 0.
-error: [Bundle] The bundle is on the OS drive (C:). Windows setup will erase it; move it to another drive before reinstalling.
-Read before you wipe: C:\RekitBundle\checklist.html
+Read before you wipe: D:\RekitBundle\checklist.html

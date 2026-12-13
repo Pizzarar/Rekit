@@ -1,7 +1,7 @@
 # Rekit restore plan (dry run)
 
-Bundle: C:\RekitBundle
-Captured 2026-12-13 10:00 UTC on runnervm97w80
+Bundle: D:\RekitBundle
+Captured 2026-12-13 10:23 UTC on runnervm97w80
 
 
 ## Pre-flight

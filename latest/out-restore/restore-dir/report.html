@@ -11,8 +11,8 @@ code { font-family: Consolas, monospace; font-size: .95em; }
 li.check { list-style: none; } li.check::before { content: "☐ "; }
 </style></head><body>
 <h1>Rekit restore report</h1>
-<p>Bundle from runnervm97w80, captured 2026-12-13 10:00 UTC. Restore started 2026-12-13 10:01 UTC, 1 run(s), last update 2026-12-13 10:14 UTC.</p>
-<p>21 done, 50 already in place, 2 failed, 0 need you, 0 waiting, 0 not run yet.</p>
+<p>Bundle from runnervm97w80, captured 2026-12-13 10:23 UTC. Restore started 2026-12-13 10:25 UTC, 2 run(s), last update 2026-12-13 10:37 UTC.</p>
+<p>22 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.</p>
 <h2>Sign back in, in this order</h2>
 <p>Rekit doesn&#39;t copy saved logins or cookies from Chrome, Edge, Brave, Discord or other apps: Windows locks them to the old install, so they wouldn&#39;t open on the new one. Signing in again, in this order, is the quick route.</p>
 <ul>
@@ -24,23 +24,11 @@ li.check { list-style: none; } li.check::before { content: "☐ "; }
 </ul>
 <h2>Left for you</h2>
 <ul>
-<li class="check">Install Microsoft Azure Service Fabric: failed. winget exit 0x8A150006</li>
-<li class="check">Restore Git settings: failed. Could not find a part of the path &#39;C:\RekitBundle\configs\git\files\USERPROFILE\.gitconfig&#39;.</li>
+<li class="check">Install Microsoft Azure Service Fabric: failed. the app&#39;s own installer reported an error; try installing it by hand</li>
 </ul>
 <h2>Reinstall by hand</h2>
 <ul>
 <li class="check">Contoso Widget Studio <a href="https://example.com/widget">https://example.com/widget</a></li>
-<li class="check">IIS 10.0 Express</li>
-<li class="check">Microsoft .NET SDK 11.0.100 (x64) from Visual Studio</li>
-<li class="check">Microsoft SQL Server 2016 Management Objects  (x64) http://go.microsoft.com/fwlink/?LinkId=149838</li>
-<li class="check">Microsoft System CLR Types for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=TestMSI</li>
-<li class="check">Microsoft Visual Studio Installer</li>
-<li class="check">Microsoft Visual Studio Tools for Applications 2022</li>
-<li class="check">Microsoft Windows Application Compatibility Fix Database</li>
-<li class="check">Mozilla Maintenance Service</li>
-<li class="check">PowerShell Extensions for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=SQLServerPowerShell</li>
-<li class="check">vs_CoreEditorFonts</li>
-<li class="check">Windows SDK AddOn</li>
 </ul>
 <h2>Pre-flight</h2>
 <table><thead><tr><th>Step</th><th>Result</th><th>Notes</th></tr></thead><tbody>
@@ -76,7 +64,7 @@ li.check { list-style: none; } li.check::before { content: "☐ "; }
 <tr><td>Install KeePassXC</td><td>done</td><td>Installed.</td></tr>
 <tr><td>Install LLVM</td><td>already in place</td><td>Already installed.</td></tr>
 <tr><td>Install Microsoft Azure CLI (64-bit)</td><td>already in place</td><td>Already installed.</td></tr>
-<tr><td>Install Microsoft Azure Service Fabric</td><td>failed</td><td>winget exit 0x8A150006</td></tr>
+<tr><td>Install Microsoft Azure Service Fabric</td><td>failed</td><td>the app&#39;s own installer reported an error; try installing it by hand</td></tr>
 <tr><td>Install Microsoft Azure Service Fabric SDK</td><td>already in place</td><td>Already installed.</td></tr>
 <tr><td>Install Microsoft Edge</td><td>already in place</td><td>Already installed.</td></tr>
 <tr><td>Install Microsoft Edge WebView2 Runtime</td><td>already in place</td><td>Already installed.</td></tr>
@@ -129,7 +117,7 @@ li.check { list-style: none; } li.check::before { content: "☐ "; }
 <h2>App configs</h2>
 <table><thead><tr><th>Step</th><th>Result</th><th>Notes</th></tr></thead><tbody>
 <tr><td>Restore Notepad++ (64-bit x64) config settings</td><td>done</td><td>4 file(s) in place.</td></tr>
-<tr><td>Restore Git settings</td><td>failed</td><td>Could not find a part of the path &#39;C:\RekitBundle\configs\git\files\USERPROFILE\.gitconfig&#39;.</td></tr>
+<tr><td>Restore Git settings</td><td>done</td><td>1 file(s) in place.</td></tr>
 <tr><td>Restore PowerShell profiles settings</td><td>done</td><td>1 file(s) in place.</td></tr>
 </tbody></table>
 <h2>Windows settings</h2>
@@ -137,5 +125,5 @@ li.check { list-style: none; } li.check::before { content: "☐ "; }
 <tr><td>Apply Windows settings</td><td>done</td><td>4 setting(s) changed, 6 already matched. Power plan already High performance. Sign out and back in to see the taskbar and Explorer ones.</td></tr>
 </tbody></table>
 <h2>Settings Rekit changed</h2>
-<p>7 change(s), each logged with its earlier value in restore\changes.json. To undo them all: Rekit.exe --revert-settings --bundle &quot;C:\RekitBundle&quot;</p>
+<p>7 change(s), each logged with its earlier value in restore\changes.json. To undo them all: Rekit.exe --revert-settings --bundle &quot;D:\RekitBundle&quot;</p>
 </body></html>

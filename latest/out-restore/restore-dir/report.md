@@ -1,8 +1,8 @@
 # Rekit restore report
 
-Bundle from runnervm97w80, captured 2026-12-13 10:00 UTC. Restore started 2026-12-13 10:01 UTC, 1 run(s), last update 2026-12-13 10:14 UTC.
+Bundle from runnervm97w80, captured 2026-12-13 10:23 UTC. Restore started 2026-12-13 10:25 UTC, 2 run(s), last update 2026-12-13 10:37 UTC.
 
-21 done, 50 already in place, 2 failed, 0 need you, 0 waiting, 0 not run yet.
+22 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
 
 ## Sign back in, in this order
 
@@ -16,23 +16,11 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 
 ## Left for you
 
-- [ ] Install Microsoft Azure Service Fabric: failed. winget exit 0x8A150006
-- [ ] Restore Git settings: failed. Could not find a part of the path 'C:\RekitBundle\configs\git\files\USERPROFILE\.gitconfig'.
+- [ ] Install Microsoft Azure Service Fabric: failed. the app's own installer reported an error; try installing it by hand
 
 ## Reinstall by hand
 
 - [ ] Contoso Widget Studio https://example.com/widget
-- [ ] IIS 10.0 Express
-- [ ] Microsoft .NET SDK 11.0.100 (x64) from Visual Studio
-- [ ] Microsoft SQL Server 2016 Management Objects  (x64) http://go.microsoft.com/fwlink/?LinkId=149838
-- [ ] Microsoft System CLR Types for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=TestMSI
-- [ ] Microsoft Visual Studio Installer
-- [ ] Microsoft Visual Studio Tools for Applications 2022
-- [ ] Microsoft Windows Application Compatibility Fix Database
-- [ ] Mozilla Maintenance Service
-- [ ] PowerShell Extensions for SQL Server 2016 http://go.microsoft.com/fwlink/?LinkId=SQLServerPowerShell
-- [ ] vs_CoreEditorFonts
-- [ ] Windows SDK AddOn
 
 ## Pre-flight
 
@@ -76,7 +64,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install KeePassXC | done | Installed. |
 | Install LLVM | already in place | Already installed. |
 | Install Microsoft Azure CLI (64-bit) | already in place | Already installed. |
-| Install Microsoft Azure Service Fabric | failed | winget exit 0x8A150006 |
+| Install Microsoft Azure Service Fabric | failed | the app's own installer reported an error; try installing it by hand |
 | Install Microsoft Azure Service Fabric SDK | already in place | Already installed. |
 | Install Microsoft Edge | already in place | Already installed. |
 | Install Microsoft Edge WebView2 Runtime | already in place | Already installed. |
@@ -133,7 +121,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Step | Result | Notes |
 | --- | --- | --- |
 | Restore Notepad++ (64-bit x64) config settings | done | 4 file(s) in place. |
-| Restore Git settings | failed | Could not find a part of the path 'C:\RekitBundle\configs\git\files\USERPROFILE\.gitconfig'. |
+| Restore Git settings | done | 1 file(s) in place. |
 | Restore PowerShell profiles settings | done | 1 file(s) in place. |
 
 ## Windows settings
@@ -144,5 +132,5 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 
 ## Settings Rekit changed
 
-7 change(s), each logged with its earlier value in restore\changes.json. To undo them all: Rekit.exe --revert-settings --bundle "C:\RekitBundle"
+7 change(s), each logged with its earlier value in restore\changes.json. To undo them all: Rekit.exe --revert-settings --bundle "D:\RekitBundle"
 

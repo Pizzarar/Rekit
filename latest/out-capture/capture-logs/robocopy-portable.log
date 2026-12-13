@@ -3,9 +3,9 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 10:01:22 AM
+  Started : Sunday, December 13, 2026 10:24:27 AM
    Source : C:\Tools\Apache24\
-     Dest : C:\RekitBundle\portable\portable-apache24\
+     Dest : D:\RekitBundle\portable\portable-apache24\
 
     Files : *.*
 	    
@@ -20,21 +20,21 @@
     Dirs :        18        18         0         0         0         0
    Files :       821       821         0         0         0         0
    Bytes :   34.97 m   34.97 m         0         0         0         0
-   Times :   0:00:28   0:00:01                       0:00:00   0:00:00
+   Times :   0:00:42   0:00:02                       0:00:00   0:00:00
 
 
-   Speed :           23,254,519 Bytes/sec.
-   Speed :            1,330.634 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 10:01:24 AM
+   Speed :           15,185,249 Bytes/sec.
+   Speed :              868.907 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:24:29 AM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 10:01:24 AM
+  Started : Sunday, December 13, 2026 10:24:29 AM
    Source : C:\Tools\HelloPortable\
-     Dest : C:\RekitBundle\portable\portable-helloportable\
+     Dest : D:\RekitBundle\portable\portable-helloportable\
 
     Files : *.*
 	    
@@ -50,16 +50,16 @@
    Files :         2         2         0         0         0         0
    Bytes :    64.0 k    64.0 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Sunday, December 13, 2026 10:01:24 AM
+   Ended : Sunday, December 13, 2026 10:24:29 AM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 10:01:24 AM
+  Started : Sunday, December 13, 2026 10:24:29 AM
    Source : C:\Tools\nginx-1.31.10\
-     Dest : C:\RekitBundle\portable\portable-nginx\
+     Dest : D:\RekitBundle\portable\portable-nginx\
 
     Files : *.*
 	    
@@ -77,18 +77,18 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           98,292,670 Bytes/sec.
-   Speed :            5,624.352 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 10:01:24 AM
+   Speed :           110,930,299 Bytes/sec.
+   Speed :             6,347.483 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:24:29 AM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 10:01:24 AM
+  Started : Sunday, December 13, 2026 10:24:29 AM
    Source : C:\Tools\php\
-     Dest : C:\RekitBundle\portable\portable-php\
+     Dest : D:\RekitBundle\portable\portable-php\
 
     Files : *.*
 	    
@@ -103,21 +103,21 @@
     Dirs :         8         8         0         0         0         0
    Files :        83        83         0         0         0         0
    Bytes :  101.95 m  101.95 m         0         0         0         0
-   Times :   0:00:21   0:00:01                       0:00:00   0:00:00
+   Times :   0:00:11   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           87,773,864 Bytes/sec.
-   Speed :            5,022.461 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 10:01:25 AM
+   Speed :           164,474,718 Bytes/sec.
+   Speed :             9,411.319 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:24:30 AM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 10:01:25 AM
+  Started : Sunday, December 13, 2026 10:24:30 AM
    Source : C:\Tools\zstd\
-     Dest : C:\RekitBundle\portable\portable-zstd\
+     Dest : D:\RekitBundle\portable\portable-zstd\
 
     Files : *.*
 	    
@@ -132,10 +132,10 @@
     Dirs :         9         9         0         0         0         0
    Files :        31        31         0         0         0         0
    Bytes :    4.21 m    4.21 m         0         0         0         0
-   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Times :   0:00:01   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           68,065,261 Bytes/sec.
-   Speed :            3,894.726 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 10:01:25 AM
+   Speed :           37,493,576 Bytes/sec.
+   Speed :            2,145.400 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:24:30 AM
 

@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "0.6.0",
-  "capturedAt": "2026-12-13T10:00:27.5387757Z",
+  "capturedAt": "2026-12-13T10:23:54.0056243Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -705,117 +705,6 @@
       "link": "https://example.com/widget"
     },
     {
-      "id": "iis-express",
-      "name": "IIS 10.0 Express",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "10.0.11304",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "microsoft-net-sdk-from-visual-studio",
-      "name": "Microsoft .NET SDK 11.0.100 (x64) from Visual Studio",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "44.11.32122",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "microsoft-sql-server-2016-management-objects",
-      "name": "Microsoft SQL Server 2016 Management Objects  (x64)",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "13.2.5026.0",
-      "scope": "machine",
-      "category": "app",
-      "link": "http://go.microsoft.com/fwlink/?LinkId=149838"
-    },
-    {
-      "id": "microsoft-system-clr-types-sql-server-2016",
-      "name": "Microsoft System CLR Types for SQL Server 2016",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "13.2.5026.0",
-      "scope": "machine",
-      "category": "app",
-      "link": "http://go.microsoft.com/fwlink/?LinkId=TestMSI"
-    },
-    {
-      "id": "microsoft-visual-studio",
-      "name": "Microsoft Visual Studio Installer",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "4.12.34.54489",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "microsoft-visual-studio-tools-applications-2022",
-      "name": "Microsoft Visual Studio Tools for Applications 2022",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "17.1.37110",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "microsoft-application-compatibility-fix-database",
-      "name": "Microsoft Windows Application Compatibility Fix Database",
-      "tier": "D",
-      "source": "manual",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "mozilla-maintenance-service",
-      "name": "Mozilla Maintenance Service",
-      "publisher": "Mozilla",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "161.0.1",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "powershell-extensions-sql-server-2016",
-      "name": "PowerShell Extensions for SQL Server 2016",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "13.2.5026.0",
-      "scope": "machine",
-      "category": "app",
-      "link": "http://go.microsoft.com/fwlink/?LinkId=SQLServerPowerShell"
-    },
-    {
-      "id": "vs-coreeditorfonts",
-      "name": "vs_CoreEditorFonts",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "17.7.40001",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
-      "id": "sdk-addon",
-      "name": "Windows SDK AddOn",
-      "publisher": "Microsoft Corporation",
-      "tier": "D",
-      "source": "manual",
-      "capturedVersion": "10.1.0.0",
-      "scope": "machine",
-      "category": "app"
-    },
-    {
       "id": "portable-apache24",
       "name": "Apache24",
       "tier": "E",
@@ -868,8 +757,63 @@
       "tier": "A"
     },
     {
+      "name": "IIS 10.0 Express",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft .NET SDK 11.0.100 (x64) from Visual Studio",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft SQL Server 2016 Management Objects  (x64)",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft System CLR Types for SQL Server 2016",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Visual Studio Installer",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Visual Studio Tools for Applications 2022",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Windows Application Compatibility Fix Database",
+      "tier": "D",
+      "reason": "Part of Windows; it comes back with Windows itself"
+    },
+    {
+      "name": "Mozilla Maintenance Service",
+      "tier": "D",
+      "reason": "Installed by Firefox; it comes back when Mozilla Firefox (x64 en-US) reinstalls"
+    },
+    {
+      "name": "PowerShell Extensions for SQL Server 2016",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "vs_CoreEditorFonts",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
       "name": "Windows Feedback Hub",
       "tier": "D"
+    },
+    {
+      "name": "Windows SDK AddOn",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
     },
     {
       "name": "Winget Source",
@@ -948,7 +892,7 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-5 Ex Virtual Adapter",
+        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
         "provider": "Mellanox Technologies Ltd.",
         "version": "23.4.26054.1",
         "inf": "oem5.inf"
@@ -1013,7 +957,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T10:01:20.5924411Z",
+    "builtAt": "2026-12-13T10:24:24.048954Z",
     "toolVersion": "0.6.0",
     "installers": [],
     "portable": [
@@ -1086,19 +1030,12 @@
     "nvidiaSettingCount": 0,
     "osDisk": {
       "number": 0,
-      "model": "Virtual_Disk NVME Premium",
+      "model": "Msft Virtual Disk",
       "sizeBytes": 161061273600,
-      "serial": "B179_DC1D_F108_4DC6_A3B8_DFC5_3F3B_FA01.",
-      "bus": "NVMe"
+      "bus": "SAS"
     },
     "autounattendWritten": true,
     "priorityFile": "priority.json",
-    "problems": [
-      {
-        "severity": "error",
-        "area": "Bundle",
-        "message": "The bundle is on the OS drive (C:). Windows setup will erase it; move it to another drive before reinstalling."
-      }
-    ]
+    "problems": []
   }
 }
