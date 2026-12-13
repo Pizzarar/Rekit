@@ -79,6 +79,7 @@ public sealed partial class RegistryUninstallScanner
             app.InstallLocation ??= e.InstallLocation;
             app.HelpLink ??= e.HelpLink;
             app.Publisher ??= e.Publisher;
+            app.ProgramDirHint ??= ProgramDirFromUninstall(e.UninstallString);
             if (e.UninstallString?.StartsWith("\"steam://", StringComparison.OrdinalIgnoreCase) == true ||
                 e.UninstallString?.Contains("steam://uninstall", StringComparison.OrdinalIgnoreCase) == true ||
                 e.KeyName.StartsWith("Steam App ", StringComparison.OrdinalIgnoreCase))
@@ -87,6 +88,24 @@ public sealed partial class RegistryUninstallScanner
             }
         }
         return byKey.Values.ToList();
+    }
+
+    /// <summary>"C:\Program Files\VLC\uninstall.exe" /S gives C:\Program Files\VLC. MsiExec and Windows' own folders give null.</summary>
+    public static string? ProgramDirFromUninstall(string? uninstall)
+    {
+        if (string.IsNullOrWhiteSpace(uninstall)) return null;
+        var u = uninstall.Trim();
+        string exe;
+        if (u.StartsWith('"')) { var end = u.IndexOf('"', 1); if (end < 0) return null; exe = u[1..end]; }
+        else { var i = u.IndexOf(".exe", StringComparison.OrdinalIgnoreCase); if (i < 0) return null; exe = u[..(i + 4)]; }
+        if (!exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || exe.Length < 4 || exe[1] != ':') return null;
+        var dir = Rekit.Core.Paths.PathUtil.GetParent(exe);
+        if (dir is null) return null;
+        if (dir.Contains(@"\Windows\", StringComparison.OrdinalIgnoreCase) || dir.EndsWith(@"\Windows", StringComparison.OrdinalIgnoreCase)) return null;
+        if (dir.Contains("Package Cache", StringComparison.OrdinalIgnoreCase)) return null;
+        // An uninstaller in a "uninstall" subfolder still lives inside the app's folder.
+        if (Rekit.Core.Paths.PathUtil.GetFileName(dir).StartsWith("unins", StringComparison.OrdinalIgnoreCase)) dir = Rekit.Core.Paths.PathUtil.GetParent(dir) ?? dir;
+        return dir.Length <= 3 ? null : dir;
     }
 }
 

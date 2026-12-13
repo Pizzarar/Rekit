@@ -43,3 +43,26 @@ Set-ItemProperty 'HKCU:\Control Panel\Mouse' MouseSpeed '0'
 Set-ItemProperty 'HKCU:\Control Panel\Mouse' MouseThreshold1 '0'
 Set-ItemProperty 'HKCU:\Control Panel\Mouse' MouseThreshold2 '0'
 "seeded" | Out-File (Join-Path $Out 'seeded.txt')
+
+# Cleanup view: a big disk image in Documents (copied folder, so Rekit should leave it out of the bundle),
+# a small note next to it (must be copied), a leftover AppData folder from an app that isn't installed,
+# and Explorer history saying WinMerge was last opened in January 2024 (so it starts unticked).
+$docs = [Environment]::GetFolderPath('MyDocuments')
+fsutil file createnew (Join-Path $docs 'rekit-ci-disk.iso') 629145600 | Out-Null
+Set-Content (Join-Path $docs 'rekit-ci-note.txt') 'rekit-ci-userdata'
+$old = Join-Path $env:LOCALAPPDATA 'ContosoOldTool'
+New-Item -ItemType Directory -Force $old | Out-Null
+fsutil file createnew (Join-Path $old 'cache.bin') 1181116006 | Out-Null
+function Rot13([string]$s) {
+  -join ($s.ToCharArray() | ForEach-Object {
+    $c = [int]$_
+    if ($c -ge 65 -and $c -le 90) { [char](65 + ($c - 65 + 13) % 26) }
+    elseif ($c -ge 97 -and $c -le 122) { [char](97 + ($c - 97 + 13) % 26) }
+    else { $_ } })
+}
+$ua = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count'
+New-Item -Force $ua -ErrorAction SilentlyContinue | Out-Null
+$rec = New-Object byte[] 72
+[BitConverter]::GetBytes([DateTime]::new(2024, 1, 15, 12, 0, 0, 'Utc').ToFileTimeUtc()).CopyTo($rec, 60)
+New-ItemProperty -Force $ua -Name (Rot13 '{6D809377-6AF0-444B-8957-A3773F02200E}\WinMerge\WinMergeU.exe') -PropertyType Binary -Value $rec | Out-Null
+"cleanup seeded" | Out-File (Join-Path $Out 'seeded.txt') -Append

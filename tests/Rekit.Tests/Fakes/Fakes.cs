@@ -181,6 +181,9 @@ public sealed class FakeRegistry : IRegistry
 
     public bool KeyExists(RegHive hive, RegView view, string path) => _keys.ContainsKey(K(hive, view, path));
 
+    public IReadOnlyList<string> GetValueNames(RegHive hive, RegView view, string path) =>
+        _keys.TryGetValue(K(hive, view, path), out var d) ? d.Keys.ToList() : [];
+
     private readonly Dictionary<string, RegKind> _kinds = new(StringComparer.OrdinalIgnoreCase);
 
     public RegKind? GetValueKind(RegHive hive, RegView view, string path, string name)

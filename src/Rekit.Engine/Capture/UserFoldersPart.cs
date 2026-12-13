@@ -19,17 +19,26 @@ public sealed class UserFoldersPart : IBundlePart
             if (!ctx.Fs.DirectoryExists(src)) continue;
             var dest = ctx.Bundle.UserData(u.Name);
             ctx.Log($"Copying {src} ({u.FileCount} files)");
-            var r = await Robocopy.RunAsync(ctx.Proc, src, dest, PathUtil.Combine(ctx.Bundle.Logs, "robocopy-userdata.log"), false, null, null, ct);
+            var skip = SkipUnder(ctx, src);
+            var skipDirs = skip.Where(ctx.Fs.DirectoryExists).ToList();
+            var skipFiles = skip.Where(ctx.Fs.FileExists).ToList();
+            if (skip.Count > 0) ctx.Log($"Leaving out {skip.Count} item(s) unticked on the cleanup view");
+            var r = await Robocopy.RunAsync(ctx.Proc, src, dest, PathUtil.Combine(ctx.Bundle.Logs, "robocopy-userdata.log"), false, skipDirs, skipFiles, ct);
             if (!r.Success)
             {
                 ctx.Problem("User folders", $"{u.Name}: {r.Summary}. {r.Error}", "error");
                 continue;
             }
             var a = FsWalker.Measure(ctx.Fs, src);
+            var skipped = skipFiles.Count + skipDirs.Sum(d => FsWalker.Measure(ctx.Fs, d).Files);
             var b = FsWalker.Measure(ctx.Fs, dest);
-            var ok = b.Files >= a.Files;
-            if (!ok) ctx.Problem("User folders", $"{u.Name}: the copy has {b.Files} files but the source has {a.Files}. Check logs\\robocopy-userdata.log before you wipe.", "error");
+            var ok = b.Files >= a.Files - skipped;
+            if (!ok) ctx.Problem("User folders", $"{u.Name}: the copy has {b.Files} files but the source has {a.Files - skipped} to copy. Check logs\\robocopy-userdata.log before you wipe.", "error");
             ctx.Info.UserData.Add(new BundledUserFolder { Name = u.Name, Dir = ctx.Bundle.Relative(dest), Files = b.Files, Bytes = b.Bytes, Verified = ok });
         }
     }
+
+    /// <summary>Skip paths from the cleanup view that sit inside <paramref name="root"/>, expanded for this machine.</summary>
+    public static List<string> SkipUnder(BundleContext ctx, string root) =>
+        ctx.Manifest.SkipPaths.Select(ctx.Tokens.Expand).Where(p => PathUtil.IsUnder(p, root) && !PathUtil.IsUnder(root, p)).ToList();
 }

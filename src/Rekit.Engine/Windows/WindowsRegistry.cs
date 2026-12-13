@@ -13,6 +13,7 @@ public sealed class WindowsRegistry : IRegistry
     public IReadOnlyList<string> GetSubKeyNames(RegHive hive, RegView view, string path) => _read.GetSubKeyNames(hive, view, path);
     public object? GetValue(RegHive hive, RegView view, string path, string name) => _read.GetValue(hive, view, path, name);
     public bool KeyExists(RegHive hive, RegView view, string path) => _read.KeyExists(hive, view, path);
+    public IReadOnlyList<string> GetValueNames(RegHive hive, RegView view, string path) => _read.GetValueNames(hive, view, path);
 
     private static RegistryKey Base(RegHive hive, RegView view) => RegistryKey.OpenBaseKey(
         hive == RegHive.LocalMachine ? RegistryHive.LocalMachine : RegistryHive.CurrentUser,

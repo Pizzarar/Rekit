@@ -32,12 +32,24 @@ public static class ScanSetup
         return d;
     }
 
-    public static ScanOptions Options(string outDir, string workDir) => new()
+    public static ScanOptions Options(string outDir, string workDir)
     {
-        WorkDir = workDir,
-        SavedMatchesFile = Path.Combine(outDir, "matches.json"),
-        RecipeFolders = [Path.Combine(outDir, "recipes")],
-    };
+        var o = new ScanOptions
+        {
+            WorkDir = workDir,
+            SavedMatchesFile = Path.Combine(outDir, "matches.json"),
+            RecipeFolders = [Path.Combine(outDir, "recipes")],
+        };
+        // Apps on the bundle's install-first list are never left out for being unused.
+        var priority = Path.Combine(outDir, "priority.json");
+        try
+        {
+            if (File.Exists(priority))
+                o.KeepAppIds.AddRange(Rekit.Engine.Priority.PriorityList.Parse(File.ReadAllText(priority)).Select(p => p.Id));
+        }
+        catch { /* unreadable priority.json: the defaults still apply */ }
+        return o;
+    }
 
     public static void TryDelete(string dir)
     {

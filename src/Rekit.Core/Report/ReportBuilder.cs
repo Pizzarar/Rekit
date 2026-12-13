@@ -74,7 +74,7 @@ public static class ReportBuilder
         }
 
         doc.H2("Apps");
-        doc.Table(["Name", "Version", "Publisher", "Tier", "Source / id", "Pin", "Notes"],
+        doc.Table(["Name", "Version", "Publisher", "Tier", "Source / id", "Last opened", "Size", "Pin", "Notes"],
             scan.Apps.Where(a => a.Include)
                 .OrderBy(a => a.Category == AppCategory.Runtime ? 0 : 1).ThenBy(a => a.Tier).ThenBy(a => a.Name, StringComparer.OrdinalIgnoreCase)
                 .Select(a => new[]
@@ -87,6 +87,8 @@ public static class ReportBuilder
                         Tier.C => "recipe " + string.Join(", ", a.Recipes),
                         _ => "",
                     },
+                    a.LastUsedUtc is null ? "unknown" : Format.Date(a.LastUsedUtc),
+                    Format.Bytes(a.SizeBytes),
                     a.PinVersion ? "yes" : "",
                     string.Join("; ", a.Recipes.Select(r => "recipe " + r).Concat(a.Notes).Concat(a.Category == AppCategory.Runtime ? ["runtime, installed first"] : [])),
                 }));
@@ -97,6 +99,8 @@ public static class ReportBuilder
             doc.H3("Excluded");
             doc.Bullets(excluded.Select(a => $"{a.Name} ({a.Tier})" + (a.ExcludedReason is null ? "" : ": " + a.ExcludedReason)));
         }
+
+        CleanupSection(doc, scan);
 
         doc.H2("Game libraries");
         doc.Table(["Launcher", "Path", "Games", "Size", "Re-link", "Note"],
@@ -140,5 +144,37 @@ public static class ReportBuilder
             doc.Bullets(info.Select(f => $"{f.Area}: {f.Message}"));
         }
         return doc;
+    }
+
+    /// <summary>Apps not opened lately, big files and folders on the OS drive, and what the bundle leaves out.</summary>
+    public static void CleanupSection(ReportDocument doc, ScanResult scan)
+    {
+        var unused = scan.Apps.Where(a => a.Unused).OrderBy(a => a.LastUsedUtc).ToList();
+        if (unused.Count == 0 && scan.BigItems.Count == 0) return;
+        doc.H2("Cleanup");
+        doc.P("Only the OS drive is wiped, so only it is looked at. Rekit never deletes anything here: unticking only keeps a copy out of the bundle.");
+        if (unused.Count > 0)
+        {
+            doc.H3("Apps not opened lately");
+            doc.Table(["App", "Last opened", "From", "Reinstalled?"],
+                unused.Select(a => new[] { a.Name, Format.Date(a.LastUsedUtc), a.LastUsedSource ?? "", a.Include ? "yes (kept)" : "no, left out" }));
+        }
+        var known = scan.Apps.Count(a => a.LastUsedUtc is not null);
+        doc.P($"Last opened is known for {known} of {scan.Apps.Count} apps; the rest show \"unknown\" and are never left out for it.");
+        if (scan.BigItems.Count > 0)
+        {
+            var left = scan.BigItems.Where(b => b.CopiedByRekit && !b.Include).ToList();
+            doc.H3("Biggest files and folders");
+            if (left.Count > 0) doc.P($"{left.Count} item(s) ({Format.Bytes(left.Sum(b => b.SizeBytes))}) are left out of the bundle.");
+            doc.Table(["Path", "Size", "Changed", "What happens", "Note"],
+                scan.BigItems.Select(b => new[]
+                {
+                    $"`{b.Path}`" + (b.IsFolder ? "\\" : ""),
+                    Format.Bytes(b.SizeBytes),
+                    Format.Date(b.LastWriteUtc),
+                    b.CopiedByRekit && !b.Include ? "Left out of the bundle" : b.WhatHappens,
+                    b.Hint ?? "",
+                }));
+        }
     }
 }

@@ -83,6 +83,8 @@
             <TextBox Width="200" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0" VerticalContentAlignment="Center" />
             <CheckBox Content="Show excluded" IsChecked="{Binding ShowExcluded}" />
             <CheckBox Content="Only matches to confirm" IsChecked="{Binding OnlyToConfirm}" />
+            <CheckBox Content="Only not opened in 90 days" IsChecked="{Binding OnlyUnused}"
+                      ToolTip="Apps Windows last saw starting more than 90 days ago. They start unticked, except Steam, Bitwarden and anything on the install-first list. Apps with no record show 'unknown' and stay ticked." />
             <TextBlock Text="Publisher" VerticalAlignment="Center" Margin="6,0,6,0" />
             <ComboBox Width="200" ItemsSource="{Binding Publishers}" SelectedItem="{Binding SelectedPublisher}" Margin="0,0,6,0" />
             <Button Content="Exclude publisher" Command="{Binding ExcludePublisherCommand}" />
@@ -125,12 +127,61 @@
               <DataGridTextColumn Header="Source" Binding="{Binding Source}" IsReadOnly="True" />
               <DataGridTextColumn Header="winget id" Binding="{Binding WingetId, UpdateSourceTrigger=LostFocus}" Width="220" />
               <DataGridCheckBoxColumn Header="Confirmed" Binding="{Binding Confirmed, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Header="Last opened" Binding="{Binding LastUsed}" IsReadOnly="True">
+                <DataGridTextColumn.CellStyle>
+                  <Style TargetType="DataGridCell">
+                    <Setter Property="ToolTip" Value="{Binding LastUsedTip}" />
+                  </Style>
+                </DataGridTextColumn.CellStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Header="Size" Binding="{Binding Size, Converter={StaticResource Bytes}}" IsReadOnly="True" />
               <DataGridTextColumn Header="Version" Binding="{Binding Version}" IsReadOnly="True" />
               <DataGridCheckBoxColumn Header="Pin" Binding="{Binding Pin, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" IsReadOnly="True" Width="160" />
               <DataGridTextColumn Header="Match" Binding="{Binding MatchText}" IsReadOnly="True" Width="180" />
               <DataGridTextColumn Header="Kind" Binding="{Binding Category}" IsReadOnly="True" />
               <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" IsReadOnly="True" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="Big files on C:">
+        <DockPanel Margin="6">
+          <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="#555"
+                     Text="The biggest files and folders on the OS drive, the only drive a reset wipes. Rekit never deletes anything here. The tick only decides whether a copy goes into the bundle, and only for things the bundle would copy (inside a ticked user folder or settings folder). Installers, disk images, caches and folders left over from removed apps start unticked. Everything else on this list goes away with the reset unless you move it yourself." />
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <TextBlock Text="Selected rows:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <Button Content="Copy into the bundle" Command="{Binding SetBigCommand}" CommandParameter="include" />
+            <Button Content="Leave out" Command="{Binding SetBigCommand}" CommandParameter="exclude" />
+          </WrapPanel>
+          <TextBlock DockPanel.Dock="Bottom" Text="{Binding BigCounts}" Margin="0,6,0,0" Foreground="#555" />
+          <DataGrid x:Name="BigGrid" ItemsSource="{Binding BigItems}" SelectionMode="Extended" SelectionChanged="BigGrid_SelectionChanged">
+            <DataGrid.RowStyle>
+              <Style TargetType="DataGridRow">
+                <Setter Property="ToolTip" Value="Double-click to open its folder" />
+                <EventSetter Event="MouseDoubleClick" Handler="BigRow_DoubleClick" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Leftover}" Value="True">
+                    <Setter Property="Background" Value="#FFF7E0" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Copy">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <CheckBox IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanToggle}" HorizontalAlignment="Center" Margin="0" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="Path" Binding="{Binding Path}" IsReadOnly="True" Width="380" />
+              <DataGridTextColumn Header="Size" Binding="{Binding Size, Converter={StaticResource Bytes}}" IsReadOnly="True" SortMemberPath="Size" />
+              <DataGridTextColumn Header="Changed" Binding="{Binding Modified, Converter={StaticResource Date}}" IsReadOnly="True" />
+              <DataGridTextColumn Header="Where" Binding="{Binding Area}" IsReadOnly="True" />
+              <DataGridTextColumn Header="What happens" Binding="{Binding What}" IsReadOnly="True" Width="260" />
+              <DataGridTextColumn Header="Note" Binding="{Binding Hint}" IsReadOnly="True" Width="*" />
             </DataGrid.Columns>
           </DataGrid>
         </DockPanel>
