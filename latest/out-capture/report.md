@@ -1,6 +1,6 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 15:41 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 15:55 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -202,7 +202,7 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 23.5 GB | 149.9 GB |
+| C: (OS) | Fixed | NTFS | Windows | 23.6 GB | 149.9 GB |
 | D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
 
 ## Scan notes

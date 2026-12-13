@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:15 PM
+  Started : Sunday, December 13, 2026 4:04:24 PM
    Source : D:\RekitBundle\portable\portable-apache24\
      Dest : C:\Tools\Apache24\
 
@@ -20,19 +20,19 @@
     Dirs :        18        18        18         0         0         0
    Files :       821       821         0         0         0         0
    Bytes :   34.97 m   34.97 m         0         0         0         0
-   Times :   0:00:06   0:00:00                       0:00:00   0:00:00
+   Times :   0:00:12   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           88,795,104 Bytes/sec.
-   Speed :            5,080.896 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Speed :           47,015,869 Bytes/sec.
+   Speed :            2,690.270 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\portable\portable-helloportable\
      Dest : C:\Tools\HelloPortable\
 
@@ -50,18 +50,14 @@
    Files :         2         2         0         0         0         0
    Bytes :    64.0 k    64.0 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :           65,562,000 Bytes/sec.
-   Speed :            3,751.488 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\portable\portable-nginx\
      Dest : C:\Tools\nginx-1.31.10\
 
@@ -81,16 +77,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           431,395,611 Bytes/sec.
-   Speed :            24,684.654 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Speed :           337,613,956 Bytes/sec.
+   Speed :            19,318.426 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\portable\portable-php\
      Dest : C:\Tools\php\
 
@@ -110,16 +106,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           1,979,788,277 Bytes/sec.
-   Speed :             113,284.391 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Speed :           1,909,081,553 Bytes/sec.
+   Speed :             109,238.523 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\portable\portable-zstd\
      Dest : C:\Tools\zstd\
 
@@ -139,16 +135,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           184,343,416 Bytes/sec.
-   Speed :            10,548.215 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Speed :           142,717,483 Bytes/sec.
+   Speed :             8,166.360 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\userdata\Desktop\
      Dest : C:\Users\runneradmin\Desktop\
 
@@ -166,18 +162,14 @@
    Files :         2         1         1         0         0         0
    Bytes :     1.4 k       282     1.1 k         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             282,000 Bytes/sec.
-   Speed :              16.136 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\userdata\Documents\
      Dest : C:\Users\runneradmin\Documents\
 
@@ -199,14 +191,14 @@
 
    Speed :             441,000 Bytes/sec.
    Speed :              25.234 MegaBytes/min.
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\userdata\Pictures\
      Dest : C:\Users\runneradmin\Pictures\
 
@@ -224,14 +216,14 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\userdata\Videos\
      Dest : C:\Users\runneradmin\Videos\
 
@@ -249,14 +241,14 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Sunday, December 13, 2026 3:49:16 PM
+  Started : Sunday, December 13, 2026 4:04:25 PM
    Source : D:\RekitBundle\userdata\Music\
      Dest : C:\Users\runneradmin\Music\
 
@@ -274,5 +266,5 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Sunday, December 13, 2026 3:49:16 PM
+   Ended : Sunday, December 13, 2026 4:04:25 PM
 

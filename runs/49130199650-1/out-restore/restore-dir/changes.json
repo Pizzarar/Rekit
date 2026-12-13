@@ -1,0 +1,95 @@
+{
+  "changes": [
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.8802222Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "name": "AppsUseLightTheme",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9194178Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "name": "SystemUsesLightTheme",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9305996Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "name": "HideFileExt",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9797358Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "name": "Hidden",
+      "oldKind": "DWord",
+      "oldValue": "2",
+      "newKind": "DWord",
+      "newValue": "1",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9912186Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Control Panel\\Mouse",
+      "name": "MouseSpeed",
+      "oldKind": "String",
+      "oldValue": "1",
+      "newKind": "String",
+      "newValue": "0",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9920714Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Control Panel\\Mouse",
+      "name": "MouseThreshold1",
+      "oldKind": "String",
+      "oldValue": "6",
+      "newKind": "String",
+      "newValue": "0",
+      "reverted": true
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-13T16:04:25.9925865Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Control Panel\\Mouse",
+      "name": "MouseThreshold2",
+      "oldKind": "String",
+      "oldValue": "10",
+      "newKind": "String",
+      "newValue": "0",
+      "reverted": true
+    }
+  ]
+}

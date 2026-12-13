@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-13T15:41:10.1319015Z",
+  "capturedAt": "2026-12-13T15:55:55.7712998Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -949,7 +949,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T15:44:47.2735002Z",
+    "builtAt": "2026-12-13T15:59:32.375916Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1060,7 +1060,7 @@
       "number": 0,
       "model": "Virtual_Disk NVME Premium",
       "sizeBytes": 161061273600,
-      "serial": "E7B6_9B92_E00F_48C9_84D8_7208_423A_5A01.",
+      "serial": "5EEF_0AEC_97EC_4FB3_B469_EDB9_DE32_5201.",
       "bus": "NVMe"
     },
     "autounattendWritten": true,
