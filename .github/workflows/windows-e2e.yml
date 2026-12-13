@@ -1,0 +1,198 @@
+name: windows-e2e
+
+# Real-Windows test of Rekit: build and unit-test on Windows, capture a seeded runner, restore the bundle on a
+# second, fresh runner, and check what came back. Results (summaries, reports, logs) go to the ci-results branch
+# so they can be read without downloading artifacts.
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  REKIT_TEST_PASSWORD: 'ci-throwaway-password'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Unit tests on Windows
+        run: dotnet test -c Release --logger "trx;LogFileName=tests.trx" --results-directory ci-out
+      - name: Publish Rekit.exe and Rekit.com
+        run: dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+      - name: Rekit.com smoke test (output, exit codes)
+        shell: pwsh
+        run: |
+          $o = & .\publish\Rekit.com --help | Out-String
+          "help exit $LASTEXITCODE"; if ($LASTEXITCODE -ne 0 -or $o -notmatch 'Usage:') { throw 'Rekit.com --help failed' }
+          & .\publish\Rekit.com --bogus *> $null
+          "bad-arg exit $LASTEXITCODE"; if ($LASTEXITCODE -ne 2) { throw "expected exit 2, got $LASTEXITCODE" }
+          & .\publish\Rekit.com --verify --bundle C:\does-not-exist *> $null
+          "verify-missing exit $LASTEXITCODE"
+          "Rekit.com: help 0, bad argument 2" | Out-File ci-out\smoke.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rekit-exe
+          path: publish/Rekit.*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-build
+          path: ci-out
+
+  capture:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rekit-exe
+          path: rekit
+      - name: Machine facts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci-out | Out-Null
+          $f = @(
+            "OS: $((Get-CimInstance Win32_OperatingSystem).Caption) $([Environment]::OSVersion.Version)",
+            "User: $env:USERNAME  admin: $(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators'))",
+            "Drives: $((Get-PSDrive -PSProvider FileSystem | ForEach-Object { "$($_.Name): $([math]::Round($_.Free/1GB))GB free" }) -join ', ')"
+          )
+          $f | Tee-Object ci-out\machine-capture.txt
+      - name: winget
+        shell: pwsh
+        run: ./tools/ci/ensure-winget.ps1
+      - name: Seed apps, configs and settings
+        shell: pwsh
+        run: ./tools/ci/seed.ps1 -Out ci-out
+      - name: Capture and build the bundle
+        shell: pwsh
+        run: |
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          & .\rekit\Rekit.com --build --out C:\RekitBundle --portable C:\Tools --no-userdata 2>&1 | Tee-Object ci-out\capture.txt
+          $code = $LASTEXITCODE
+          "capture exit $code in $([math]::Round($sw.Elapsed.TotalMinutes,1)) min" | Tee-Object ci-out\capture-time.txt
+          if ($code -ne 0) { exit $code }
+      - name: Verify the bundle
+        shell: pwsh
+        run: |
+          & .\rekit\Rekit.com --verify --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\verify.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Summary
+        if: always()
+        shell: pwsh
+        run: |
+          ./tools/ci/summary.ps1 -Bundle C:\RekitBundle -Out ci-out -Title Capture
+          Copy-Item C:\RekitBundle\report.md, C:\RekitBundle\checklist.md, C:\RekitBundle\manifest.json ci-out -ErrorAction SilentlyContinue
+          Copy-Item C:\RekitBundle\logs ci-out\capture-logs -Recurse -ErrorAction SilentlyContinue
+          Get-ChildItem C:\RekitBundle -Directory | ForEach-Object { "{0,-14} {1,8:n1} MB" -f $_.Name, ((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB) } | Tee-Object ci-out\bundle-size.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle
+          path: C:\RekitBundle
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-capture
+          path: ci-out
+
+  restore:
+    needs: capture
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle
+          path: C:\RekitBundle
+      - name: winget
+        shell: pwsh
+        run: ./tools/ci/ensure-winget.ps1
+      - name: Dry run
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci-out | Out-Null
+          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle --dry-run 2>&1 | Tee-Object ci-out\dry-run.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore
+        shell: pwsh
+        run: |
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\restore.txt
+          $code = $LASTEXITCODE
+          "restore exit $code in $([math]::Round($sw.Elapsed.TotalMinutes,1)) min" | Tee-Object ci-out\restore-time.txt
+      - name: Restore again (every step must be safe to repeat)
+        shell: pwsh
+        run: |
+          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\restore-again.txt
+          "second restore exit $LASTEXITCODE" | Tee-Object -Append ci-out\restore-time.txt
+      - name: Check what came back
+        shell: pwsh
+        run: ./tools/ci/check-restore.ps1 -Bundle C:\RekitBundle -Out ci-out
+      - name: Revert settings
+        if: always()
+        shell: pwsh
+        run: |
+          & C:\RekitBundle\Rekit.com --revert-settings --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\revert.txt
+          $p = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+          "after revert: HideFileExt=$($p.HideFileExt) Hidden=$($p.Hidden)" | Tee-Object -Append ci-out\revert.txt
+      - name: Collect
+        if: always()
+        shell: pwsh
+        run: |
+          Copy-Item C:\RekitBundle\restore ci-out\restore-dir -Recurse -ErrorAction SilentlyContinue
+          Copy-Item C:\RekitBundle\logs ci-out\restore-logs -Recurse -ErrorAction SilentlyContinue
+          Copy-Item C:\RekitBundle\state.json ci-out -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-restore
+          path: ci-out
+
+  results:
+    needs: [build, capture, restore]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          path: out
+      - name: Push results to the ci-results branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config --global user.name "rekit-ci"
+          git config --global user.email "rekit-ci@users.noreply.github.com"
+          git clone --depth 1 --branch ci-results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res 2>/dev/null || {
+            mkdir res && cd res && git init -q && git checkout -q -b ci-results && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && cd ..; }
+          dest="res/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$dest"
+          cp -r out/* "$dest/" || true
+          find "$dest" -type f -size +5M -delete
+          cat > "$dest/RUN.md" <<EOF
+          run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          ref: ${GITHUB_REF_NAME}  sha: ${GITHUB_SHA}
+          build: ${{ needs.build.result }}  capture: ${{ needs.capture.result }}  restore: ${{ needs.restore.result }}
+          EOF
+          rm -rf res/latest && mkdir -p res/latest && cp -r "$dest"/. res/latest/
+          cd res && git add -A && git commit -qm "CI results ${GITHUB_RUN_ID} (${GITHUB_REF_NAME} ${GITHUB_SHA::7})" && git push -q origin ci-results

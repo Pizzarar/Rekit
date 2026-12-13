@@ -1,0 +1,9 @@
+# Apps the CI capture runner installs on top of GitHub's image; the restore runner must get them back.
+Notepad++.Notepad++
+VideoLAN.VLC
+voidtools.Everything
+qBittorrent.qBittorrent
+WinMerge.WinMerge
+KeePassXCTeam.KeePassXC
+Audacity.Audacity
+OBSProject.OBSStudio

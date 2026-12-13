@@ -13,6 +13,7 @@ public sealed class SecretPrompt : Window
     private readonly TextBlock _error = new() { Foreground = Brushes.Firebrick, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
     private readonly bool _confirm;
     public const int MinLength = 8;
+    public const string TestPasswordVariable = "REKIT_TEST_PASSWORD";
 
     public string? Secret { get; private set; }
 
@@ -64,6 +65,12 @@ public sealed class SecretPrompt : Window
     /// <summary>Shows the prompt on the UI thread from any thread. Null when cancelled.</summary>
     public static string? Ask(SecretRequest req, string okLabel = "OK", string cancelLabel = "Skip")
     {
+        // Unattended tests only (CI, the VM loop): a throwaway password from the environment instead of the box.
+        if (Environment.GetEnvironmentVariable(TestPasswordVariable) is { Length: >= MinLength } test)
+        {
+            Console.WriteLine($"Using the test password from {TestPasswordVariable} for \"{req.Title}\".");
+            return test;
+        }
         var app = Application.Current;
         if (app is null) return null;
         return app.Dispatcher.Invoke(() =>
