@@ -64,6 +64,17 @@ public class LastUsedTests
     }
 
     [Fact]
+    public void Per_user_installs_match_through_the_local_appdata_folder_id()
+    {
+        var reg = Assist((@"{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}\Programs\WinMerge\WinMergeU.exe", new DateTime(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc)));
+        var sys = new FakeSystemInfo();
+        var wm = new AppEntry { Name = "WinMerge x64", ProgramDirHint = RegistryUninstallScanner.ProgramDirFromUninstall(sys.LocalAppData + @"\Programs\WinMerge\unins000.exe") };
+        var lu = new LastUsedScanner(new FakeFileSystem(), reg, sys);
+        lu.Apply([wm], lu.Read());
+        Assert.Equal(2024, wm.LastUsedUtc?.Year);
+    }
+
+    [Fact]
     public void Unused_apps_are_left_out_but_steam_bitwarden_priority_and_unknown_stay()
     {
         DateTime old = Now.AddDays(-200), recent = Now.AddDays(-10);

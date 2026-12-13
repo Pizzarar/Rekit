@@ -64,5 +64,13 @@ $ua = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBF
 New-Item -Force $ua -ErrorAction SilentlyContinue | Out-Null
 $rec = New-Object byte[] 72
 [BitConverter]::GetBytes([DateTime]::new(2024, 1, 15, 12, 0, 0, [DateTimeKind]::Utc).ToFileTimeUtc()).CopyTo($rec, 60)
-New-ItemProperty -Force $ua -Name (Rot13 '{6D809377-6AF0-444B-8957-A3773F02200E}\WinMerge\WinMergeU.exe') -PropertyType Binary -Value $rec | Out-Null
+# winget may install WinMerge per user (AppData\Local\Programs) or for everyone (Program Files); Explorer writes
+# the path with a known-folder id in front, so do the same for wherever it landed.
+$exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)} -Filter WinMergeU.exe -Recurse -Depth 3 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+$name = if (-not $exe) { '{6D809377-6AF0-444B-8957-A3773F02200E}\WinMerge\WinMergeU.exe' }
+  elseif ($exe.StartsWith("$env:LOCALAPPDATA\", 'OrdinalIgnoreCase')) { '{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}' + $exe.Substring($env:LOCALAPPDATA.Length) }
+  elseif ($exe.StartsWith("$env:ProgramFiles\", 'OrdinalIgnoreCase')) { '{6D809377-6AF0-444B-8957-A3773F02200E}' + $exe.Substring($env:ProgramFiles.Length) }
+  else { $exe }
+"UserAssist record for $exe as $name" | Out-File (Join-Path $Out 'seeded.txt') -Append
+New-ItemProperty -Force $ua -Name (Rot13 $name) -PropertyType Binary -Value $rec | Out-Null
 "cleanup seeded" | Out-File (Join-Path $Out 'seeded.txt') -Append

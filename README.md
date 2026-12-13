@@ -24,7 +24,7 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one 
 
 | Where | What |
 | --- | --- |
-| Linux, every build | 200 unit tests with fakes |
+| Linux, every build | 201 unit tests with fakes |
 | GitHub's Windows Server 2025 machines, every push (`.github/workflows/windows-e2e.yml`) | Unit tests; `Rekit.com` output and exit codes; capture of a machine seeded with 8 apps, a fake manual app, a portable app, configs and settings; `--verify`; restore onto a fresh machine; running restore a second time; `--revert-settings`. Last run: 98.5% of apps automatic (the one manual app is the fake one), all 66 automatic apps back, 21 of 21 checks passed. Results: `ci-results` branch |
 | Windows 11 VM on Hyper-V (`tools/vm-loop.ps1`) | Store apps, restarts and the resume task, the restore window, autounattend's first sign-in start. Results: `vm-results` branch |
 | Your PC only | NVIDIA settings (a VM has no NVIDIA card), game library re-linking, your own Firefox backup |
