@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-13T15:17:31.2487208Z",
+  "capturedAt": "2026-12-13T15:29:38.0761306Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -954,7 +954,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T15:21:12.6720919Z",
+    "builtAt": "2026-12-13T15:32:46.4034846Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [

@@ -1,6 +1,6 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 15:17 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 15:29 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -140,16 +140,16 @@ Last opened is known for 0 of 81 apps; the rest show "unknown" and are never lef
 
 | Path | Size | Changed | What happens | Note |
 | --- | --- | --- | --- | --- |
-| `C:\hostedtoolcache`\ | 4.9 GB | 2026-12-08 | Not copied; the reset wipes it |  |
-| `C:\ghcup`\ | 4.2 GB | 2026-12-08 | Not copied; the reset wipes it |  |
-| `C:\rtools45`\ | 3.1 GB | 2026-12-08 | Not copied; the reset wipes it |  |
-| `C:\ProgramData\chocolatey`\ | 2.8 GB | 2026-12-08 | Not copied; the reset wipes it | Left over from an app that isn't installed now |
-| `C:\ProgramData\Microsoft`\ | 2.3 GB | 2026-12-13 | Not copied; the reset wipes it |  |
-| `C:\ProgramData\Package Cache`\ | 1.7 GB | 2026-12-08 | Not copied; the reset wipes it | Cache or temporary files; apps rebuild them |
-| `C:\Miniconda`\ | 1.6 GB | 2026-12-08 | Not copied; the reset wipes it |  |
-| `C:\Users\runneradmin\AppData\Local\ContosoOldTool`\ | 1.1 GB | 2026-12-13 | Not copied; the reset wipes it |  |
+| `C:\hostedtoolcache\` | 4.9 GB | 2026-12-08 | Not copied; the reset wipes it |  |
+| `C:\ghcup\` | 4.2 GB | 2026-12-08 | Not copied; the reset wipes it |  |
+| `C:\rtools45\` | 3.1 GB | 2026-12-08 | Not copied; the reset wipes it |  |
+| `C:\ProgramData\chocolatey\` | 2.8 GB | 2026-12-08 | Not copied; the reset wipes it |  |
+| `C:\ProgramData\Microsoft\` | 2.3 GB | 2026-12-13 | Not copied; the reset wipes it |  |
+| `C:\ProgramData\Package Cache\` | 1.7 GB | 2026-12-08 | Not copied; the reset wipes it | Cache or temporary files; apps rebuild them |
+| `C:\Miniconda\` | 1.6 GB | 2026-12-08 | Not copied; the reset wipes it |  |
+| `C:\Users\runneradmin\AppData\Local\ContosoOldTool\` | 1.1 GB | 2026-12-13 | Not copied; the reset wipes it | Left over from an app that isn't installed now |
 | `C:\Users\runneradmin\AppData\Local\ContosoOldTool\cache.bin` | 1.1 GB | 2026-12-13 | Not copied; the reset wipes it |  |
-| `C:\Julia`\ | 1 GB | 2026-12-07 | Not copied; the reset wipes it |  |
+| `C:\Julia\` | 1 GB | 2026-12-07 | Not copied; the reset wipes it |  |
 | `C:\Users\runneradmin\Documents\rekit-ci-disk.iso` | 600 MB | 2026-12-13 | Left out of the bundle | Disk image; you can download it again |
 | `C:\ghcup\ghc\9.14.2\lib\x86_64-windows-ghc-9.14.2-5179\ghc-9.14.2-774a\libHSghc-9.14.2-774a_p.a` | 570.5 MB | 2026-11-30 | Not copied; the reset wipes it |  |
 
@@ -194,7 +194,7 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 26.5 GB | 149.9 GB |
+| C: (OS) | Fixed | NTFS | Windows | 26.4 GB | 149.9 GB |
 | D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
 
 ## Scan notes
