@@ -1,7 +1,7 @@
 # Rekit restore plan (dry run)
 
 Bundle: D:\RekitBundle
-Captured 2026-12-13 10:23 UTC on runnervm97w80
+Captured 2026-12-13 10:46 UTC on runnervm97w80
 
 
 ## Pre-flight
@@ -40,7 +40,6 @@ Captured 2026-12-13 10:23 UTC on runnervm97w80
 - **Install Microsoft Edge WebView2 Runtime**: winget install --id Microsoft.EdgeWebView2Runtime --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft ODBC Driver 17 for SQL Server**: winget install --id Microsoft.msodbcsql.17 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft OLE DB Driver 19 for SQL Server**: winget install --id Microsoft.SQLServer.OLEDBDriver.19 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
-- **Install Microsoft SQL Server 2025 LocalDB**: winget install --id Microsoft.SQLServer.2025.Developer --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft SQL Server Data-Tier Application Framework**: winget install --id Microsoft.SqlPackage.NETFramework --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft SQL Server Integration Services Projects**: winget install --id Microsoft.DataTools.IntegrationServices --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft System CLR Types for SQL Server 2019**: winget install --id Microsoft.CLRTypesSQLServer.2019 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
@@ -70,7 +69,6 @@ Captured 2026-12-13 10:23 UTC on runnervm97w80
 - **Install Visual Studio Enterprise 2026**: winget install --id Microsoft.VisualStudio.Enterprise --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install VLC media player**: winget install --id VideoLAN.VLC --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Windows Application Driver**: winget install --id Microsoft.WindowsApplicationDriver --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
-- **Install Windows Software Development Kit - Windows 10.0.26100.7705**: winget install --id Microsoft.WindowsSDK.10.0.19041 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Windows Software Development Kit - Windows 10.0.26100.9457**: winget install --id Microsoft.WindowsSDK.10.0.26100 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Windows Subsystem for Linux**: winget install --id Microsoft.WSL --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install WinMerge x64 (Current user, 64-bit)**: winget install --id WinMerge.WinMerge --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)

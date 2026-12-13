@@ -1,4 +1,4 @@
-## Apps back after restore: 66 of 66 automatic apps (100%); 98.5% of all 67 apps
+## Apps back after restore: 64 of 64 automatic apps (100%); 97% of all 66 apps
 
 Not back:
 

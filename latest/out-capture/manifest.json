@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "tool": "Rekit",
-  "toolVersion": "0.6.0",
-  "capturedAt": "2026-12-13T10:23:54.0056243Z",
+  "toolVersion": "1.0.0",
+  "capturedAt": "2026-12-13T10:46:48.8931852Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -307,17 +307,6 @@
       "scope": "machine",
       "category": "app",
       "match": "exact (winget list)"
-    },
-    {
-      "id": "Microsoft.SQLServer.2025.Developer",
-      "name": "Microsoft SQL Server 2025 LocalDB",
-      "publisher": "Microsoft Corporation",
-      "tier": "A",
-      "source": "winget",
-      "capturedVersion": "17.0.4025.3",
-      "scope": "machine",
-      "category": "app",
-      "match": "likely (winget search)"
     },
     {
       "id": "Microsoft.SqlPackage.NETFramework",
@@ -640,17 +629,6 @@
       "match": "exact (winget list)"
     },
     {
-      "id": "Microsoft.WindowsSDK.10.0.19041",
-      "name": "Windows Software Development Kit - Windows 10.0.26100.7705",
-      "publisher": "Microsoft Corporation",
-      "tier": "A",
-      "source": "winget",
-      "capturedVersion": "10.1.26100.7705",
-      "scope": "machine",
-      "category": "app",
-      "match": "likely (winget search)"
-    },
-    {
       "id": "Microsoft.WindowsSDK.10.0.26100",
       "name": "Windows Software Development Kit - Windows 10.0.26100.9457",
       "publisher": "Microsoft Corporation",
@@ -703,6 +681,17 @@
       "scope": "machine",
       "category": "app",
       "link": "https://example.com/widget"
+    },
+    {
+      "id": "development-kit",
+      "name": "Windows Software Development Kit - Windows 10.0.26100.7705",
+      "publisher": "Microsoft Corporation",
+      "tier": "D",
+      "source": "manual",
+      "capturedVersion": "10.1.26100.7705",
+      "scope": "machine",
+      "category": "app",
+      "link": "https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download"
     },
     {
       "id": "portable-apache24",
@@ -768,6 +757,11 @@
     },
     {
       "name": "Microsoft SQL Server 2016 Management Objects  (x64)",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft SQL Server 2025 LocalDB",
       "tier": "D",
       "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
     },
@@ -892,10 +886,10 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
-        "provider": "Mellanox Technologies Ltd.",
-        "version": "23.4.26054.1",
-        "inf": "oem5.inf"
+        "device": "Microsoft Azure Network Adapter",
+        "provider": "Microsoft",
+        "version": "2.0.18.52",
+        "inf": "oem6.inf"
       }
     ]
   },
@@ -953,12 +947,12 @@
     {
       "severity": "warning",
       "area": "Matches",
-      "message": "4 app(s) were matched by name. Confirm them on the review screen."
+      "message": "2 app(s) were matched by name. Confirm them on the review screen."
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T10:24:24.048954Z",
-    "toolVersion": "0.6.0",
+    "builtAt": "2026-12-13T10:47:42.6928906Z",
+    "toolVersion": "1.0.0",
     "installers": [],
     "portable": [
       {
@@ -1030,9 +1024,10 @@
     "nvidiaSettingCount": 0,
     "osDisk": {
       "number": 0,
-      "model": "Msft Virtual Disk",
+      "model": "Virtual_Disk NVME Premium",
       "sizeBytes": 161061273600,
-      "bus": "SAS"
+      "serial": "B4D0_364B_7ACE_4752_A32C_5588_2920_D401.",
+      "bus": "NVMe"
     },
     "autounattendWritten": true,
     "priorityFile": "priority.json",

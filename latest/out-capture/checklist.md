@@ -20,12 +20,13 @@ Bundle for runnervm97w80 at D:\RekitBundle, built 2026-12-13. Tick these off in 
 Download links where Rekit knows them:
 
 - [ ] Contoso Widget Studio https://example.com/widget
+- [ ] Windows Software Development Kit - Windows 10.0.26100.7705 https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download
 
 ## Installing Windows
 
 - [ ] Make the Windows installer on a separate USB stick (Microsoft's Media Creation Tool), not on the bundle drive.
 - [ ] Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.
-- [ ] Wipe only the Windows disk: disk 0, Msft Virtual Disk, 150 GB, SAS. In setup's disk list, delete only that disk's partitions.
+- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial B4D0_364B_7ACE_4752_A32C_5588_2920_D401.. In setup's disk list, delete only that disk's partitions.
 - [ ] Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.
 - [ ] Use a network cable so winget can download apps straight away.
 
@@ -65,5 +66,5 @@ Windows doesn't let tools set these reliably, so they're yours to redo:
 
 ## Scan notes
 
-- [Matches] 4 app(s) were matched by name. Confirm them on the review screen.
+- [Matches] 2 app(s) were matched by name. Confirm them on the review screen.
 

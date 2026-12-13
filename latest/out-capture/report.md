@@ -1,33 +1,34 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 10:23 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 10:46 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 67 |
-| Reinstall automatically (A, B, C, E) | 66 (99%) |
-| Tier A: winget | 61 |
+| Apps included | 66 |
+| Reinstall automatically (A, B, C, E) | 64 (97%) |
+| Tier A: winget | 59 |
 | Tier B: Microsoft Store | 0 |
 | Tier C: recipe installer | 0 |
-| Tier D: manual | 1 |
+| Tier D: manual | 2 |
 | Tier E: portable folder | 5 |
-| Excluded on review | 14 |
-| Matches to confirm | 4 |
+| Excluded on review | 15 |
+| Matches to confirm | 2 |
 | Game libraries | 0 |
-| Third-party drivers | 1 |
+| Third-party drivers | 3 |
 | Config folders suggested (ticked) | 7 (1) |
 
 The spec target is at least 90% automatic. This PC meets it.
 
 ## Warnings
 
-- **Matches**: 4 app(s) were matched by name. Confirm them on the review screen.
+- **Matches**: 2 app(s) were matched by name. Confirm them on the review screen.
 
 ## Manual reinstalls (Tier D)
 
 - [ ] Contoso Widget Studio 3.2.1 (Contoso Ltd): https://example.com/widget
+- [ ] Windows Software Development Kit - Windows 10.0.26100.7705 10.1.26100.7705 (Microsoft Corporation): https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download
 
 ## Matches to confirm
 
@@ -36,9 +37,7 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Installed as | Publisher | Matched winget id | Score | How |
 | --- | --- | --- | --- | --- |
 | Microsoft Azure Service Fabric | Microsoft Corporation | Microsoft.ServiceFabricRuntime | 0.91 | winget search |
-| Microsoft SQL Server 2025 LocalDB | Microsoft Corporation | Microsoft.SQLServer.2025.Developer | 0.84 | winget search |
 | Mozilla Firefox (x64 en-US) | Mozilla | Mozilla.Firefox | 0.85 | winget search |
-| Windows Software Development Kit - Windows 10.0.26100.7705 | Microsoft Corporation | Microsoft.WindowsSDK.10.0.19041 | 0.91 | winget search |
 
 ## Apps
 
@@ -70,7 +69,6 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Microsoft Edge WebView2 Runtime | 158.0.4370.61 | Microsoft Corporation | A | `Microsoft.EdgeWebView2Runtime` |  |  |
 | Microsoft ODBC Driver 17 for SQL Server | 17.10.6.1 | Microsoft Corporation | A | `Microsoft.msodbcsql.17` |  |  |
 | Microsoft OLE DB Driver 19 for SQL Server | 19.4.1.0 | Microsoft Corporation | A | `Microsoft.SQLServer.OLEDBDriver.19` |  |  |
-| Microsoft SQL Server 2025 LocalDB | 17.0.4025.3 | Microsoft Corporation | A | `Microsoft.SQLServer.2025.Developer` (to confirm) |  |  |
 | Microsoft SQL Server Data-Tier Application Framework | 170.6.60.2 | Microsoft Corporation | A | `Microsoft.SqlPackage.NETFramework` |  |  |
 | Microsoft SQL Server Integration Services Projects | 17.0.1016.0 | Microsoft Corporation | A | `Microsoft.DataTools.IntegrationServices` |  |  |
 | Microsoft System CLR Types for SQL Server 2019 | 15.0.2000.5 | Microsoft Corporation | A | `Microsoft.CLRTypesSQLServer.2019` |  |  |
@@ -100,12 +98,12 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Visual Studio Enterprise 2026 | 18.12.1 | Microsoft Corporation | A | `Microsoft.VisualStudio.Enterprise` |  |  |
 | VLC media player | 3.0.24 | VideoLAN | A | `VideoLAN.VLC` |  |  |
 | Windows Application Driver | 1.2.1.0 | Microsoft Corporation | A | `Microsoft.WindowsApplicationDriver` |  |  |
-| Windows Software Development Kit - Windows 10.0.26100.7705 | 10.1.26100.7705 | Microsoft Corporation | A | `Microsoft.WindowsSDK.10.0.19041` (to confirm) |  |  |
 | Windows Software Development Kit - Windows 10.0.26100.9457 | 10.1.26100.9457 | Microsoft Corporation | A | `Microsoft.WindowsSDK.10.0.26100` |  |  |
 | Windows Subsystem for Linux | 3.0.5.0 |  | A | `Microsoft.WSL` |  |  |
 | WinMerge x64 (Current user, 64-bit) | 2.16.60.2 | Thingamahoochie Software | A | `WinMerge.WinMerge` |  |  |
 | WiX Toolset v3.14.1.8722 | 3.14.1.8722 | .NET Foundation | A | `WiXToolset.WiXToolset` |  |  |
 | Contoso Widget Studio | 3.2.1 | Contoso Ltd | D |  |  |  |
+| Windows Software Development Kit - Windows 10.0.26100.7705 | 10.1.26100.7705 | Microsoft Corporation | D |  |  |  |
 | Apache24 |  |  | E | `C:\Tools\Apache24` |  |  |
 | HelloPortable |  |  | E | `C:\Tools\HelloPortable` |  |  |
 | nginx-1.31.10 |  |  | E | `C:\Tools\nginx-1.31.10` |  |  |
@@ -117,6 +115,7 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 - IIS 10.0 Express (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft .NET SDK 11.0.100 (x64) from Visual Studio (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft SQL Server 2016 Management Objects  (x64) (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft SQL Server 2025 LocalDB (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft System CLR Types for SQL Server 2016 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft Visual Studio Installer (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft Visual Studio Tools for Applications 2022 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
@@ -141,8 +140,8 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 | --- | --- | --- | --- | --- | --- |
 | yes | Notepad++ (64-bit x64) | `%APPDATA%\Notepad++` | 27.4 KB | 2026-10-16 | Folder name matches the installed app |
 |  |  | `%USERPROFILE%\.gitconfig` | 41 B | 2026-12-13 | covered by recipe git |
-|  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-08 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.docker` | 168 B | 2026-12-08 | No installed app matched this name |
+|  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-08 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.cargo` | 171.4 MB | 2026-12-08 | No installed app matched this name |
 |  |  | `%LOCALAPPDATA%\AzureFunctionsTools` | 911.3 MB | 2026-12-08 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.rustup` | 888.8 MB | 2026-12-08 | No installed app matched this name |
@@ -164,18 +163,20 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
+| Microsoft Azure Network Adapter (network) | NET | Microsoft | 2.0.18.52 | oem6.inf |
+| Microsoft Azure Network Adapter Virtual Bus | MULTIFUNCTION | Microsoft | 2.0.18.52 | oem7.inf |
+| ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 28.1 GB | 149.9 GB |
-| D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
+| C: (OS) | Fixed | NTFS | Windows | 25.2 GB | 149.9 GB |
+| D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Drivers: Network driver(s) to keep for the network rescue step: Microsoft Azure Network Adapter (Microsoft 2.0.18.52).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (3.3 KB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

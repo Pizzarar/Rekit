@@ -1,8 +1,8 @@
 # Rekit restore report
 
-Bundle from runnervm97w80, captured 2026-12-13 10:23 UTC. Restore started 2026-12-13 10:25 UTC, 2 run(s), last update 2026-12-13 10:37 UTC.
+Bundle from runnervm97w80, captured 2026-12-13 10:46 UTC. Restore started 2026-12-13 10:48 UTC, 2 run(s), last update 2026-12-13 10:53 UTC.
 
-22 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
+20 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
 
 ## Sign back in, in this order
 
@@ -21,6 +21,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 ## Reinstall by hand
 
 - [ ] Contoso Widget Studio https://example.com/widget
+- [ ] Windows Software Development Kit - Windows 10.0.26100.7705 https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download
 
 ## Pre-flight
 
@@ -70,7 +71,6 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install Microsoft Edge WebView2 Runtime | already in place | Already installed. |
 | Install Microsoft ODBC Driver 17 for SQL Server | already in place | Already installed. |
 | Install Microsoft OLE DB Driver 19 for SQL Server | already in place | Already installed. |
-| Install Microsoft SQL Server 2025 LocalDB | done | Installed. |
 | Install Microsoft SQL Server Data-Tier Application Framework | already in place | Already installed. |
 | Install Microsoft SQL Server Integration Services Projects | already in place | Already installed. |
 | Install Microsoft System CLR Types for SQL Server 2019 | already in place | Already installed. |
@@ -100,7 +100,6 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install Visual Studio Enterprise 2026 | already in place | Already installed. |
 | Install VLC media player | done | Installed. |
 | Install Windows Application Driver | already in place | Already installed. |
-| Install Windows Software Development Kit - Windows 10.0.26100.7705 | done | Installed. |
 | Install Windows Software Development Kit - Windows 10.0.26100.9457 | already in place | Already installed. |
 | Install Windows Subsystem for Linux | already in place | Already installed. |
 | Install WinMerge x64 (Current user, 64-bit) | done | Installed. |
