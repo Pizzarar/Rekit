@@ -8,6 +8,9 @@ using Rekit.Recipes;
 
 namespace Rekit.Engine.Restore;
 
+/// <summary>What to show in the password box. <paramref name="Confirm"/>: ask twice (setting a new password).</summary>
+public sealed record SecretRequest(string Title, string Message, bool Confirm = false, string? Error = null);
+
 /// <summary>Everything a restore step can touch. All of it is an interface so the engine runs on fakes in tests.</summary>
 public sealed class RestoreContext
 {
@@ -22,6 +25,13 @@ public sealed class RestoreContext
     public RecipeSet Recipes { get; init; } = new();
     public bool DryRun { get; init; }
     public Action<string> LogSink { get; init; } = _ => { };
+    /// <summary>Waits between checks (Steam's first start). Tests pass a no-op.</summary>
+    public Func<TimeSpan, CancellationToken, Task> Delay { get; init; } = Task.Delay;
+    /// <summary>
+    /// Asks the person for a password (the Firefox backup's). Null when nobody can answer (a run with no window).
+    /// Returns null when they cancel. The answer is used and dropped; it's never stored or logged.
+    /// </summary>
+    public Func<SecretRequest, string?>? AskSecret { get; init; }
 
     private PathTokens? _newTokens;
     public PathTokens NewTokens => _newTokens ??= PathTokens.FromSystem(Sys);

@@ -137,7 +137,23 @@ public sealed class BundleInfo
     public int NvidiaSettingCount { get; set; }
     public OsDiskInfo? OsDisk { get; set; }
     public bool AutounattendWritten { get; set; }
+    /// <summary>The password-encrypted Firefox profile backup, when one was made.</summary>
+    public BundledFirefox? Firefox { get; set; }
+    /// <summary>Bundle-relative priority list (priority.json): apps installed first on restore.</summary>
+    public string? PriorityFile { get; set; }
     public List<ManifestFinding> Problems { get; set; } = new();
+}
+
+public sealed class BundledFirefox
+{
+    /// <summary>Bundle-relative path of the .rekitsec file.</summary>
+    public string File { get; set; } = "";
+    public string ProfileName { get; set; } = "";
+    public int Files { get; set; }
+    public long Bytes { get; set; }
+    /// <summary>Files that couldn't be read at capture (left out of the backup).</summary>
+    public List<string> Unreadable { get; set; } = new();
+    public DateTime CapturedAt { get; set; }
 }
 
 public sealed class BundledInstaller

@@ -73,6 +73,27 @@ public sealed class FakeFileSystem : IFileStore
     public byte[] ReadAllBytes(string path) =>
         _nodes.TryGetValue(N(path), out var n) && !n.Dir ? n.Data : throw new FileNotFoundException(path);
 
+    public Stream OpenRead(string path) => Locked.Contains(N(path)) ? throw new IOException("locked: " + path) : new MemoryStream(ReadAllBytes(path), writable: false);
+
+    /// <summary>Files that a test makes unreadable (a locked file).</summary>
+    public HashSet<string> Locked { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public Stream Create(string path)
+    {
+        var p = N(path);
+        return new CommitStream(bytes => WriteAllBytes(p, bytes));
+    }
+
+    private sealed class CommitStream(Action<byte[]> commit) : MemoryStream
+    {
+        private bool _done;
+        protected override void Dispose(bool disposing)
+        {
+            if (!_done) { _done = true; commit(ToArray()); }
+            base.Dispose(disposing);
+        }
+    }
+
     // ---- writes (IFileStore) ----
     public List<string> Writes { get; } = new();
 

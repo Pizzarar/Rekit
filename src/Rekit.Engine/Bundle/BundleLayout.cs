@@ -10,6 +10,8 @@ public sealed class BundleLayout
     public string Root { get; }
     public string Manifest => Path("manifest.json");
     public string Exe => Path("Rekit.exe");
+    /// <summary>Console front for command lines (waits, prints, returns the exit code).</summary>
+    public string Com => Path("Rekit.com");
     public string State => Path("state.json");
     public string Checklist => Path("checklist.md");
     public string ChecklistHtml => Path("checklist.html");
@@ -27,6 +29,8 @@ public sealed class BundleLayout
     public string NvidiaFile => Path(@"nvidia\profiles.json");
     public string NvidiaNip => Path(@"nvidia\customized.nip");
     public string NvidiaFullBackup => Path(@"nvidia\full-database.nvdrs");
+    public string FirefoxBackup => Path(@"secure\firefox-profile.rekitsec");
+    public string Priority => Path("priority.json");
     public string NvidiaBeforeRestore => Path(@"restore\nvidia-before.nvdrs");
 
     public string Installers(string id) => Path(@"installers\" + Safe(id));

@@ -66,7 +66,7 @@ public sealed class ChecklistPart : IBundlePart
 
     public static void Write(IFileStore fs, RekitManifest m, BundleLayout b)
     {
-        var doc = ChecklistBuilder.Build(m, b);
+        var doc = ChecklistBuilder.Build(m, b, fs);
         fs.WriteAllText(b.Checklist, doc.ToMarkdown());
         fs.WriteAllText(b.ChecklistHtml, doc.ToHtml());
     }

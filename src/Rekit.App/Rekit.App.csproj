@@ -22,4 +22,13 @@
     <ProjectReference Include="..\Rekit.Recipes\Rekit.Recipes.csproj" />
     <ProjectReference Include="..\Rekit.Engine\Rekit.Engine.csproj" />
   </ItemGroup>
+
+  <!-- Rekit.com, the console front (see src/Rekit.Cli), goes next to Rekit.exe on every publish. -->
+  <Target Name="PublishConsoleFront" AfterTargets="Publish">
+    <PropertyGroup>
+      <RekitCliOut>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)rekitcli\</RekitCliOut>
+    </PropertyGroup>
+    <Exec Command="dotnet build &quot;$(MSBuildThisFileDirectory)..\Rekit.Cli\Rekit.Cli.csproj&quot; -c $(Configuration) -o &quot;$(RekitCliOut.TrimEnd('\'))&quot; -nologo -v q" />
+    <Copy SourceFiles="$(RekitCliOut)RekitCli.exe" DestinationFiles="$(PublishDir)Rekit.com" />
+  </Target>
 </Project>

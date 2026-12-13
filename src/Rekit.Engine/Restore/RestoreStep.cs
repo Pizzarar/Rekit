@@ -39,6 +39,8 @@ public abstract class RestoreStep
 public static class Phases
 {
     public const string Preflight = "Pre-flight";
+    /// <summary>The install-first list (priority.json): Steam, Bitwarden ... so signing in can start early.</summary>
+    public const string Priority = "Install first";
     public const string Runtimes = "Runtimes";
     public const string Apps = "Apps";
     public const string Installers = "Installers";
@@ -50,7 +52,7 @@ public static class Phases
     public const string Libraries = "Game libraries";
     public const string Finish = "Finish";
 
-    public static readonly string[] Order = [Preflight, Runtimes, Apps, Installers, Portable, UserFolders, Configs, Settings, Nvidia, Libraries, Finish];
+    public static readonly string[] Order = [Preflight, Priority, Runtimes, Apps, Installers, Portable, UserFolders, Configs, Settings, Nvidia, Libraries, Finish];
 
     public static int Rank(string phase)
     {

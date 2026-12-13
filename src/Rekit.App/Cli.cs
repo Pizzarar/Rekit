@@ -7,30 +7,55 @@ using Rekit.Inventory;
 
 namespace Rekit.App;
 
-/// <summary>Rekit.exe --scan --out &lt;dir&gt; [options]. Same scan as the window, no review step.</summary>
+/// <summary>Rekit --scan --out &lt;dir&gt; [options]. Same scan as the window, no review step.</summary>
 public static partial class Cli
 {
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool AttachConsole(int processId);
 
+    [LibraryImport("kernel32.dll")]
+    private static partial IntPtr GetStdHandle(int nStdHandle);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial uint GetFileType(IntPtr hFile);
+
+    /// <summary>
+    /// Rekit.exe is a window app. Run through Rekit.com (or with output redirected) it already has real stdout/stderr
+    /// pipes: write UTF-8 to them. Run straight from a terminal it has none: borrow the terminal's console so the text
+    /// at least shows (the terminal won't wait for it; Rekit.com does).
+    /// </summary>
+    private static void SetUpConsole()
+    {
+        var hasPipes = OperatingSystem.IsWindows() && GetFileType(GetStdHandle(-11)) != 0;
+        if (!hasPipes) AttachConsole(-1);
+        var utf8 = new System.Text.UTF8Encoding(false);
+        Console.SetOut(new StreamWriter(Console.OpenStandardOutput(), utf8) { AutoFlush = true });
+        Console.SetError(new StreamWriter(Console.OpenStandardError(), utf8) { AutoFlush = true });
+    }
+
     private const string Help = """
-Rekit 0.5
+Rekit 0.6
+
+Run these from a terminal as .\Rekit.com (cmd also takes plain "Rekit"): Rekit.com waits for the result, prints it and returns
+its exit code. Rekit.exe on its own is the window app; a terminal doesn't wait for it.
 
 Usage:
-  Rekit.exe                              open the capture window (or the restore window when run from a bundle)
-  Rekit.exe --scan  --out <dir> [scan options]    inventory only (writes manifest.json and the report)
-  Rekit.exe --build --out <dir> [scan options] [build options]
+  Rekit                              open the capture window (or the restore window when run from a bundle)
+  Rekit --scan  --out <dir> [scan options]    inventory only (writes manifest.json and the report)
+  Rekit --build --out <dir> [scan options] [build options]
                                           inventory plus the full bundle (installers, configs, user folders,
                                           drivers, settings, NVIDIA profiles, checklist, autounattend.xml)
-  Rekit.exe --restore --bundle <dir> [--dry-run] [--retry-failed]
+  Rekit --restore --bundle <dir> [--dry-run] [--retry-failed]
                                           restore on the new install, in this console
-  Rekit.exe --restore-ui --bundle <dir> [--start]  restore window
-  Rekit.exe --revert-settings --bundle <dir>       undo every Windows/NVIDIA setting Rekit changed
-  Rekit.exe --checklist --bundle <dir>             rewrite checklist.html
-  Rekit.exe --autounattend --bundle <dir> [--bypass-nro]  rewrite autounattend.xml
-  Rekit.exe --verify --bundle <dir>                check every file in the bundle against its recorded hash
-  Rekit.exe --nvidia-diff --bundle <dir>           compare the bundle's NVIDIA settings with the driver's now
+  Rekit --restore-ui --bundle <dir> [--start]  restore window
+  Rekit --revert-settings --bundle <dir>       undo every Windows/NVIDIA setting Rekit changed
+  Rekit --checklist --bundle <dir>             rewrite checklist.html
+  Rekit --autounattend --bundle <dir> [--bypass-nro]  rewrite autounattend.xml
+  Rekit --verify --bundle <dir>                check every file in the bundle against its recorded hash
+  Rekit --nvidia-diff --bundle <dir>           compare the bundle's NVIDIA settings with the driver's now
+  Rekit --firefox-backup --bundle <dir>        (re)make the encrypted Firefox profile backup (asks for a password)
+  Rekit --firefox-restore --bundle <dir>       restore that backup into a new Firefox profile (asks for it again)
 
 Scan options:
   --out <dir>            bundle folder to write (default: <first non-OS drive>\RekitBundle)
@@ -45,13 +70,19 @@ Scan options:
 
 Build options:
   --no-installers --no-portable --no-configs-copy --no-userdata --no-driver-export
-  --no-settings --no-nvidia --no-autounattend --bypass-nro
+  --no-settings --no-nvidia --no-autounattend --bypass-nro --no-priority
+  --firefox              also back up the Firefox profile, encrypted with a password you type (never saved)
+
+Install first: priority.json in the bundle lists apps installed straight after the pre-flight check, in order
+(Steam and Bitwarden unless you edit it).
+
+Exit codes: 0 fine, 1 failed, 2 bad arguments or nothing to do, 3 restore finished with failed steps.
 
 Capture only reads the PC and writes into the bundle folder. Restore logs every registry change with its
 earlier value (restore\changes.json) and backs up any file it replaces as <name>.rekit-bak.
 """;
 
-    private static readonly string[] Commands = ["--scan", "--build", "--restore", "--revert-settings", "--checklist", "--autounattend", "--verify", "--nvidia-diff", "--export-drivers", "--help", "-h", "/?"];
+    private static readonly string[] Commands = ["--scan", "--build", "--restore", "--revert-settings", "--checklist", "--autounattend", "--verify", "--nvidia-diff", "--export-drivers", "--firefox-backup", "--firefox-restore", "--help", "-h", "/?"];
 
     public static bool IsCli(string[] args) => args.Any(a => Commands.Contains(a));
 
@@ -73,8 +104,8 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
 
     public static async Task<int> RunAsync(string[] args)
     {
-        AttachConsole(-1);
-        Console.WriteLine();
+        SetUpConsole();
+        if (Environment.GetEnvironmentVariable("REKIT_CONSOLE") != "1") Console.WriteLine();
         if (args.Any(a => a is "--help" or "-h" or "/?"))
         {
             Console.WriteLine(Help);
@@ -89,6 +120,8 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
             if (args.Contains("--verify")) return RestoreCli.Verify(args);
             if (args.Contains("--nvidia-diff")) return RestoreCli.NvidiaDiff(args);
             if (args.Contains("--export-drivers")) return await RestoreCli.ExportDriversAsync(args);
+            if (args.Contains("--firefox-backup")) return RestoreCli.FirefoxBackup(args);
+            if (args.Contains("--firefox-restore")) return await RestoreCli.FirefoxRestore(args);
         }
         catch (Exception ex)
         {
@@ -162,8 +195,21 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
             PrintSummary(outcome.Result, files);
             if (build)
             {
+                if (args.Contains("--firefox"))
+                {
+                    if (!AppServices.HasFirefoxProfile()) Console.WriteLine("No Firefox profile found, so there's no Firefox backup to make.");
+                    else if (new Rekit.Engine.Windows.WindowsPlatform(new Rekit.Inventory.Windows.ProcessRunner()).IsProcessRunning("firefox.exe"))
+                        Console.WriteLine("Firefox is open, so its profile won't be backed up. Close it and run: Rekit.com --firefox-backup --bundle \"" + outDir + "\"");
+                    else
+                    {
+                        bopt.FirefoxPassword = SecretPrompt.Ask(SecretPrompt.NewFirefoxPassword, "Back up Firefox", "Skip");
+                        if (bopt.FirefoxPassword is null) Console.WriteLine("Firefox backup skipped (no password).");
+                    }
+                }
                 Console.WriteLine();
                 Console.WriteLine("Building the bundle. This copies files into it and changes nothing else on this PC.");
+                var open = Rekit.Engine.Bundle.BundleBuilder.OpenApps(new Rekit.Engine.Windows.WindowsPlatform(new Rekit.Inventory.Windows.ProcessRunner()));
+                if (open.Count > 0) Console.WriteLine($"Warning: {string.Join(", ", open)} open. Close them first for a complete copy (open apps lock some files).");
                 await RestoreCli.BuildBundleAsync(outDir, bopt);
             }
             return 0;
@@ -192,7 +238,7 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
         Console.WriteLine();
         Console.WriteLine("Wrote " + files.Manifest);
         Console.WriteLine("Wrote " + files.ReportHtml);
-        Console.WriteLine("Open the window (run Rekit.exe with no options) to review matches and ticks before you rely on it.");
+        Console.WriteLine("Open the window (run Rekit with no options) to review matches and ticks before you rely on it.");
     }
 
     /// <summary>Progress that reports on the calling thread (no UI thread in CLI mode).</summary>

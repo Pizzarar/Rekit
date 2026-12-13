@@ -3,6 +3,7 @@ using Rekit.Core.Report;
 using Rekit.Core.Settings;
 using Rekit.Core.Text;
 using Rekit.Engine.Bundle;
+using Rekit.Engine.Priority;
 using Rekit.Engine.Restore.Steps;
 
 namespace Rekit.Engine.Docs;
@@ -25,7 +26,7 @@ public static class ChecklistBuilder
         "NVIDIA App: overlay, Instant Replay, filters and other app settings (sign in to the NVIDIA App to bring some back).",
     ];
 
-    public static ReportDocument Build(RekitManifest m, BundleLayout b)
+    public static ReportDocument Build(RekitManifest m, BundleLayout b, IFileSystem? fs = null)
     {
         var info = m.Bundle ?? new BundleInfo();
         var doc = new ReportDocument { Title = "Rekit checklist: read before you wipe" };
@@ -49,7 +50,13 @@ public static class ChecklistBuilder
             "Rekit doesn't save Wi-Fi passwords. Plan to use a network cable during setup, or have the Wi-Fi password ready.",
         };
         foreach (var br in m.Apps.Where(a => BrowserIds.Contains(a.Id, StringComparer.OrdinalIgnoreCase)))
-            before.Add($"{br.Name}: turn on sync (or export bookmarks and passwords). Rekit reinstalls the browser but not your profile.");
+        {
+            if (br.Id.Equals("Mozilla.Firefox", StringComparison.OrdinalIgnoreCase) && info.Firefox is not null)
+                before.Add($"Firefox: the profile is backed up, encrypted, in {info.Firefox.File} ({info.Firefox.Files} files). Remember the password you chose; Rekit didn't save it and nobody can open the backup without it.");
+            else
+                before.Add($"{br.Name}: check sync is on and finished (or export bookmarks and passwords). Rekit reinstalls the browser but not its profile.");
+        }
+        before.Add("Know your Bitwarden master password and have your two-step login (authenticator app or key) to hand; Bitwarden is the first thing you'll sign in to.");
         foreach (var lib in m.Libraries.Where(l => l.OnOsDrive && l.GameCount > 0))
             before.Add($"{LauncherGuideStep.Name(lib.Launcher)} library {lib.Path} is on the OS drive ({lib.GameCount} game(s)). Move the games to another drive in the launcher now, or they'll need downloading again.");
         if (!info.DriversExported)
@@ -80,6 +87,10 @@ public static class ChecklistBuilder
         doc.Checklist(install);
 
         doc.H2("After Windows is installed");
+        doc.H3("Sign back in, in this order");
+        doc.P(SignInList.Why);
+        doc.Checklist(SignInList.Build(m, PriorityList.Load(fs ?? NoFs.Instance, b)));
+        doc.H3("Then");
         doc.Checklist(
         [
             info.AutounattendWritten
@@ -115,6 +126,18 @@ public static class ChecklistBuilder
             doc.Bullets(notes);
         }
         return doc;
+    }
+
+    private sealed class NoFs : IFileSystem
+    {
+        public static readonly NoFs Instance = new();
+        public bool DirectoryExists(string path) => false;
+        public bool FileExists(string path) => false;
+        public IEnumerable<FsEntry> EnumerateEntries(string path) => [];
+        public FsEntry? GetEntry(string path) => null;
+        public string ReadAllText(string path) => throw new FileNotFoundException(path);
+        public byte[] ReadAllBytes(string path) => throw new FileNotFoundException(path);
+        public Stream OpenRead(string path) => throw new FileNotFoundException(path);
     }
 
     private static string BundleDrive(BundleLayout b) => Rekit.Core.Paths.PathUtil.DriveOf(b.Root) ?? b.Root;

@@ -44,9 +44,27 @@ public sealed partial class SettingsPart : IBundlePart
             {
                 var file = ctx.Bundle.Path(@"settings\powerplan.pow");
                 ctx.Fs.EnsureParent(file);
+                // powercfg refuses to export over an existing file (a second build into the same bundle), and can
+                // fail on some bundle drives; clear the old file, then fall back to the local temp folder and copy.
+                if (ctx.Fs.FileExists(file)) ctx.Fs.DeleteFile(file);
                 var e = await ctx.Proc.RunAsync("powercfg.exe", ["/export", file, active.Guid], TimeSpan.FromMinutes(1), ct);
-                if (e.Started && e.ExitCode == 0) cap.Power.ExportFile = ctx.Bundle.Relative(file);
-                else ctx.Problem("Settings", $"Couldn't export the power plan \"{active.Name}\"; it's on the checklist instead.");
+                if (!(e.Started && e.ExitCode == 0 && ctx.Fs.FileExists(file)))
+                {
+                    var tmp = PathUtil.Combine(ctx.Sys.LocalAppData, @"Temp\rekit-powerplan-" + Guid.NewGuid().ToString("N")[..8] + ".pow");
+                    var e2 = await ctx.Proc.RunAsync("powercfg.exe", ["/export", tmp, active.Guid], TimeSpan.FromMinutes(1), ct);
+                    if (e2.Started && e2.ExitCode == 0 && ctx.Fs.FileExists(tmp))
+                    {
+                        ctx.Fs.CopyFile(tmp, file, overwrite: true);
+                        try { ctx.Fs.DeleteFile(tmp); } catch { }
+                    }
+                    else e = e2;
+                }
+                if (ctx.Fs.FileExists(file)) cap.Power.ExportFile = ctx.Bundle.Relative(file);
+                else
+                {
+                    var why = (e.StdErr + " " + e.StdOut).Trim();
+                    ctx.Problem("Settings", $"Couldn't export the power plan \"{active.Name}\" (powercfg exit {e.ExitCode}{(why.Length > 0 ? ": " + (why.Length > 200 ? why[..200] : why) : "")}); it's on the checklist instead.");
+                }
             }
         }
 

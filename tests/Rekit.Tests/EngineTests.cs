@@ -11,7 +11,7 @@ public class EngineTests
     [Fact]
     public void Plan_puts_preflight_then_runtimes_then_apps()
     {
-        var t = new TestRestore();
+        var t = new TestRestore().NoPriority();
         t.App("Mozilla.Firefox", "Firefox");
         t.App("Microsoft.VCRedist.2015+.x64", "VC++", category: "runtime");
         t.App("9NBLGGH4NNS1", "App Installer", source: "msstore");
@@ -22,7 +22,7 @@ public class EngineTests
     [Fact]
     public async Task Installs_missing_apps_and_skips_installed_ones()
     {
-        var t = new TestRestore();
+        var t = new TestRestore().NoPriority();
         t.App("Mozilla.Firefox", "Firefox");
         t.App("Git.Git", "Git");
         t.Installed.Add("Git.Git");
@@ -38,7 +38,7 @@ public class EngineTests
     [Fact]
     public async Task Msstore_apps_use_the_msstore_source()
     {
-        var t = new TestRestore();
+        var t = new TestRestore().NoPriority();
         t.App("9NKSQGP7F2NH", "WhatsApp", source: "msstore");
         await t.Engine().RunAsync(new RestoreRunOptions());
         var install = t.Proc.Calls.Single(c => c.Args[0] == "install");
@@ -113,7 +113,7 @@ public class EngineTests
     [Fact]
     public async Task Retry_failed_runs_failed_steps_again()
     {
-        var t = new TestRestore();
+        var t = new TestRestore().NoPriority();
         t.App("Flaky.App", "Flaky");
         var fail = true;
         t.Extra = (f, a) => f == "winget" && a[0] == "install" && fail ? new ProcessResult(1, "", "", false) : null;

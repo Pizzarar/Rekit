@@ -12,6 +12,8 @@ public interface IFileStore : IFileSystem
     void CopyFile(string source, string dest, bool overwrite);
     void MoveFile(string source, string dest);
     void DeleteFile(string path);
+    /// <summary>Creates (or replaces) a file and returns a stream to write it; makes the parent folder.</summary>
+    Stream Create(string path);
     /// <summary>Lower-case hex SHA-256 of a file.</summary>
     string Sha256(string path);
 }

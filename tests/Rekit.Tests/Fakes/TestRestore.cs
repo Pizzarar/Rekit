@@ -93,6 +93,13 @@ public sealed class TestRestore
         return new RestoreEngine(ctx, PlanBuilder.Build(ctx));
     }
 
+    /// <summary>An empty install-first list, for tests about the rest of the plan.</summary>
+    public TestRestore NoPriority()
+    {
+        Fs.File(Layout.Priority, "{\"apps\": []}");
+        return this;
+    }
+
     public ManifestApp App(string id, string name, string source = "winget", string category = "app")
     {
         var a = new ManifestApp { Id = id, Name = name, Source = source, Tier = source switch { "winget" => "A", "msstore" => "B", "recipe" => "C", "portable" => "E", _ => "D" }, Category = category };

@@ -16,6 +16,12 @@ public sealed class BundleOptions
     public bool CaptureSettings { get; set; } = true;
     public bool CaptureNvidia { get; set; } = true;
     public bool WriteAutounattend { get; set; } = true;
+    public bool WritePriority { get; set; } = true;
+    /// <summary>
+    /// Password for the encrypted Firefox profile backup. Null: no Firefox backup. Held in memory for the build only;
+    /// never written to the bundle, the manifest or a log.
+    /// </summary>
+    public string? FirefoxPassword { get; set; }
     /// <summary>Adds the BypassNRO line to autounattend.xml so setup lets you make a local account offline.</summary>
     public bool BypassNro { get; set; }
     /// <summary>Windows locale for autounattend.xml, e.g. en-US. Null leaves the language pages in setup.</summary>

@@ -16,6 +16,7 @@ public static class BundleBuilder
         info.ToolVersion = ctx.Manifest.ToolVersion;
         info.Problems.Clear();
         CheckDrive(ctx);
+        CheckOpenApps(ctx);
 
         foreach (var part in parts)
         {
@@ -42,6 +43,19 @@ public static class BundleBuilder
             ctx.Problem("Bundle", "The bundle drive is FAT32, which can't hold files over 4 GB. Large installers or user files will fail to copy; exFAT or NTFS avoids that.");
     }
 
+    /// <summary>Apps whose files are locked while open, so their configs or profile can't be copied whole.</summary>
+    public static readonly (string Exe, string Name)[] CloseFirst =
+        [("firefox.exe", "Firefox"), ("chrome.exe", "Chrome"), ("msedge.exe", "Edge"), ("brave.exe", "Brave"), ("Discord.exe", "Discord")];
+
+    public static List<string> OpenApps(IPlatform p) => CloseFirst.Where(a => p.IsProcessRunning(a.Exe)).Select(a => a.Name).ToList();
+
+    private static void CheckOpenApps(BundleContext ctx)
+    {
+        var open = OpenApps(ctx.Platform);
+        if (open.Count > 0)
+            ctx.Problem("Bundle", $"{string.Join(", ", open)} {(open.Count == 1 ? "was" : "were")} open during the build, so some of {(open.Count == 1 ? "its" : "their")} files were locked and may be missing. Close {(open.Count == 1 ? "it" : "them")} (check the tray too) and build again.");
+    }
+
     /// <summary>The standard parts, in build order.</summary>
     public static List<IBundlePart> DefaultParts() =>
     [
@@ -51,6 +65,8 @@ public static class BundleBuilder
         new Capture.PortablePart(),
         new Capture.ConfigsPart(),
         new Capture.UserFoldersPart(),
+        new Capture.FirefoxPart(),
+        new Priority.PriorityPart(),
         new Capture.SettingsPart(),
         new Capture.NvidiaPart(),
         new Capture.DriversPart(),
@@ -72,6 +88,10 @@ public sealed class CopySelfPart : IBundlePart
         if (PathUtil.Normalize(self).Equals(ctx.Bundle.Exe, StringComparison.OrdinalIgnoreCase)) return Task.CompletedTask;
         ctx.Fs.EnsureParent(ctx.Bundle.Exe);
         ctx.Fs.CopyFile(self, ctx.Bundle.Exe, overwrite: true);
+        // Rekit.com, the console front, travels with it so command lines work from the bundle too.
+        var com = self[..^4] + ".com";
+        if (self.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && ctx.Fs.FileExists(com))
+            ctx.Fs.CopyFile(com, ctx.Bundle.Com, overwrite: true);
         return Task.CompletedTask;
     }
 }

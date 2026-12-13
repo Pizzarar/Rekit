@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Rekit.com: a tiny console front for Rekit.exe. Rekit.exe is a window app, so a terminal doesn't wait for it,
+    shows none of its output and gets no exit code. This console program runs Rekit.exe with the same arguments,
+    passes its output through line by line and returns its exit code. It targets .NET Framework 4.8, which every
+    Windows 10/11 already has, so it stays a few kilobytes. Copied next to Rekit.exe as Rekit.com: typing "Rekit"
+    in cmd or PowerShell runs the .com first.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>RekitCli</AssemblyName>
+    <RootNamespace>Rekit.Cli</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

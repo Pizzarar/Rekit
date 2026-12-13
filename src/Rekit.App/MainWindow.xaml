@@ -59,6 +59,7 @@
         <CheckBox Content="Store apps" IsChecked="{Binding ScanStore}" />
         <CheckBox Content="Drivers" IsChecked="{Binding ScanDrivers}" />
         <CheckBox Content="Local account during setup (BypassNRO)" IsChecked="{Binding BypassNro}" ToolTip="Adds a line to autounattend.xml so Windows setup lets you skip the Microsoft account and internet." />
+        <CheckBox Content="Firefox profile, encrypted (asks for a password at Save)" IsChecked="{Binding BackupFirefox}" ToolTip="Copies the whole Firefox profile, cookies and logins included, into one password-encrypted file in the bundle." />
         <CheckBox Content="Suggest config folders" IsChecked="{Binding SuggestConfigs}" />
         <CheckBox Content="Measure user folders" IsChecked="{Binding MeasureUserFolders}" />
         <CheckBox Content="Copy Downloads too" IsChecked="{Binding IncludeDownloads}" />

@@ -63,6 +63,8 @@ public sealed class WindowsFileSystem : IFileSystem
         return rd.ReadToEnd();
     }
 
+    public Stream OpenRead(string path) => new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20);
+
     public byte[] ReadAllBytes(string path)
     {
         using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);

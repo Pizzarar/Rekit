@@ -72,6 +72,7 @@ public static class AppServices
             Recipes = Recipes(bundleRoot),
             DryRun = dryRun,
             LogSink = log,
+            AskSecret = dryRun ? null : r => SecretPrompt.Ask(r, "Restore", "Not now"),
         };
     }
 
@@ -88,6 +89,13 @@ public static class AppServices
             }
             also?.Invoke(line);
         };
+    }
+
+    /// <summary>True when this PC has a Firefox profile to back up.</summary>
+    public static bool HasFirefoxProfile()
+    {
+        var reg = new WindowsRegistryReader();
+        return Rekit.Engine.Browsers.FirefoxProfiles.Default(new WindowsFileSystem(), new WindowsSystemInfo(reg)) is not null;
     }
 
     public static string ResumeArgs(string bundleRoot) => $"--restore-ui --bundle \"{bundleRoot}\" --resume";

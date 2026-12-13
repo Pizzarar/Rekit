@@ -5,9 +5,9 @@
 A Windows 11 reinstall assistant. Before you wipe a PC, Rekit takes stock of what's on it and writes a
 bundle you can rebuild from, then restores that bundle onto the fresh install.
 
-Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`.
+Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`, plus `Rekit.com`, a small console front for the command line.
 
-## Status: M1 to M5 built, waiting on a VM test
+## Status: v0.6, M1 to M5 plus tonight's additions, waiting on a VM test
 
 | Milestone | What it does |
 | --- | --- |
@@ -16,8 +16,9 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one 
 | M3 | Recipe installers (hash-checked), portable apps, app configs with path rewriting, user folders |
 | M4 | Windows settings, NVIDIA Control Panel 3D settings, driver export, game library re-linking, known folders |
 | M5 | Checklist, autounattend.xml, Windows disk identification, bundle verify |
+| 0.6 | Install-first list (Steam, Bitwarden), encrypted Firefox profile backup, sign-in order, `Rekit.com` |
 
-Testing in a VM: see [docs/VM-TEST.md](docs/VM-TEST.md).
+Testing in a VM: see [docs/VM-TEST.md](docs/VM-TEST.md). Resetting a PC tonight: [docs/TONIGHT.md](docs/TONIGHT.md).
 
 ### Safety rules
 
@@ -27,6 +28,28 @@ Testing in a VM: see [docs/VM-TEST.md](docs/VM-TEST.md).
   `restore\changes.json`. `--revert-settings` undoes them, newest first.
 - **Dry run** writes `restore\plan.md` and changes nothing.
 - Recipe installers are checked against their pinned SHA-256 after download and again before running.
+- Browser and Discord sign-in data (Login Data, Cookies, Local Storage, logins.json, key4.db) is never copied
+  unencrypted. Chromium-based apps lock theirs to the old Windows install, so Rekit lists them to sign back
+  into instead. The one exception is the optional Firefox backup below, which is encrypted.
+
+### Install first
+
+`priority.json` in the bundle lists apps installed straight after the pre-flight check, in order: Steam,
+then Bitwarden, unless you edit it (`--no-priority` leaves the file out). An app on the list installs once,
+in that phase, whether or not the scan found it.
+
+### Firefox profile backup
+
+`--firefox` (or the tick box in the window) packs the whole Firefox profile into
+`secure\firefox-profile.rekitsec`: AES-256-GCM in 1 MiB chunks, key from PBKDF2-SHA256 (600,000 rounds) of a
+password you type. The password is never written anywhere. Caches and lock files are left out. Restore asks
+for the password again (three tries), unpacks into a new profile `rekit-restored` and makes it Firefox's
+default. Firefox must be closed for both. Firefox is a reminder line on the checklist when there's no backup.
+
+### Sign back in
+
+The checklist and the restore report start their after-the-reinstall part with the order to sign back in:
+Bitwarden (app, then browser extension), browser sync, Steam, Discord, then any other launchers found.
 
 ### NVIDIA Control Panel settings
 
@@ -77,32 +100,40 @@ Inspector, CapFrameX, RuneLite.
 
 ## Running it
 
+**Tonight's reset:** follow [docs/TONIGHT.md](docs/TONIGHT.md).
+
 **Before the wipe:** run `Rekit.exe`, pick the bundle folder (it defaults to `RekitBundle` on your first
 non-OS drive), add portable folders if you have any, press **Scan**, review the tabs, then **Save bundle**.
 It builds the whole bundle and opens `checklist.html`. One admin prompt appears for the driver export.
-Work through the checklist, including `Rekit.exe --verify --bundle <dir>`.
+Work through the checklist, including `.\Rekit.com --verify --bundle <dir>`.
 
 **After the reinstall:** run `Rekit.exe` from the bundle folder (or let autounattend.xml start it), check
 the plan with **Dry run**, then **Start**. It asks for admin once, restarts when needed and carries on
 after you sign in. `restore\report.html` lists anything left for you.
 
-**Command line:**
+**Command line:** use `Rekit.com`, which sits next to `Rekit.exe`. `Rekit.exe` is a window app, so a
+terminal doesn't wait for it or show its output; `Rekit.com` runs it, prints its output and returns its exit
+code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps).
 
 ```
-Rekit.exe --build --out D:\RekitBundle          scan and build the bundle without the review step
-Rekit.exe --restore --bundle D:\RekitBundle --dry-run
-Rekit.exe --restore --bundle D:\RekitBundle
-Rekit.exe --verify --bundle D:\RekitBundle
-Rekit.exe --nvidia-diff --bundle D:\RekitBundle
-Rekit.exe --revert-settings --bundle D:\RekitBundle
-Rekit.exe --help
+.\Rekit.com --build --out D:\RekitBundle --firefox   scan and build the bundle without the review step
+.\Rekit.com --restore --bundle D:\RekitBundle --dry-run
+.\Rekit.com --restore --bundle D:\RekitBundle
+.\Rekit.com --verify --bundle D:\RekitBundle
+.\Rekit.com --nvidia-diff --bundle D:\RekitBundle
+.\Rekit.com --revert-settings --bundle D:\RekitBundle
+.\Rekit.com --firefox-backup --bundle D:\RekitBundle    redo the Firefox backup (Firefox closed)
+.\Rekit.com --firefox-restore --bundle D:\RekitBundle
+.\Rekit.com --help
 ```
 
 ## Bundle layout
 
 ```
 RekitBundle\
-  Rekit.exe              the tool itself, so the bundle is all you need
+  Rekit.exe, Rekit.com   the tool itself, so the bundle is all you need
+  priority.json          apps installed first, in order (edit freely)
+  secure\firefox-profile.rekitsec  optional encrypted Firefox profile
   manifest.json          inventory and what the build bundled (schema 2)
   checklist.html/.md     read before you wipe
   autounattend.xml       optional: copy to the root of the Windows install USB
@@ -127,7 +158,7 @@ Paths in the manifest use tokens (`%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`
 
 ## Not yet checked on real Windows
 
-Everything is covered by unit tests with fakes on Linux (135 tests). These parts haven't run against a real
+Everything is covered by unit tests with fakes on Linux (177 tests). These parts haven't run against a real
 PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 
 - winget output parsing on a real machine (other languages, truncated names)
@@ -136,7 +167,10 @@ PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 - re-pointing known folders, `powercfg` import and Ultimate Performance
 - the elevated driver export, pre-flight driver import, the resume task and de-elevated per-user installers
 - autounattend.xml in real setup (BypassNRO may not work on the newest builds)
-- both WPF windows
+- both WPF windows and the password box
+- `Rekit.com` passing output and exit codes through
+- Firefox taking the restored profile as its default (profiles.ini and installs.ini), and Steam's first run
+  started through Explorer and closed with `steam.exe -shutdown`
 - SmartScreen will warn about the unsigned exe the first time
 
 ## Building
@@ -155,7 +189,8 @@ dotnet test
 dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
 
-The result is one file, `publish\Rekit.exe` (about 62 MB, no .NET install needed on the target PC).
+The result is `publish\Rekit.exe` (about 62 MB, no .NET install needed on the target PC) and `publish\Rekit.com`
+(a few KB, uses the .NET Framework 4.8 every Windows 10/11 has). Keep them together.
 The `.pdb` files next to it are debug symbols and can be left behind.
 
 To update later: `git pull`, then run the `dotnet publish` line again.
@@ -174,4 +209,5 @@ The same `dotnet test` and `dotnet publish` commands work. The WPF project build
 | Rekit.Recipes | YAML recipe model, loader, matcher, starter recipes |
 | Rekit.Engine | bundle build, restore engine and steps, NvAPI, checklist and autounattend |
 | Rekit.App | WPF window and command line |
+| Rekit.Cli | `Rekit.com`, the console front for the command line |
 | Rekit.Tests | xUnit tests against fakes |

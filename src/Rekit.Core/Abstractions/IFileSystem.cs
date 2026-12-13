@@ -18,4 +18,6 @@ public interface IFileSystem
     FsEntry? GetEntry(string path);
     string ReadAllText(string path);
     byte[] ReadAllBytes(string path);
+    /// <summary>Opens a file to read as a stream (large files: the encrypted Firefox backup).</summary>
+    Stream OpenRead(string path);
 }

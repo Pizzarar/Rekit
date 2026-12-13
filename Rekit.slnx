@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Rekit.App/Rekit.App.csproj" />
+    <Project Path="src/Rekit.Cli/Rekit.Cli.csproj" />
     <Project Path="src/Rekit.Core/Rekit.Core.csproj" />
     <Project Path="src/Rekit.Engine/Rekit.Engine.csproj" />
     <Project Path="src/Rekit.Inventory/Rekit.Inventory.csproj" />

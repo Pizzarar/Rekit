@@ -36,9 +36,24 @@ public sealed class SteamLibraryStep : RestoreStep
         if (!ctx.Fs.DirectoryExists(Path2(path, "steamapps")))
             return StepOutcome.NeedsUser($"Can't find {path}\\steamapps. If the drive letter changed, add the library in Steam: Settings > Storage > Add Drive.");
 
-        var vdf = Path2(SteamDir(ctx), @"steamapps\libraryfolders.vdf");
+        var steamDir = SteamDir(ctx);
+        var vdf = Path2(steamDir, @"steamapps\libraryfolders.vdf");
+        var started = false;
         if (!ctx.Fs.FileExists(vdf))
-            return StepOutcome.NeedsUser("Open Steam once and sign in (it creates its library list on first run), close it, then press Retry.");
+        {
+            // A fresh Steam writes its library list on its first start. Start it once (as you, not as admin), wait
+            // for the file, then close it so the list can be edited.
+            var exe = Path2(steamDir, "steam.exe");
+            if (!ctx.Fs.FileExists(exe))
+                return StepOutcome.NeedsUser("Steam isn't installed yet. Press Retry failed once it is.");
+            ctx.Log("Starting Steam once so it sets itself up (it may update first).");
+            started = ctx.Platform.StartDetached("explorer.exe", Quote(exe));
+            for (var waited = TimeSpan.Zero; started && !ctx.Fs.FileExists(vdf) && waited < FirstRunWait; waited += Poll)
+                await ctx.Delay(Poll, ct);
+            if (!ctx.Fs.FileExists(vdf))
+                return StepOutcome.NeedsUser("Open Steam once and sign in (it creates its library list on first run), close it, then press Retry.");
+            await ShutdownSteam(ctx, exe, ct);
+        }
 
         var root = Vdf.Parse(ctx.Fs.ReadAllText(vdf));
         var folders = root["libraryfolders"];
@@ -47,21 +62,59 @@ public sealed class SteamLibraryStep : RestoreStep
         if (folders.Children.Any(c => c.Value.IsObject && Same(c.Value.Str("path"), path)))
             return StepOutcome.Skipped("Steam already lists this library.");
 
-        if (ctx.Platform.IsProcessRunning("steam.exe") && !await ctx.Platform.CloseProcessAsync("steam.exe", TimeSpan.FromSeconds(30), ct))
-            return StepOutcome.NeedsUser("Close Steam completely (tray icon > Exit), then press Retry.");
+        if (ctx.Platform.IsProcessRunning("steam.exe"))
+        {
+            await ShutdownSteam(ctx, Path2(steamDir, "steam.exe"), ct);
+            if (ctx.Platform.IsProcessRunning("steam.exe"))
+                return StepOutcome.NeedsUser("Close Steam completely (tray icon > Exit), then press Retry.");
+        }
 
+        // The library keeps its own id and label in <library>\libraryfolder.vdf; reuse them so Steam treats it as the same library.
+        var (contentId, label) = LibraryIdentity(ctx, path);
         var next = folders.Children.Select(c => int.TryParse(c.Key, out var n) ? n : -1).DefaultIfEmpty(-1).Max() + 1;
         var entry = new VdfNode();
         entry.Children.Add(new("path", new VdfNode(path)));
-        entry.Children.Add(new("label", new VdfNode("")));
-        entry.Children.Add(new("contentid", new VdfNode(Random.Shared.NextInt64(1, long.MaxValue).ToString())));
+        entry.Children.Add(new("label", new VdfNode(label)));
+        entry.Children.Add(new("contentid", new VdfNode(contentId)));
         entry.Children.Add(new("totalsize", new VdfNode("0")));
         entry.Children.Add(new("apps", new VdfNode()));
         folders.Children.Add(new(next.ToString(), entry));
 
         ctx.Fs.Backup(vdf);
         ctx.Fs.WriteAllText(vdf, VdfWriter.Write(root));
-        return StepOutcome.Done($"Added to Steam. Open Steam; it finds the {_lib.GameCount} installed game(s) there (it may verify some).");
+        var manifests = ctx.Fs.EnumerateEntries(Path2(path, "steamapps")).Count(e => !e.IsDirectory && e.Name.StartsWith("appmanifest_", StringComparison.OrdinalIgnoreCase));
+        if (started) ctx.Platform.StartDetached("explorer.exe", Quote(Path2(steamDir, "steam.exe")));
+        return StepOutcome.Done($"Added to Steam with {manifests} installed game(s); Steam picks them up instead of downloading them (it may verify a few). {(started ? "Steam is open again for you to sign in." : "Open Steam and sign in.")}");
+    }
+
+    public static readonly TimeSpan FirstRunWait = TimeSpan.FromMinutes(10);
+    public static readonly TimeSpan Poll = TimeSpan.FromSeconds(5);
+
+    private static string Quote(string p) => "\"" + p + "\"";
+
+    /// <summary>"steam.exe -shutdown" asks a running Steam to exit cleanly; force it only if that doesn't work.</summary>
+    private static async Task ShutdownSteam(RestoreContext ctx, string exe, CancellationToken ct)
+    {
+        if (!ctx.Platform.IsProcessRunning("steam.exe")) return;
+        ctx.Platform.StartDetached(exe, "-shutdown");
+        for (var i = 0; i < 12 && ctx.Platform.IsProcessRunning("steam.exe"); i++) await ctx.Delay(Poll, ct);
+        if (ctx.Platform.IsProcessRunning("steam.exe")) await ctx.Platform.CloseProcessAsync("steam.exe", TimeSpan.FromSeconds(30), ct);
+    }
+
+    internal static (string ContentId, string Label) LibraryIdentity(RestoreContext ctx, string path)
+    {
+        var file = Path2(path, "libraryfolder.vdf");
+        try
+        {
+            if (ctx.Fs.FileExists(file))
+            {
+                var node = Vdf.Parse(ctx.Fs.ReadAllText(file))["libraryfolder"];
+                var id = node?.Str("contentid");
+                if (!string.IsNullOrWhiteSpace(id) && long.TryParse(id, out _)) return (id, node?.Str("label") ?? "");
+            }
+        }
+        catch (Exception ex) { ctx.Log("Couldn't read " + file + ": " + ex.Message); }
+        return (Random.Shared.NextInt64(1, long.MaxValue).ToString(), "");
     }
 
     private static bool Same(string? a, string b) =>

@@ -73,7 +73,8 @@ public class M5Tests
         Assert.Contains("Driver export didn't finish.", md);
         Assert.Contains("--verify", md);
         Assert.Contains("recovery key", md);
-        Assert.Contains("Firefox: turn on sync", md);
+        Assert.Contains("Firefox: check sync is on", md);
+        Assert.Contains("Sign back in, in this order", md);
         Assert.Contains(@"Epic Games library C:\Program Files\Epic Games is on the OS drive (3 game(s))", md);
         Assert.Contains("Some Tool https://example.com/tool", md);
         Assert.Contains("autounattend.xml", md);

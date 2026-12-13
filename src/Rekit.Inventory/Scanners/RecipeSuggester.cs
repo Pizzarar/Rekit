@@ -20,13 +20,15 @@ public sealed class RecipeSuggester
     [
         "*Cache*", "GPUCache", "ShaderCache", "Crashpad", "CrashDumps", "Crash Reports", "logs", "log", "*.log", "temp", "tmp", "*.tmp", "*.dmp",
         "Cookies", "Cookies-journal", "Login Data", "Login Data-journal", "Local Storage", "Session Storage", "IndexedDB", "Service Worker", "blob_storage", "Network Persistent State",
+        "cookies.sqlite*", "logins.json", "logins-backup.json", "key4.db", "key3.db", "webappsstore.sqlite*", "sessionstore*",
+        "lock", "*.lock", "parent.lock", ".parentlock", "SkeletonUILock-*", "LOCK", "lockfile",
     ];
 
     private static readonly HashSet<string> SkipTop = new(StringComparer.OrdinalIgnoreCase)
     {
         "Microsoft", "Packages", "Temp", "Programs", "CrashDumps", "D3DSCache", "ConnectedDevicesPlatform", "PeerDistRepub", "Comms",
         "VirtualStore", "IsolatedStorage", "PlaceholderTileLogoFolder", "Publishers", "Application Data", "History", "Temporary Internet Files",
-        "SquirrelTemp", "npm-cache", "pip", "NVIDIA", "AMD", "Intel", "Package Cache", "Downloaded Installations", "WindowsApps", "Sun", "Mozilla Maintenance Service",
+        "SquirrelTemp", "npm-cache", "pip", "NVIDIA", "AMD", "Intel", "Package Cache", "Downloaded Installations", "WindowsApps", "Sun", "Mozilla Maintenance Service", "Mozilla",
         ".cache", ".dotnet", ".nuget", ".templateengine", ".ms-ad", ".Microsoft", ".vscode-server", ".IdentityService", ".librarymanager",
     };
 

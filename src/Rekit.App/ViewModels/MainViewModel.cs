@@ -234,6 +234,8 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<ConfigRow> Configs { get; } = new();
     public ObservableCollection<UserFolderRow> UserFolders { get; } = new();
     [ObservableProperty] private List<LibraryEntry> _libraries = new();
+    /// <summary>Back up the Firefox profile, encrypted with a password asked for at Save.</summary>
+    [ObservableProperty] private bool _backupFirefox = true;
     [ObservableProperty] private List<DriverEntry> _drivers = new();
     [ObservableProperty] private List<Finding> _warnings = new();
 
@@ -249,6 +251,11 @@ public sealed partial class MainViewModel : ObservableObject
             MessageBox.Show($"{OutDir} is on the OS drive. A reinstall wipes it, so you'd have to copy the bundle off first.\n\nSave there anyway?",
                 "Rekit", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
+        var openApps = Rekit.Engine.Bundle.BundleBuilder.OpenApps(new Rekit.Engine.Windows.WindowsPlatform(new Rekit.Inventory.Windows.ProcessRunner()));
+        if (openApps.Count > 0 &&
+            MessageBox.Show($"{string.Join(", ", openApps)} {(openApps.Count == 1 ? "is" : "are")} open. Open apps lock some of their files, so the copy (and the Firefox backup) can come out incomplete.\n\nClose {(openApps.Count == 1 ? "it" : "them")} (check the tray too), then press OK. Press Cancel to stop.",
+                "Close apps first", MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK)
+            return;
         Busy = true;
         try
         {
@@ -257,7 +264,10 @@ public sealed partial class MainViewModel : ObservableObject
             var files = await Task.Run(() => CaptureWriter.Write(dir, outcome));
             Status = "Inventory saved. Building the bundle (installers, configs, user folders, drivers, settings)…";
             var log = AppServices.FileLog(Path.Combine(dir, "logs", $"build-{DateTime.Now:yyyyMMdd-HHmmss}.log"));
-            var ctx = AppServices.BundleContext(dir, new Rekit.Engine.Bundle.BundleOptions { BypassNro = BypassNro }, log);
+            var opt = new Rekit.Engine.Bundle.BundleOptions { BypassNro = BypassNro };
+            if (BackupFirefox && await Task.Run(AppServices.HasFirefoxProfile))
+                opt.FirefoxPassword = SecretPrompt.Ask(SecretPrompt.NewFirefoxPassword, "Back up Firefox", "Skip");
+            var ctx = AppServices.BundleContext(dir, opt, log);
             var progress = new Progress<string>(s => Status = "Building the bundle: " + s + "…");
             await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, Rekit.Engine.Bundle.BundleBuilder.DefaultParts(), progress));
             var problems = ctx.Info.Problems.Count;

@@ -226,7 +226,7 @@ public class BundleTests
     [Fact]
     public void Plan_includes_bundle_steps_in_phase_order()
     {
-        var t = new TestRestore();
+        var t = new TestRestore().NoPriority();
         t.App("Git.Git", "Git");
         t.Manifest.Bundle = new BundleInfo
         {

@@ -13,6 +13,10 @@ public static class RestoreReport
         doc.P($"Bundle from {m.Machine.Name}, captured {m.CapturedAt:yyyy-MM-dd HH:mm} UTC. Restore started {state.StartedAt:yyyy-MM-dd HH:mm} UTC, {state.Runs} run(s), last update {state.UpdatedAt:yyyy-MM-dd HH:mm} UTC.");
         doc.P($"{Count(StepStatus.Done)} done, {Count(StepStatus.Skipped)} already in place, {Count(StepStatus.Failed)} failed, {Count(StepStatus.NeedsUser)} need you, {Count(StepStatus.Deferred)} waiting, {Count(StepStatus.Pending)} not run yet.");
 
+        doc.H2("Sign back in, in this order");
+        doc.P(Docs.SignInList.Why);
+        doc.Checklist(Docs.SignInList.Build(m, Priority.PriorityList.Load(ctx.Fs, ctx.Bundle)));
+
         var leftover = state.Steps.Where(s => s.Status is StepStatus.Failed or StepStatus.NeedsUser or StepStatus.Deferred or StepStatus.Pending).ToList();
         if (leftover.Count > 0)
         {

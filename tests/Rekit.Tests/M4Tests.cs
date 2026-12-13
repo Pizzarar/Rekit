@@ -234,7 +234,7 @@ public class M4Tests
         Assert.True(NvidiaDrs.Same(b, new NvSetting { Type = NvSettingType.WString, StringValue = "hello" }));
         BitConverter.TryWriteBytes(b.AsSpan(NvidiaDrs.SCurrent), 141u);
         Assert.True(NvidiaDrs.Same(b, new NvSetting { Type = NvSettingType.Dword, DwordValue = 141 }));
-        Assert.False(new NvidiaDrs().IsAvailable); // no nvapi64.dll on the test machine
+        if (!OperatingSystem.IsWindows()) Assert.False(new NvidiaDrs().IsAvailable); // no nvapi64.dll off Windows; on an NVIDIA PC it may well be there
     }
 
     // ---------- drivers ----------
@@ -321,13 +321,13 @@ public class M4Tests
     }
 
     [Fact]
-    public async Task Steam_library_needs_the_user_until_steam_has_run_once()
+    public async Task Steam_library_needs_the_user_until_steam_is_installed()
     {
         var t = new TestRestore();
         t.Fs.Dir(@"D:\SteamLibrary\steamapps");
         var o = await new SteamLibraryStep(new ManifestLibrary { Launcher = "steam", Path = @"D:\SteamLibrary" }).RunAsync(t.Context(), default);
         Assert.Equal(StepStatus.NeedsUser, o.Status);
-        Assert.Contains("Open Steam once", o.Message);
+        Assert.Contains("Steam isn't installed yet", o.Message);
     }
 
     [Fact]

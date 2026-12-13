@@ -8,7 +8,7 @@ namespace Rekit.App;
 public static partial class RestoreCli
 {
     public static readonly string[] BuildFlags =
-        ["--no-installers", "--no-portable", "--no-configs-copy", "--no-userdata", "--no-driver-export", "--no-settings", "--no-nvidia", "--no-autounattend", "--bypass-nro"];
+        ["--no-installers", "--no-portable", "--no-configs-copy", "--no-userdata", "--no-driver-export", "--no-settings", "--no-nvidia", "--no-autounattend", "--bypass-nro", "--no-priority", "--firefox"];
 
     public static BundleOptions BuildOptions(string[] a) => new()
     {
@@ -21,6 +21,7 @@ public static partial class RestoreCli
         CaptureNvidia = !a.Contains("--no-nvidia"),
         WriteAutounattend = !a.Contains("--no-autounattend"),
         BypassNro = a.Contains("--bypass-nro"),
+        WritePriority = !a.Contains("--no-priority"),
     };
 
     private static string Bundle(string[] args) =>

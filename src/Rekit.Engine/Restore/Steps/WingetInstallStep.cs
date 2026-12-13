@@ -8,8 +8,8 @@ public sealed class WingetInstallStep : RestoreStep
 {
     private readonly ManifestApp _app;
 
-    public WingetInstallStep(ManifestApp app)
-        : base("winget:" + app.Id, "Install " + app.Name, app.Category == "runtime" ? Phases.Runtimes : Phases.Apps)
+    public WingetInstallStep(ManifestApp app, string? phase = null)
+        : base("winget:" + app.Id, "Install " + app.Name, phase ?? (app.Category == "runtime" ? Phases.Runtimes : Phases.Apps))
     {
         _app = app;
         DependsOn.Add(PreflightStep.StepId);

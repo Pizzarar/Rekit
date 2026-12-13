@@ -29,7 +29,15 @@ public sealed class FakePlatform : IPlatform
         return Task.FromResult(true);
     }
 
-    public bool StartDetached(string fileName, string arguments) { Started.Add(fileName); return true; }
+    public List<(string File, string Args)> StartedWith { get; } = new();
+    public Action<string, string>? OnStart { get; set; }
+    public bool StartDetached(string fileName, string arguments)
+    {
+        Started.Add(fileName);
+        StartedWith.Add((fileName, arguments));
+        OnStart?.Invoke(fileName, arguments);
+        return true;
+    }
     public void SetKnownFolder(string name, string path) => KnownFolderSets[name] = path;
     public bool IsRebootPending() => RebootPending;
     public void RefreshPath() => Events.Add("refresh-path");

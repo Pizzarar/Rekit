@@ -14,6 +14,7 @@ public sealed class WindowsFileStore : IFileStore
     public FsEntry? GetEntry(string path) => _read.GetEntry(path);
     public string ReadAllText(string path) => _read.ReadAllText(path);
     public byte[] ReadAllBytes(string path) => _read.ReadAllBytes(path);
+    public Stream OpenRead(string path) => _read.OpenRead(path);
 
     public void CreateDirectory(string path) => Directory.CreateDirectory(path);
     public void WriteAllBytes(string path, byte[] data) { this.EnsureParent(path); File.WriteAllBytes(path, data); }
@@ -30,6 +31,12 @@ public sealed class WindowsFileStore : IFileStore
     public void CopyFile(string source, string dest, bool overwrite) { this.EnsureParent(dest); File.Copy(source, dest, overwrite); }
     public void MoveFile(string source, string dest) { this.EnsureParent(dest); File.Move(source, dest); }
     public void DeleteFile(string path) => File.Delete(path);
+
+    public Stream Create(string path)
+    {
+        this.EnsureParent(path);
+        return new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20);
+    }
 
     public string Sha256(string path)
     {
