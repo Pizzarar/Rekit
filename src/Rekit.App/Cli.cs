@@ -46,8 +46,9 @@ Usage:
   Rekit --build --out <dir> [scan options] [build options]
                                           inventory plus the full bundle (installers, configs, user folders,
                                           drivers, settings, NVIDIA profiles, checklist, autounattend.xml)
-  Rekit --restore --bundle <dir> [--dry-run] [--retry-failed]
-                                          restore on the new install, in this console
+  Rekit --restore --bundle <dir> [--dry-run] [--retry-failed] [--auto-restart]
+                                          restore on the new install, in this console; --auto-restart restarts
+                                          Windows by itself (one minute's warning) when a step needs it
   Rekit --restore-ui --bundle <dir> [--start]  restore window
   Rekit --revert-settings --bundle <dir>       undo every Windows/NVIDIA setting Rekit changed
   Rekit --checklist --bundle <dir>             rewrite checklist.html
@@ -84,7 +85,16 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
 
     private static readonly string[] Commands = ["--scan", "--build", "--restore", "--revert-settings", "--checklist", "--autounattend", "--verify", "--nvidia-diff", "--export-drivers", "--firefox-backup", "--firefox-restore", "--help", "-h", "/?"];
 
-    public static bool IsCli(string[] args) => args.Any(a => Commands.Contains(a));
+    /// <summary>Options the windows understand; anything else that looks like an option goes to the command line.</summary>
+    private static readonly string[] WindowOptions = ["--restore-ui", "--bundle", "--start", "--resume"];
+
+    /// <summary>
+    /// True for a command-line run. An unknown option counts too, so a typo prints an error (exit 2) instead of opening
+    /// a window that a script would wait on forever.
+    /// </summary>
+    public static bool IsCli(string[] args) =>
+        args.Any(a => Commands.Contains(a)) ||
+        args.Any(a => (a.StartsWith('-') || (a.StartsWith('/') && a.Length <= 3)) && !WindowOptions.Contains(a));
 
     /// <summary>The bundle to open in the restore window, or null for the capture window.</summary>
     public static string? RestoreBundle(string[] args)

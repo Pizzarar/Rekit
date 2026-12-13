@@ -98,6 +98,28 @@ public static class AppServices
         return Rekit.Engine.Browsers.FirefoxProfiles.Default(new WindowsFileSystem(), new WindowsSystemInfo(reg)) is not null;
     }
 
+    public const string RestartMessage = "Rekit is restarting Windows to finish installing. It carries on by itself after you sign in.";
+
+    /// <summary>shutdown /r with a warning. False if Windows refused.</summary>
+    public static bool ScheduleRestart(int seconds)
+    {
+        try
+        {
+            using var p = Process.Start(new ProcessStartInfo("shutdown.exe", $"/r /t {seconds} /d p:4:2 /c \"{RestartMessage}\"") { UseShellExecute = false, CreateNoWindow = true });
+            p?.WaitForExit(10_000);
+            return p is { ExitCode: 0 };
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    public static void CancelRestart()
+    {
+        try { Process.Start(new ProcessStartInfo("shutdown.exe", "/a") { UseShellExecute = false, CreateNoWindow = true })?.WaitForExit(10_000); } catch { }
+    }
+
     public static string ResumeArgs(string bundleRoot) => $"--restore-ui --bundle \"{bundleRoot}\" --resume";
 
     public static bool IsElevated => new WindowsPlatform(new ProcessRunner()).IsElevated;

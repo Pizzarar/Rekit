@@ -36,6 +36,7 @@ jobs:
       - name: Publish Rekit.exe and Rekit.com
         run: dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
       - name: Rekit.com smoke test (output, exit codes)
+        timeout-minutes: 5
         shell: pwsh
         run: |
           $o = & .\publish\Rekit.com --help | Out-String
@@ -146,7 +147,9 @@ jobs:
           "second restore exit $LASTEXITCODE" | Tee-Object -Append ci-out\restore-time.txt
       - name: Check what came back
         shell: pwsh
-        run: ./tools/ci/check-restore.ps1 -Bundle C:\RekitBundle -Out ci-out
+        run: |
+          ./tools/ci/check-manifest.ps1 -Bundle C:\RekitBundle -Out ci-out
+          ./tools/ci/check-restore.ps1 -Bundle C:\RekitBundle -Out ci-out
       - name: Revert settings
         if: always()
         shell: pwsh

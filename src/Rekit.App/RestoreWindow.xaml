@@ -20,6 +20,8 @@
         <Button Content="Dry run (show plan)" Command="{Binding DryRunCommand}" />
         <Button Content="Checklist" Command="{Binding OpenChecklistCommand}" />
         <Button Content="Report" Command="{Binding OpenReportCommand}" />
+        <CheckBox Content="Restart by itself when needed" IsChecked="{Binding AutoRestart}" VerticalAlignment="Center" Margin="8,0,0,0"
+                  ToolTip="When a step needs a restart, Windows restarts after a one-minute warning and Rekit carries on after you sign in." />
       </WrapPanel>
       <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,0,0,4" />
       <TextBlock Text="{Binding Counts}" Foreground="#555" Margin="0,0,0,8" />

@@ -52,6 +52,18 @@ public sealed partial class RestoreViewModel : ObservableObject
     private bool _busy;
     public bool NotBusy => !Busy;
 
+    /// <summary>Restart Windows by itself (after a one-minute warning) when a step needs it, so a restore runs unattended.</summary>
+    [ObservableProperty] private bool _autoRestart = true;
+    private bool _restartScheduled;
+
+    partial void OnAutoRestartChanged(bool value)
+    {
+        if (value || !_restartScheduled) return;
+        AppServices.CancelRestart();
+        _restartScheduled = false;
+        Status = "Restart cancelled. Restart Windows yourself when you're ready; Rekit carries on after you sign in.";
+    }
+
     private RestoreEngine NewEngine(bool dryRun, Action<string> log)
     {
         var ctx = AppServices.RestoreContext(_bundle, dryRun, log);
@@ -123,6 +135,12 @@ public sealed partial class RestoreViewModel : ObservableObject
                 ResumeExe = AppServices.SelfExe,
                 ResumeArgs = AppServices.ResumeArgs(_bundle),
             }, _cts.Token));
+            if (r.RebootNeeded && AutoRestart && r.ResumeRegistered && AppServices.ScheduleRestart(60))
+            {
+                _restartScheduled = true;
+                Status = "Windows restarts in one minute to finish; Rekit carries on after you sign in. Untick \"Restart by itself\" to stop it.";
+                return;
+            }
             Status = r.RebootNeeded
                 ? "Windows needs a restart to finish. Restart now; Rekit carries on after you sign in."
                 : r.Deferred > 0

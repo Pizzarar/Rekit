@@ -64,7 +64,9 @@ public static partial class RestoreCli
             ResumeArgs = AppServices.ResumeArgs(bundle),
         });
         Console.WriteLine($"Done {r.Done}, already in place {r.Skipped}, failed {r.Failed}, need you {r.NeedsUser}, waiting {r.Deferred}.");
-        if (r.RebootNeeded) Console.WriteLine("Restart Windows to finish; Rekit carries on after you sign in.");
+        if (r.RebootNeeded && args.Contains("--auto-restart") && r.ResumeRegistered && AppServices.ScheduleRestart(60))
+            Console.WriteLine("Windows restarts in one minute to finish (shutdown /a stops it); Rekit carries on after you sign in.");
+        else if (r.RebootNeeded) Console.WriteLine("Restart Windows to finish; Rekit carries on after you sign in.");
         Console.WriteLine("Report: " + ctx.Bundle.RestoreReportHtml);
         return r.Failed > 0 ? 3 : 0;
     }
