@@ -18,7 +18,24 @@ Windows Sandbox won't do: it resets on close, can't reboot, and has no winget or
    (template "Microsoft Windows"). Windows 11 setup refuses to install without TPM.
 5. Settings > Checkpoints: choose **Standard** checkpoints, so a checkpoint keeps memory too.
 
-## 2. Make the bundle disk (once per capture)
+## 2. Get Rekit.exe on the host
+
+Either copy a published `Rekit.exe`, or build it on the Hyper-V host from GitHub (needs git and the
+.NET 10 SDK; see "Building" in the README):
+
+```powershell
+git clone https://github.com/Pizzarar/Rekit.git
+cd Rekit
+dotnet test
+dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+```
+
+`publish\Rekit.exe` is the file used below. After `git pull`, run the publish line again.
+
+If the host is not the PC you want to move (for example a server running the VM), you can capture the
+host itself for a first loop, or capture the real PC and copy its bundle folder onto the VHDX instead.
+
+## 3. Make the bundle disk (once per capture)
 
 On your real PC:
 
@@ -30,7 +47,7 @@ On your real PC:
 3. Run `Rekit.exe --verify --bundle R:\RekitBundle`.
 4. Disk Management: right-click the VHD's disk > **Detach VHD**. A VHD can't be in two places at once.
 
-## 3. First boot of the VM
+## 4. First boot of the VM
 
 1. Optional: copy `autounattend.xml` to the root of a second small VHDX (FAT32 or NTFS) and attach it to
    the VM's SCSI controller before first boot. Windows setup reads autounattend.xml from the root of any
@@ -39,7 +56,7 @@ On your real PC:
 3. When the desktop appears, shut the VM down and take a checkpoint called **fresh-oobe**. This is the
    point you'll go back to every time.
 
-## 4. The loop
+## 5. The loop
 
 1. VM Settings > SCSI Controller > Hard Drive > attach `rekit-bundle.vhdx`. Start the VM.
 2. Open the bundle drive and run `Rekit.exe` (it opens the restore window when it finds `manifest.json`
@@ -57,7 +74,7 @@ On your real PC:
 Run it at least twice: the second run on the same VM (without reverting) should show nearly every step as
 "Already done". That checks every step is safe to repeat.
 
-## 5. What a VM can't test
+## 6. What a VM can't test
 
 - **NVIDIA settings.** The VM has no NVIDIA GPU, so the NVIDIA step shows "Waiting" and the restore ends
   with it deferred. That's the expected result in a VM. Test this one on the real PC after the reinstall:

@@ -141,12 +141,29 @@ PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 
 ## Building
 
-```
+### On Windows, from a fresh clone
+
+You need git and the .NET 10 SDK. In PowerShell:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id Microsoft.DotNet.SDK.10 -e
+# open a new PowerShell window so both are on PATH
+git clone https://github.com/Pizzarar/Rekit.git
+cd Rekit
 dotnet test
 dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
 ```
 
-The WPF project builds on Linux too (`EnableWindowsTargeting`), so CI can run without Windows.
+The result is one file, `publish\Rekit.exe` (about 62 MB, no .NET install needed on the target PC).
+The `.pdb` files next to it are debug symbols and can be left behind.
+
+To update later: `git pull`, then run the `dotnet publish` line again.
+
+### On Linux or macOS
+
+The same `dotnet test` and `dotnet publish` commands work. The WPF project builds there too
+(`EnableWindowsTargeting`), so CI can run without Windows; the exe only runs on Windows.
 
 ## Layout
 
