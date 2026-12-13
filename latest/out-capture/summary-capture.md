@@ -1,6 +1,6 @@
 ## Capture
 
-Apps: 66  (A 59, B 0, C 0, D 2, E 5)  automatic: **97%**  to confirm: 2  excluded: 15
+Apps: 65  (A 58, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  excluded: 16
 
 ### Tier D (manual)
 
@@ -29,3 +29,4 @@ Apps: 66  (A 59, B 0, C 0, D 2, E 5)  automatic: **97%**  to confirm: 2  exclude
 - Windows SDK AddOn (D)
 - Windows Terminal (A)
 - Winget Source (D)
+- WinMerge x64 (Current user, 64-bit) (A)

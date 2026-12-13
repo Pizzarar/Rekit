@@ -1,0 +1,21 @@
+15:44:47 == Copy Rekit.exe into the bundle
+15:44:47 == Identify the Windows disk
+15:44:48 == Download recipe installers
+15:44:48 == Copy portable apps
+15:44:52 == Capture app configs
+15:44:52 == Copy user folders
+15:44:52 Copying C:\Users\runneradmin\Desktop (2 files)
+15:44:52 Copying C:\Users\runneradmin\Documents (4 files)
+15:44:52 Leaving out 1 item(s) unticked on the cleanup view
+15:44:52 Copying C:\Users\runneradmin\Pictures (1 files)
+15:44:52 Copying C:\Users\runneradmin\Videos (1 files)
+15:44:52 Copying C:\Users\runneradmin\Music (1 files)
+15:44:52 == Write the install-first list (priority.json)
+15:44:52 == Capture Windows settings
+15:44:52 == Capture NVIDIA settings
+15:44:52 No NVIDIA driver found; skipping NVIDIA settings.
+15:44:52 == Export drivers
+15:44:53 Exported 12 driver package(s).
+15:44:53 == Write autounattend.xml
+15:44:53 == Write the checklist
+15:44:53 == Record file hashes for Verify

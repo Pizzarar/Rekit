@@ -26,7 +26,7 @@ Download links where Rekit knows them:
 
 - [ ] Make the Windows installer on a separate USB stick (Microsoft's Media Creation Tool), not on the bundle drive.
 - [ ] Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.
-- [ ] Wipe only the Windows disk: disk 0, Msft Virtual Disk, 150 GB, SAS. In setup's disk list, delete only that disk's partitions.
+- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial E7B6_9B92_E00F_48C9_84D8_7208_423A_5A01.. In setup's disk list, delete only that disk's partitions.
 - [ ] Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.
 - [ ] Use a network cable so winget can download apps straight away.
 

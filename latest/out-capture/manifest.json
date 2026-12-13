@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-13T15:29:38.0761306Z",
+  "capturedAt": "2026-12-13T15:41:10.1319015Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -650,17 +650,6 @@
       "match": "exact (winget export)"
     },
     {
-      "id": "WinMerge.WinMerge",
-      "name": "WinMerge x64 (Current user, 64-bit)",
-      "publisher": "Thingamahoochie Software",
-      "tier": "A",
-      "source": "winget",
-      "capturedVersion": "2.16.60.2",
-      "scope": "user",
-      "category": "app",
-      "match": "exact (winget list)"
-    },
-    {
       "id": "WiXToolset.WiXToolset",
       "name": "WiX Toolset v3.14.1.8722",
       "publisher": ".NET Foundation",
@@ -744,6 +733,12 @@
       "name": "Windows Terminal",
       "id": "Microsoft.WindowsTerminal",
       "tier": "A"
+    },
+    {
+      "name": "WinMerge x64 (Current user, 64-bit)",
+      "id": "WinMerge.WinMerge",
+      "tier": "A",
+      "reason": "Not opened since 2024-01-15 (Start menu, taskbar and Explorer history)"
     },
     {
       "name": "IIS 10.0 Express",
@@ -886,10 +881,10 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
-        "provider": "Mellanox Technologies Ltd.",
-        "version": "23.4.26054.1",
-        "inf": "oem5.inf"
+        "device": "Microsoft Azure Network Adapter",
+        "provider": "Microsoft",
+        "version": "2.0.18.52",
+        "inf": "oem6.inf"
       }
     ]
   },
@@ -954,7 +949,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T15:32:46.4034846Z",
+    "builtAt": "2026-12-13T15:44:47.2735002Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1063,9 +1058,10 @@
     "nvidiaSettingCount": 0,
     "osDisk": {
       "number": 0,
-      "model": "Msft Virtual Disk",
+      "model": "Virtual_Disk NVME Premium",
       "sizeBytes": 161061273600,
-      "bus": "SAS"
+      "serial": "E7B6_9B92_E00F_48C9_84D8_7208_423A_5A01.",
+      "bus": "NVMe"
     },
     "autounattendWritten": true,
     "priorityFile": "priority.json",

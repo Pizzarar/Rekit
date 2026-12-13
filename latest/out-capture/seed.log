@@ -1,6 +1,5 @@
 
    - 
-   \ 
                                                                                                                         
 
   ███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 4.01 MB
@@ -13,10 +12,9 @@
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  0%
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  0%
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1%
-  █▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  5%
-  ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  9%
-  ███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  13%
-  ████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  16%
+  ███████████████████▒▒▒▒▒▒▒▒▒▒▒  66%
+  ████████████████████▒▒▒▒▒▒▒▒▒▒  67%
+  ██████████████████████▒▒▒▒▒▒▒▒  74%
   ██████████████████████▒▒▒▒▒▒▒▒  76%
   █████████████████████████▒▒▒▒▒  85%
   ███████████████████████████▒▒▒  93%
@@ -25,9 +23,6 @@
                                                                                                                         
 
    - 
-   \ 
-   | 
-   / 
                                                                                                                         
 Found Notepad++ [Notepad++.Notepad++] Version 8.9.9.1
 This application is licensed to you by its owner.
@@ -42,14 +37,9 @@ Downloading https://github.com/notepad-plus-plus/notepad-plus-plus/releases/down
    \ 
    | 
    / 
-   - 
-   \ 
-   | 
-   / 
-   - 
                                                                                                                         
 
-  █████████████████████▒▒▒▒▒▒▒▒▒  4.72 MB / 6.72 MB
+  █████████████████████████▒▒▒▒▒  5.72 MB / 6.72 MB
   ██████████████████████████████  6.72 MB / 6.72 MB
 Successfully verified installer hash
 Starting package install...
@@ -100,14 +90,12 @@ Starting package install...
    / 
    - 
    \ 
+   | 
+   / 
+   - 
+   \ 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
-
-   - 
-                                                                                                                        
 Found VLC media player [VideoLAN.VLC] Version 3.0.24
 This application is licensed to you by its owner.
 Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
@@ -132,6 +120,7 @@ Downloading https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.
    - 
    \ 
    | 
+   / 
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 44.1 MB
@@ -173,23 +162,8 @@ Starting package install...
    / 
    - 
    \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -215,13 +189,8 @@ Starting package install...
    | 
    / 
    - 
-   \ 
-   | 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -238,12 +207,17 @@ Downloading https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32
    \ 
    | 
    / 
+   - 
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 48.2 MB
-  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  14.0 MB / 48.2 MB
-  █████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒  28.2 MB / 48.2 MB
-  ██████████████████████████▒▒▒▒  43.2 MB / 48.2 MB
+  ██████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  10.0 MB / 48.2 MB
+  ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  18.2 MB / 48.2 MB
+  ███████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25.2 MB / 48.2 MB
+  ████████████████████▒▒▒▒▒▒▒▒▒▒  32.2 MB / 48.2 MB
+  █████████████████████████▒▒▒▒▒  40.2 MB / 48.2 MB
+  ████████████████████████████▒▒  46.2 MB / 48.2 MB
+  ██████████████████████████████  48.2 MB / 48.2 MB
   ██████████████████████████████  48.2 MB / 48.2 MB
 Successfully verified installer hash
 Starting package install...
@@ -270,22 +244,8 @@ Starting package install...
    / 
    - 
    \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -301,6 +261,7 @@ Downloading https://github.com/WinMerge/winmerge/releases/download/v2.16.60.2/Wi
                                                                                                                         
 
   █▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 17.8 MB
+  █████████████████████▒▒▒▒▒▒▒▒▒  12.8 MB / 17.8 MB
   ██████████████████████████████  17.8 MB / 17.8 MB
 Successfully verified installer hash
 Starting package install...
@@ -337,11 +298,11 @@ Starting package install...
    \ 
    | 
    / 
+   - 
+   \ 
+   | 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -360,9 +321,11 @@ Downloading https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 66.2 MB
-  ██████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  23.0 MB / 66.2 MB
-  ██████████████████▒▒▒▒▒▒▒▒▒▒▒▒  41.0 MB / 66.2 MB
-  ███████████████████████████▒▒▒  61.0 MB / 66.2 MB
+  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  13.0 MB / 66.2 MB
+  ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25.0 MB / 66.2 MB
+  ████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒  37.0 MB / 66.2 MB
+  ██████████████████████▒▒▒▒▒▒▒▒  49.0 MB / 66.2 MB
+  ███████████████████████████▒▒▒  60.2 MB / 66.2 MB
   ██████████████████████████████  66.2 MB / 66.2 MB
 Successfully verified installer hash
 Starting package install...
@@ -379,12 +342,8 @@ Starting package install...
    \ 
    | 
    / 
-   - 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -400,7 +359,10 @@ Downloading https://github.com/audacity/audacity/releases/download/Audacity-4.0.
                                                                                                                         
 
   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  1024 KB / 47.5 MB
-  ██████████████████▒▒▒▒▒▒▒▒▒▒▒▒  29.0 MB / 47.5 MB
+  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  13.0 MB / 47.5 MB
+  ███████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  25.0 MB / 47.5 MB
+  ███████████████████████▒▒▒▒▒▒▒  36.5 MB / 47.5 MB
+  ████████████████████████████▒▒  45.5 MB / 47.5 MB
   ██████████████████████████████  47.5 MB / 47.5 MB
 Successfully verified installer hash
 Starting package install...
@@ -421,12 +383,8 @@ Starting package install...
    \ 
    | 
    / 
-   - 
                                                                                                                         
 Successfully installed
-
-   - 
-                                                                                                                        
 
    - 
                                                                                                                         
@@ -441,12 +399,25 @@ Downloading https://github.com/obsproject/obs-studio/releases/download/33.0.3/OB
    / 
                                                                                                                         
 
-  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  5.00 MB /  184 MB
-  ████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  29.0 MB /  184 MB
-  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  53.0 MB /  184 MB
-  ████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  77.0 MB /  184 MB
-  █████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒   105 MB /  184 MB
-  ███████████████████████▒▒▒▒▒▒▒   143 MB /  184 MB
+  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   851 KB /  184 MB
+  ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  12.8 MB /  184 MB
+  ████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  24.8 MB /  184 MB
+  █████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  33.8 MB /  184 MB
+  ███████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  44.8 MB /  184 MB
+  ████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  53.8 MB /  184 MB
+  ██████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  64.8 MB /  184 MB
+  ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  73.8 MB /  184 MB
+  █████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  84.8 MB /  184 MB
+  ███████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  93.8 MB /  184 MB
+  █████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒   104 MB /  184 MB
+  ██████████████████▒▒▒▒▒▒▒▒▒▒▒▒   113 MB /  184 MB
+  ████████████████████▒▒▒▒▒▒▒▒▒▒   124 MB /  184 MB
+  █████████████████████▒▒▒▒▒▒▒▒▒   133 MB /  184 MB
+  ███████████████████████▒▒▒▒▒▒▒   144 MB /  184 MB
+  ████████████████████████▒▒▒▒▒▒   153 MB /  184 MB
+  ██████████████████████████▒▒▒▒   164 MB /  184 MB
+  ████████████████████████████▒▒   173 MB /  184 MB
+  ██████████████████████████████   184 MB /  184 MB
   ██████████████████████████████   184 MB /  184 MB
 Successfully verified installer hash
 Starting package install...
@@ -546,48 +517,5 @@ Starting package install...
    - 
    \ 
    | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
-   | 
-   / 
-   - 
-   \ 
                                                                                                                         
 Successfully installed

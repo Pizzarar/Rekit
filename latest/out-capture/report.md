@@ -1,22 +1,22 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 15:29 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 15:41 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 66 |
-| Reinstall automatically (A, B, C, E) | 64 (97%) |
-| Tier A: winget | 59 |
+| Apps included | 65 |
+| Reinstall automatically (A, B, C, E) | 63 (97%) |
+| Tier A: winget | 58 |
 | Tier B: Microsoft Store | 0 |
 | Tier C: recipe installer | 0 |
 | Tier D: manual | 2 |
 | Tier E: portable folder | 5 |
-| Excluded on review | 15 |
+| Excluded on review | 16 |
 | Matches to confirm | 2 |
 | Game libraries | 0 |
-| Third-party drivers | 1 |
+| Third-party drivers | 3 |
 | Config folders suggested (ticked) | 7 (1) |
 
 The spec target is at least 90% automatic. This PC meets it.
@@ -100,7 +100,6 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Windows Application Driver | 1.2.1.0 | Microsoft Corporation | A | `Microsoft.WindowsApplicationDriver` | unknown | 6.9 MB |  |  |
 | Windows Software Development Kit - Windows 10.0.26100.9457 | 10.1.26100.9457 | Microsoft Corporation | A | `Microsoft.WindowsSDK.10.0.26100` | unknown | 2.3 GB |  |  |
 | Windows Subsystem for Linux | 3.0.5.0 |  | A | `Microsoft.WSL` | unknown | ? |  |  |
-| WinMerge x64 (Current user, 64-bit) | 2.16.60.2 | Thingamahoochie Software | A | `WinMerge.WinMerge` | unknown | 69 MB |  |  |
 | WiX Toolset v3.14.1.8722 | 3.14.1.8722 | .NET Foundation | A | `WiXToolset.WiXToolset` | unknown | 276 MB |  |  |
 | Contoso Widget Studio | 3.2.1 | Contoso Ltd | D |  | unknown | ? |  |  |
 | Windows Software Development Kit - Windows 10.0.26100.7705 | 10.1.26100.7705 | Microsoft Corporation | D |  | unknown | 96.5 MB |  |  |
@@ -127,12 +126,19 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 - Windows SDK AddOn (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Windows Terminal (A)
 - Winget Source (D)
+- WinMerge x64 (Current user, 64-bit) (A): Not opened since 2024-01-15 (Start menu, taskbar and Explorer history)
 
 ## Cleanup
 
 Only the OS drive is wiped, so only it is looked at. Rekit never deletes anything here: unticking only keeps a copy out of the bundle.
 
-Last opened is known for 0 of 81 apps; the rest show "unknown" and are never left out for it.
+### Apps not opened lately
+
+| App | Last opened | From | Reinstalled? |
+| --- | --- | --- | --- |
+| WinMerge x64 (Current user, 64-bit) | 2024-01-15 | Start menu, taskbar and Explorer history | no, left out |
+
+Last opened is known for 1 of 81 apps; the rest show "unknown" and are never left out for it.
 
 ### Biggest files and folders
 
@@ -188,18 +194,21 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
+| Microsoft Azure Network Adapter (network) | NET | Microsoft | 2.0.18.52 | oem6.inf |
+| Microsoft Azure Network Adapter Virtual Bus | MULTIFUNCTION | Microsoft | 2.0.18.52 | oem7.inf |
+| ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 26.4 GB | 149.9 GB |
-| D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
+| C: (OS) | Fixed | NTFS | Windows | 23.5 GB | 149.9 GB |
+| D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Cleanup: 1 app(s) weren't opened in the last 90 days and were left out. Tick them on the Apps tab to keep them.
+- Drivers: Network driver(s) to keep for the network rescue step: Microsoft Azure Network Adapter (Microsoft 2.0.18.52).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (600 MB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 
