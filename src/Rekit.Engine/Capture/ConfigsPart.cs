@@ -58,8 +58,10 @@ public sealed class ConfigsPart : IBundlePart
             else if (ctx.Fs.DirectoryExists(src))
             {
                 var n = 0;
+                var skip = UserFoldersPart.SkipUnder(ctx, src);
                 foreach (var (full, rel) in TreeCopy.Files(ctx.Fs, src, recipe.Exclude))
                 {
+                    if (skip.Any(sp => PathUtil.IsUnder(full, sp))) continue;
                     ctx.Fs.CopyFile(full, PathUtil.Combine(PathUtil.Combine(dir, stored), rel), overwrite: true);
                     n++;
                 }

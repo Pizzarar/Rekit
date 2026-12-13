@@ -35,7 +35,7 @@ public static partial class Cli
     }
 
     private const string Help = """
-Rekit 1.0
+Rekit 1.1
 
 Run these from a terminal as .\Rekit.com (cmd also takes plain "Rekit"): Rekit.com waits for the result, prints it and returns
 its exit code. Rekit.exe on its own is the window app; a terminal doesn't wait for it.
@@ -68,6 +68,9 @@ Scan options:
   --no-drivers           skip the driver list
   --no-configs           skip the config folder suggestions
   --quick                don't measure user folder sizes
+  --keep-unused          keep apps that weren't opened in the last 90 days (they're left out by default)
+  --unused-days <n>      how many days counts as unused (default 90)
+  --no-cleanup           skip the list of the biggest files and folders on the OS drive
 
 Build options:
   --no-installers --no-portable --no-configs-copy --no-userdata --no-driver-export
@@ -145,6 +148,8 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
         var portable = new List<string>();
         var recipes = new List<string>();
         bool downloads = false, search = true, store = true, drivers = true, configs = true, measure = true;
+        bool keepUnused = false, cleanup = true;
+        var unusedDays = 90;
         for (var i = 0; i < args.Length; i++)
         {
             string Next() => i + 1 < args.Length ? args[++i] : throw new ArgumentException($"{args[i]} needs a value");
@@ -163,6 +168,9 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
                     case "--no-drivers": drivers = false; break;
                     case "--no-configs": configs = false; break;
                     case "--quick": measure = false; break;
+                    case "--keep-unused": keepUnused = true; break;
+                    case "--unused-days": unusedDays = int.TryParse(Next(), out var ud) && ud >= 0 ? ud : throw new ArgumentException("--unused-days needs a number of days"); break;
+                    case "--no-cleanup": cleanup = false; break;
                     default:
                         Console.Error.WriteLine($"Unknown option {args[i]}. Try --help.");
                         return 2;
@@ -198,6 +206,9 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
             opt.ScanDrivers = drivers;
             opt.SuggestConfigs = configs;
             opt.MeasureUserFolders = measure;
+            opt.UntickUnused = !keepUnused;
+            opt.UnusedDays = unusedDays;
+            opt.FindBigItems = cleanup;
 
             Console.WriteLine($"Scanning {sys.GetMachine().Name}. This only reads; nothing on the PC changes.");
             var outcome = await service.ScanAsync(opt, new SyncProgress(s => Console.WriteLine("  " + s)));
@@ -243,6 +254,11 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
         Console.WriteLine($"Excluded: {r.Apps.Count - inc.Count}   To confirm: {inc.Count(a => a.Match == MatchConfidence.Likely)}");
         Console.WriteLine($"Game libraries: {r.Libraries.Count}   Config folders ticked: {r.ConfigSuggestions.Count(c => c.Include)} of {r.ConfigSuggestions.Count}");
         Console.WriteLine($"User folders to copy: {string.Join(", ", r.UserFolders.Where(u => u.Include).Select(u => $"{u.Name} {Format.Bytes(u.SizeBytes)}"))}");
+        var unused = r.Apps.Where(a => a.Unused && !a.Include).ToList();
+        Console.WriteLine($"Last opened known for {r.Apps.Count(a => a.LastUsedUtc is not null)} of {r.Apps.Count} apps; left out as unused: {(unused.Count == 0 ? "none" : string.Join(", ", unused.Select(a => $"{a.Name} ({Format.Date(a.LastUsedUtc)})")))}");
+        var left = r.BigItems.Where(b => b.CopiedByRekit && !b.Include).ToList();
+        if (r.BigItems.Count > 0)
+            Console.WriteLine($"Big items on the OS drive: {r.BigItems.Count}; left out of the bundle: {(left.Count == 0 ? "none" : string.Join(", ", left.Select(b => $"{b.Path} ({Format.Bytes(b.SizeBytes)})")))}");
         foreach (var f in r.Findings.Where(f => f.Severity != Severity.Info))
             Console.WriteLine($"{f.Severity}: {f.Message}");
         Console.WriteLine();

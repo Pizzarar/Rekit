@@ -24,6 +24,15 @@ public sealed class ScanOptions
     public bool ScanStore { get; set; } = true;
     public bool ScanDrivers { get; set; } = true;
     public bool SuggestConfigs { get; set; } = true;
+    /// <summary>Apps not opened for this many days are marked unused; 0 turns the check off.</summary>
+    public int UnusedDays { get; set; } = 90;
+    /// <summary>Untick unused apps (the review screen can tick them again).</summary>
+    public bool UntickUnused { get; set; } = true;
+    /// <summary>Never unticked for being unused: Steam, Bitwarden and the bundle's priority.json.</summary>
+    public List<string> KeepAppIds { get; set; } = ["Valve.Steam", "Bitwarden.Bitwarden"];
+    /// <summary>List the biggest files and folders on the OS drive.</summary>
+    public bool FindBigItems { get; set; } = true;
+    public BigItemOptions BigItems { get; set; } = new();
 }
 
 public sealed class ScanOutcome
@@ -32,6 +41,9 @@ public sealed class ScanOutcome
     public string? WingetExportJson { get; init; }
     public RecipeSet Recipes { get; init; } = new();
     public PathTokens Tokens { get; init; } = new([]);
+    /// <summary>Recipe paths the bundle copies, for re-describing big items after review changes (user and config folders come from the scan).</summary>
+    public List<CopyRoot> CopyRoots { get; init; } = new();
+    public List<string> PortableFolders { get; init; } = new();
 }
 
 /// <summary>
@@ -138,6 +150,18 @@ public sealed class InventoryService
         var parts = ComponentRules.Apply(apps);
         if (parts > 0) Step($"Left out {parts} component(s) that come back with their parent app");
 
+        if (opt.UnusedDays > 0)
+        {
+            Step("Checking when each app was last opened");
+            var lu = new LastUsedScanner(_fs, _reg, _sys);
+            var ev = lu.Read();
+            lu.Apply(apps, ev);
+            var known = apps.Count(a => a.LastUsedUtc is not null);
+            var off = LastUsedScanner.MarkUnused(apps, DateTime.UtcNow, opt.UnusedDays, opt.KeepAppIds, opt.UntickUnused);
+            Step($"Last opened known for {known} of {apps.Count} apps{(ev.PrefetchReadable ? "" : " (Prefetch unreadable; run as administrator for more)")}; {off} not opened in {opt.UnusedDays} days left out");
+            if (off > 0) findings.Add(new Finding(Severity.Info, "Cleanup", $"{off} app(s) weren't opened in the last {opt.UnusedDays} days and were left out. Tick them on the Apps tab to keep them."));
+        }
+
         DownloadsInstallerFinder.Attach(_fs, _sys.KnownFolder("Downloads"), apps.Where(a => a.Tier == Tier.D && a.Include));
         scan.Apps = apps.OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase).ToList();
 
@@ -167,11 +191,23 @@ public sealed class InventoryService
             scan.ConfigSuggestions = new RecipeSuggester(_fs, _sys, tokens).Scan(scan.Apps, gameNames, recipePaths, ct);
         }
 
+        var copyRoots = new List<CopyRoot>();
+        if (opt.FindBigItems)
+        {
+            Step($"Finding the biggest files and folders on {_sys.OsDrive}");
+            var recipeIds = scan.Apps.Where(a => a.Include).SelectMany(a => a.Recipes).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            copyRoots.AddRange(recipes.Recipes.Where(r => recipeIds.Contains(r.Id))
+                .SelectMany(r => r.Capture.Files.Select(f => new CopyRoot(tokens.Expand(f.Path), $"{r.Name ?? r.Id} settings"))));
+            scan.BigItems = new BigItemScanner(_fs, _sys).Scan(scan, BigItemScanner.Roots(copyRoots, scan.ConfigSuggestions), opt.PortableFolders, opt.BigItems, findings, ct);
+            var kept = scan.BigItems.Where(b => b.CopiedByRekit && !b.Include).ToList();
+            Step($"{scan.BigItems.Count} big items on {_sys.OsDrive}; {kept.Count} kept out of the bundle ({Format.Bytes(kept.Sum(k => k.SizeBytes))})");
+        }
+
         var likely = scan.Apps.Count(a => a.Include && a.Match == MatchConfidence.Likely);
         if (likely > 0) findings.Add(new Finding(Severity.Warning, "Matches", $"{likely} app(s) were matched by name. Confirm them on the review screen."));
         foreach (var a in scan.Apps) a.Notes.Remove("steam-game");
         Step("Scan finished");
-        return new ScanOutcome { Result = scan, WingetExportJson = wd.ExportJson, Recipes = recipes, Tokens = tokens };
+        return new ScanOutcome { Result = scan, WingetExportJson = wd.ExportJson, Recipes = recipes, Tokens = tokens, CopyRoots = copyRoots, PortableFolders = opt.PortableFolders.ToList() };
     }
 
     /// <summary>Games installed in a known library are re-linked, not reinstalled (spec §7).</summary>

@@ -7,7 +7,7 @@ bundle you can rebuild from, then restores that bundle onto the fresh install.
 
 Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`, plus `Rekit.com`, a small console front for the command line.
 
-## Status: v1.0, tested on real Windows (GitHub's Windows Server machines); Hyper-V VM test on Windows 11 pending
+## Status: v1.1, tested on real Windows (GitHub's Windows Server machines); Hyper-V VM test on Windows 11 pending
 
 | Milestone | What it does |
 | --- | --- |
@@ -18,12 +18,13 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one 
 | M5 | Checklist, autounattend.xml, Windows disk identification, bundle verify |
 | 0.6 | Install-first list (Steam, Bitwarden), encrypted Firefox profile backup, sign-in order, `Rekit.com` |
 | 1.0 | Restarts by itself when a step needs it, parts of Visual Studio, SQL Server and the Windows SDK no longer counted as manual apps, every manual app gets a link, stricter `winget search` matches, Windows tests on every push, unattended Hyper-V test loop |
+| 1.1 | Cleanup in the review step, C: only (the reset only wipes the Windows drive): a **Last opened** column, apps not opened in 90 days start unticked (never Steam, Bitwarden or the install-first list), a size per app, and a **Big files on C:** tab listing the biggest files and folders, what happens to each, and leftover AppData folders from apps that aren't installed now. Untick a big item to keep it out of the bundle. Rekit never deletes anything on your PC |
 
 ### What's been tested where
 
 | Where | What |
 | --- | --- |
-| Linux, every build | 185 unit tests with fakes |
+| Linux, every build | 201 unit tests with fakes |
 | GitHub's Windows Server 2025 machines, every push (`.github/workflows/windows-e2e.yml`) | Unit tests; `Rekit.com` output and exit codes; capture of a machine seeded with 8 apps, a fake manual app, a portable app, configs and settings; `--verify`; restore onto a fresh machine; running restore a second time; `--revert-settings`. Last run: 98.5% of apps automatic (the one manual app is the fake one), all 66 automatic apps back, 21 of 21 checks passed. Results: `ci-results` branch |
 | Windows 11 VM on Hyper-V (`tools/vm-loop.ps1`) | Store apps, restarts and the resume task, the restore window, autounattend's first sign-in start. Results: `vm-results` branch |
 | Your PC only | NVIDIA settings (a VM has no NVIDIA card), game library re-linking, your own Firefox backup |
@@ -117,6 +118,13 @@ non-OS drive), add portable folders if you have any, press **Scan**, review the 
 It builds the whole bundle and opens `checklist.html`. One admin prompt appears for the driver export.
 Work through the checklist, including `.\Rekit.com --verify --bundle <dir>`.
 
+**Cleanup while you review:** only the Windows drive (C:) is looked at, because the reset leaves other
+drives alone. On the **Apps** tab, **Last opened** comes from Windows' Start menu and Explorer history and,
+when Rekit runs as admin, Windows Prefetch; hover it to see which. "Unknown" means Windows kept no record,
+and those apps stay ticked. Tick **Only not opened in 90 days** to review the ones Rekit left out. The
+**Big files on C:** tab shows what the reset will wipe and what Rekit copies; untick a copied item (a
+disk image or installer in Documents, say) to leave it out of the bundle. Nothing is deleted.
+
 **After the reinstall:** run `Rekit.exe` from the bundle folder (or let autounattend.xml start it), check
 the plan with **Dry run**, then **Start**. It asks for admin once, restarts Windows by itself when a step
 needs it (untick **Restart by itself when needed** to do it yourself) and carries on after you sign in. `restore\report.html` lists anything left for you.
@@ -127,6 +135,8 @@ code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps).
 
 ```
 .\Rekit.com --build --out D:\RekitBundle --firefox   scan and build the bundle without the review step
+    --keep-unused        keep apps not opened lately ticked     --unused-days <n>   change the 90 days
+    --no-cleanup         skip the big files scan
 .\Rekit.com --restore --bundle D:\RekitBundle --dry-run
 .\Rekit.com --restore --bundle D:\RekitBundle
 .\Rekit.com --verify --bundle D:\RekitBundle

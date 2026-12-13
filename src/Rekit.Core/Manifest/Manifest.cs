@@ -24,6 +24,8 @@ public sealed class RekitManifest
     public List<string> Settings { get; set; } = new();
     public ManifestDrivers Drivers { get; set; } = new();
     public List<ManifestUserFolder> UserFolders { get; set; } = new();
+    /// <summary>Files and folders (tokenized paths) left out of the bundle's copies on the cleanup view.</summary>
+    public List<string> SkipPaths { get; set; } = new();
     public List<ManifestFinding> Warnings { get; set; } = new();
     /// <summary>What the bundle build copied, downloaded and exported (M2+). Null for an M1 scan-only bundle.</summary>
     public BundleInfo? Bundle { get; set; }

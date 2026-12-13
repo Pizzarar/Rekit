@@ -144,9 +144,27 @@ public sealed partial class MainViewModel : ObservableObject
         Apps.Clear();
         foreach (var a in r.Apps) Apps.Add(new AppRow(a));
         Configs.Clear();
-        foreach (var c in r.ConfigSuggestions) Configs.Add(new ConfigRow(c));
+        foreach (var c in r.ConfigSuggestions)
+        {
+            var row = new ConfigRow(c);
+            row.PropertyChanged += (_, _) => RedescribeBigItems();
+            Configs.Add(row);
+        }
         UserFolders.Clear();
-        foreach (var u in r.UserFolders) UserFolders.Add(new UserFolderRow(u));
+        foreach (var u in r.UserFolders)
+        {
+            var row = new UserFolderRow(u);
+            row.PropertyChanged += (_, _) => RedescribeBigItems();
+            UserFolders.Add(row);
+        }
+        BigItems.Clear();
+        foreach (var b in r.BigItems)
+        {
+            var row = new BigItemRow(b);
+            row.PropertyChanged += (_, _) => RefreshBigCounts();
+            BigItems.Add(row);
+        }
+        RefreshBigCounts();
         Libraries = r.Libraries;
         Drivers = r.Drivers;
         Warnings = r.Findings.OrderBy(f => f.Severity == Severity.Error ? 0 : f.Severity == Severity.Warning ? 1 : 2).ToList();
@@ -162,6 +180,8 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private string _filter = "";
     [ObservableProperty] private bool _showExcluded = true;
     [ObservableProperty] private bool _onlyToConfirm;
+    /// <summary>Show only apps not opened in the last 90 days.</summary>
+    [ObservableProperty] private bool _onlyUnused;
     [ObservableProperty] private List<string> _publishers = new();
     [ObservableProperty] private string? _selectedPublisher;
     [ObservableProperty] private string _counts = "";
@@ -169,12 +189,14 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnFilterChanged(string value) => AppsView.Refresh();
     partial void OnShowExcludedChanged(bool value) => AppsView.Refresh();
     partial void OnOnlyToConfirmChanged(bool value) => AppsView.Refresh();
+    partial void OnOnlyUnusedChanged(bool value) => AppsView.Refresh();
 
     private bool FilterApp(object o)
     {
         if (o is not AppRow r) return false;
         if (!ShowExcluded && !r.Include) return false;
         if (OnlyToConfirm && !(r.NeedsConfirm && !r.Confirmed)) return false;
+        if (OnlyUnused && !r.Unused) return false;
         if (Filter.Length == 0) return true;
         return r.Name.Contains(Filter, StringComparison.OrdinalIgnoreCase)
                || r.Publisher.Contains(Filter, StringComparison.OrdinalIgnoreCase)
@@ -184,7 +206,7 @@ public sealed partial class MainViewModel : ObservableObject
     public void RefreshCounts()
     {
         var inc = Apps.Where(a => a.Include).ToList();
-        Counts = $"{inc.Count} to reinstall: A {inc.Count(a => a.E.Tier == Tier.A)} · B {inc.Count(a => a.E.Tier == Tier.B)} · C {inc.Count(a => a.E.Tier == Tier.C)} · D {inc.Count(a => a.E.Tier == Tier.D)} · E {inc.Count(a => a.E.Tier == Tier.E)}   |   {inc.Count(a => a.NeedsConfirm && !a.Confirmed)} to confirm   |   {Apps.Count - inc.Count} excluded";
+        Counts = $"{inc.Count} to reinstall: A {inc.Count(a => a.E.Tier == Tier.A)} · B {inc.Count(a => a.E.Tier == Tier.B)} · C {inc.Count(a => a.E.Tier == Tier.C)} · D {inc.Count(a => a.E.Tier == Tier.D)} · E {inc.Count(a => a.E.Tier == Tier.E)}   |   {inc.Count(a => a.NeedsConfirm && !a.Confirmed)} to confirm   |   {Apps.Count - inc.Count} excluded   |   {Apps.Count(a => a.Unused)} not opened in 90 days, last opened unknown for {Apps.Count(a => a.E.LastUsedUtc is null)}";
     }
 
     [RelayCommand]
@@ -238,6 +260,54 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _backupFirefox = true;
     [ObservableProperty] private List<DriverEntry> _drivers = new();
     [ObservableProperty] private List<Finding> _warnings = new();
+
+    // ---- Big files tab --------------------------------------------------------------------------
+
+    public ObservableCollection<BigItemRow> BigItems { get; } = new();
+    [ObservableProperty] private string _bigCounts = "";
+
+    private void RefreshBigCounts()
+    {
+        var left = BigItems.Where(b => b.CanToggle && !b.Include).ToList();
+        var copied = BigItems.Where(b => b.CanToggle && b.Include).ToList();
+        BigCounts = $"{BigItems.Count} big items on {_sys.OsDrive}   |   going into the bundle: {copied.Count} ({Bytes(copied.Sum(b => b.Size))})   |   left out: {left.Count} ({Bytes(left.Sum(b => b.Size))})   |   left over from removed apps: {BigItems.Count(b => b.Leftover)}";
+    }
+
+    /// <summary>Ticking a user folder or config folder changes which big items the bundle would copy.</summary>
+    private void RedescribeBigItems()
+    {
+        if (_outcome is null) return;
+        var scanner = new Rekit.Inventory.Scanners.BigItemScanner(new Rekit.Inventory.Windows.WindowsFileSystem(), _sys);
+        var roots = Rekit.Inventory.Scanners.BigItemScanner.Roots(_outcome.CopyRoots, _outcome.Result.ConfigSuggestions);
+        foreach (var row in BigItems)
+        {
+            var was = row.B.CopiedByRekit;
+            var keep = row.B.Include;
+            row.B.CopiedByRekit = false;
+            row.B.Hint = null;
+            row.B.Leftover = false;
+            scanner.Describe(row.B, _outcome.Result, roots, _outcome.PortableFolders);
+            if (was && row.B.CopiedByRekit) row.B.Include = keep;
+            row.RaiseAll();
+        }
+        RefreshBigCounts();
+    }
+
+    [RelayCommand]
+    private void SetBig(object? param)
+    {
+        foreach (var b in SelectedBig.Where(b => b.CanToggle)) b.Include = param as string == "include";
+    }
+
+    public List<BigItemRow> SelectedBig { get; set; } = new();
+
+    [RelayCommand]
+    private void OpenBigItem(BigItemRow? row)
+    {
+        if (row is null) return;
+        var target = row.B.IsFolder ? row.B.Path : System.IO.Path.GetDirectoryName(row.B.Path);
+        if (target is not null && Directory.Exists(target)) AppServices.Open(target);
+    }
 
     // ---- Save ---------------------------------------------------------------------------------
 

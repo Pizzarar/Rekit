@@ -100,7 +100,7 @@ jobs:
         shell: pwsh
         run: |
           $sw = [Diagnostics.Stopwatch]::StartNew()
-          & .\rekit\Rekit.com --build --out D:\RekitBundle --portable C:\Tools --no-userdata 2>&1 | Tee-Object ci-out\capture.txt
+          & .\rekit\Rekit.com --build --out D:\RekitBundle --portable C:\Tools 2>&1 | Tee-Object ci-out\capture.txt
           $code = $LASTEXITCODE
           "capture exit $code in $([math]::Round($sw.Elapsed.TotalMinutes,1)) min" | Tee-Object ci-out\capture-time.txt
           if ($code -ne 0) { exit $code }
@@ -109,6 +109,9 @@ jobs:
         run: |
           & .\rekit\Rekit.com --verify --bundle D:\RekitBundle 2>&1 | Tee-Object ci-out\verify.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cleanup view checks (unused app, big file, leftover folder)
+        shell: pwsh
+        run: ./tools/ci/check-cleanup.ps1 -Bundle D:\RekitBundle -Out ci-out
       - name: Summary
         if: always()
         shell: pwsh

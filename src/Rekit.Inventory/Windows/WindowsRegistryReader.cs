@@ -44,4 +44,11 @@ public sealed class WindowsRegistryReader : IRegistryReader
         using var k = Open(hive, view, path);
         return k is not null;
     }
+    public IReadOnlyList<string> GetValueNames(RegHive hive, RegView view, string path)
+    {
+        using var k = Open(hive, view, path);
+        if (k is null) return [];
+        try { return k.GetValueNames(); }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException) { return []; }
+    }
 }

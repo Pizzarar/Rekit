@@ -42,6 +42,37 @@ public sealed class AppEntry
     /// <summary>Installers in Downloads whose file name looks like this app (Tier D help).</summary>
     public List<string> LocalInstallers { get; set; } = new();
     public List<string> Notes { get; set; } = new();
+
+    /// <summary>A program file of this app found outside InstallLocation (the uninstaller's folder), to look up when it was last run.</summary>
+    public string? ProgramDirHint { get; set; }
+    /// <summary>When the app was last opened, from Windows' own launch history. Null when there's no evidence either way.</summary>
+    public DateTime? LastUsedUtc { get; set; }
+    /// <summary>Where <see cref="LastUsedUtc"/> came from ("Start menu and Explorer history", "Windows Prefetch").</summary>
+    public string? LastUsedSource { get; set; }
+    /// <summary>Not opened for longer than the unused cut-off (90 days by default).</summary>
+    public bool Unused { get; set; }
+}
+
+/// <summary>A big file or folder on the OS drive, for the cleanup view. Rekit never deletes it; Include only decides whether a copy goes into the bundle.</summary>
+public sealed class BigItem
+{
+    public string Path { get; set; } = "";
+    public bool IsFolder { get; set; }
+    public long SizeBytes { get; set; }
+    public long FileCount { get; set; }
+    public DateTime? LastWriteUtc { get; set; }
+    /// <summary>Downloads, Documents, AppData (Local), ProgramData, Windows.old, Other on C: ...</summary>
+    public string Area { get; set; } = "";
+    /// <summary>True when the bundle would copy it (inside a ticked user folder or config folder).</summary>
+    public bool CopiedByRekit { get; set; }
+    /// <summary>Only matters when <see cref="CopiedByRekit"/>: false keeps it out of the bundle.</summary>
+    public bool Include { get; set; }
+    /// <summary>What happens to it: "Copied with Documents", "Not copied: the reset wipes it" ...</summary>
+    public string WhatHappens { get; set; } = "";
+    /// <summary>Why it may not be worth keeping: an installer or disk image, a cache, left over from an app that's gone.</summary>
+    public string? Hint { get; set; }
+    /// <summary>An AppData or ProgramData folder that no installed app matches.</summary>
+    public bool Leftover { get; set; }
 }
 
 public sealed class LibraryEntry
@@ -159,6 +190,8 @@ public sealed class ScanResult
     public List<ConfigSuggestion> ConfigSuggestions { get; set; } = new();
     public List<DriveSummary> Drives { get; set; } = new();
     public List<Finding> Findings { get; set; } = new();
+    /// <summary>Biggest files and folders on the OS drive (cleanup view).</summary>
+    public List<BigItem> BigItems { get; set; } = new();
     public string? WingetVersion { get; set; }
     public List<string> ScanLog { get; set; } = new();
 }

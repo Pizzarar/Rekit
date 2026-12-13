@@ -84,6 +84,16 @@ public sealed class AppRow : ObservableObject
             .Concat(E.Notes)
             .Concat(E.LocalInstallers.Select(l => "installer in Downloads: " + System.IO.Path.GetFileName(l))));
 
+    /// <summary>Date the app was last opened, or "unknown" when Windows has no record of it.</summary>
+    public string LastUsed => E.LastUsedUtc is null ? "unknown" : Rekit.Core.Text.Format.Date(E.LastUsedUtc);
+
+    public string LastUsedTip => E.LastUsedUtc is null
+        ? "Windows has no record of this app starting: it wasn't started from Start, the taskbar or Explorer, and it isn't in Prefetch (only readable as administrator). Unknown apps are never left out for this."
+        : $"From {E.LastUsedSource}. Start menu, taskbar and Explorer history records programs started that way; Windows Prefetch records every program start but keeps only the last 1,024.";
+
+    public bool Unused => E.Unused;
+    public long? Size => E.SizeBytes;
+
     public static bool IsStoreId(string id) => id.Length == 12 && id.All(char.IsLetterOrDigit) && !id.Contains('.');
 
     public void RaiseAll() => OnPropertyChanged(string.Empty);
@@ -124,4 +134,28 @@ public sealed class UserFolderRow(UserFolderEntry u) : ObservableObject
     public long Size => U.SizeBytes;
     public long Files => U.FileCount;
     public string Action => U.Action;
+}
+
+/// <summary>One big file or folder on the OS drive. Include only applies to things the bundle copies.</summary>
+public sealed class BigItemRow(BigItem b) : ObservableObject
+{
+    public BigItem B { get; } = b;
+
+    public bool Include
+    {
+        get => B.Include;
+        set { if (B.Include != value) { B.Include = value; OnPropertyChanged(); OnPropertyChanged(nameof(What)); } }
+    }
+
+    public bool CanToggle => B.CopiedByRekit;
+    public string Path => B.Path + (B.IsFolder ? "\\" : "");
+    public string Kind => B.IsFolder ? "Folder" : "File";
+    public long Size => B.SizeBytes;
+    public DateTime? Modified => B.LastWriteUtc;
+    public string Area => B.Area;
+    public string What => B.CopiedByRekit && !B.Include ? "Left out of the bundle" : B.WhatHappens;
+    public string Hint => B.Hint ?? "";
+    public bool Leftover => B.Leftover;
+
+    public void RaiseAll() => OnPropertyChanged(string.Empty);
 }

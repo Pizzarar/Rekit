@@ -113,6 +113,8 @@ public static class ManifestBuilder
             Include = u.Include,
         }).ToList();
 
+        m.SkipPaths = scan.BigItems.Where(b => b.CopiedByRekit && !b.Include).Select(b => tokens.Tokenize(b.Path)).ToList();
+
         m.Warnings = scan.Findings
             .Where(f => f.Severity != Severity.Info)
             .Select(f => new ManifestFinding { Severity = f.Severity.ToString().ToLowerInvariant(), Area = f.Area, Message = f.Message })
