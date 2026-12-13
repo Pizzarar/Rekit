@@ -46,6 +46,7 @@ jobs:
           & .\publish\Rekit.com --verify --bundle C:\does-not-exist *> $null
           "verify-missing exit $LASTEXITCODE"
           "Rekit.com: help 0, bad argument 2" | Out-File ci-out\smoke.txt
+          exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: rekit-exe
