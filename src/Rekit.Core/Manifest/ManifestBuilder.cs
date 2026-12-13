@@ -27,7 +27,7 @@ public static class ManifestBuilder
         {
             if (!a.Include)
             {
-                m.Excluded.Add(new ManifestExcluded { Name = a.Name, Id = a.WingetId, Tier = a.Tier.ToString() });
+                m.Excluded.Add(new ManifestExcluded { Name = a.Name, Id = a.WingetId, Tier = a.Tier.ToString(), Reason = a.ExcludedReason });
                 continue;
             }
             m.Apps.Add(new ManifestApp
@@ -56,7 +56,7 @@ public static class ManifestBuilder
                     _ => "app",
                 },
                 Path = a.Tier == Tier.E && a.InstallLocation is not null ? a.InstallLocation : null,
-                Link = a.Tier == Tier.D ? a.HelpLink : null,
+                Link = a.Tier == Tier.D ? ManualLink(a) : null,
                 Match = a.Match == MatchConfidence.None ? null : $"{a.Match.ToString().ToLowerInvariant()} ({a.MatchMethod})",
                 Recipes = a.Recipes.Count > 0 ? a.Recipes.ToList() : null,
             });
@@ -120,4 +120,8 @@ public static class ManifestBuilder
 
         return m;
     }
+
+    /// <summary>Where to get a manual (Tier D) app back: its own web page, else a web search for its download.</summary>
+    public static string ManualLink(AppEntry a) =>
+        a.HelpLink ?? "https://www.bing.com/search?q=" + Uri.EscapeDataString($"{a.Name} {a.Publisher} download".Replace("  ", " ").Trim());
 }

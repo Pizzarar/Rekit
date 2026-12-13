@@ -31,6 +31,8 @@ public sealed class AppEntry
 
     public Tier Tier { get; set; } = Tier.D;
     public bool Include { get; set; } = true;
+    /// <summary>Why Rekit left the app out by itself (a component another app reinstalls), if it did.</summary>
+    public string? ExcludedReason { get; set; }
     public bool PinVersion { get; set; }
 
     public string? HelpLink { get; set; }

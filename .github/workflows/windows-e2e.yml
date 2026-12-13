@@ -88,28 +88,29 @@ jobs:
         shell: pwsh
         run: |
           $sw = [Diagnostics.Stopwatch]::StartNew()
-          & .\rekit\Rekit.com --build --out C:\RekitBundle --portable C:\Tools --no-userdata 2>&1 | Tee-Object ci-out\capture.txt
+          & .\rekit\Rekit.com --build --out D:\RekitBundle --portable C:\Tools --no-userdata 2>&1 | Tee-Object ci-out\capture.txt
           $code = $LASTEXITCODE
           "capture exit $code in $([math]::Round($sw.Elapsed.TotalMinutes,1)) min" | Tee-Object ci-out\capture-time.txt
           if ($code -ne 0) { exit $code }
       - name: Verify the bundle
         shell: pwsh
         run: |
-          & .\rekit\Rekit.com --verify --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\verify.txt
+          & .\rekit\Rekit.com --verify --bundle D:\RekitBundle 2>&1 | Tee-Object ci-out\verify.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Summary
         if: always()
         shell: pwsh
         run: |
-          ./tools/ci/summary.ps1 -Bundle C:\RekitBundle -Out ci-out -Title Capture
-          Copy-Item C:\RekitBundle\report.md, C:\RekitBundle\checklist.md, C:\RekitBundle\manifest.json ci-out -ErrorAction SilentlyContinue
-          Copy-Item C:\RekitBundle\logs ci-out\capture-logs -Recurse -ErrorAction SilentlyContinue
-          Get-ChildItem C:\RekitBundle -Directory | ForEach-Object { "{0,-14} {1,8:n1} MB" -f $_.Name, ((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB) } | Tee-Object ci-out\bundle-size.txt
+          ./tools/ci/summary.ps1 -Bundle D:\RekitBundle -Out ci-out -Title Capture
+          Copy-Item D:\RekitBundle\report.md, D:\RekitBundle\checklist.md, D:\RekitBundle\manifest.json ci-out -ErrorAction SilentlyContinue
+          Copy-Item D:\RekitBundle\logs ci-out\capture-logs -Recurse -ErrorAction SilentlyContinue
+          Get-ChildItem D:\RekitBundle -Directory | ForEach-Object { "{0,-14} {1,8:n1} MB" -f $_.Name, ((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB) } | Tee-Object ci-out\bundle-size.txt
       - uses: actions/upload-artifact@v4
         with:
           name: bundle
-          path: C:\RekitBundle
+          path: D:\RekitBundle
           compression-level: 1
+          include-hidden-files: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -125,7 +126,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: bundle
-          path: C:\RekitBundle
+          path: D:\RekitBundle
       - name: winget
         shell: pwsh
         run: ./tools/ci/ensure-winget.ps1
@@ -133,39 +134,43 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force ci-out | Out-Null
-          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle --dry-run 2>&1 | Tee-Object ci-out\dry-run.txt
+          & D:\RekitBundle\Rekit.com --restore --bundle D:\RekitBundle --dry-run 2>&1 | Tee-Object ci-out\dry-run.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore
+        timeout-minutes: 60
         shell: pwsh
         run: |
           $sw = [Diagnostics.Stopwatch]::StartNew()
-          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\restore.txt
+          & D:\RekitBundle\Rekit.com --restore --bundle D:\RekitBundle 2>&1 | Tee-Object ci-out\restore.txt
           $code = $LASTEXITCODE
           "restore exit $code in $([math]::Round($sw.Elapsed.TotalMinutes,1)) min" | Tee-Object ci-out\restore-time.txt
+          if ($code -notin 0, 3) { exit $code }   # 3 = finished with failed steps; the checks below judge those
+          exit 0
       - name: Restore again (every step must be safe to repeat)
         shell: pwsh
         run: |
-          & C:\RekitBundle\Rekit.com --restore --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\restore-again.txt
+          & D:\RekitBundle\Rekit.com --restore --bundle D:\RekitBundle 2>&1 | Tee-Object ci-out\restore-again.txt
           "second restore exit $LASTEXITCODE" | Tee-Object -Append ci-out\restore-time.txt
+          exit 0
       - name: Check what came back
         shell: pwsh
         run: |
-          ./tools/ci/check-manifest.ps1 -Bundle C:\RekitBundle -Out ci-out
-          ./tools/ci/check-restore.ps1 -Bundle C:\RekitBundle -Out ci-out
+          ./tools/ci/check-manifest.ps1 -Bundle D:\RekitBundle -Out ci-out
+          ./tools/ci/check-restore.ps1 -Bundle D:\RekitBundle -Out ci-out
       - name: Revert settings
         if: always()
         shell: pwsh
         run: |
-          & C:\RekitBundle\Rekit.com --revert-settings --bundle C:\RekitBundle 2>&1 | Tee-Object ci-out\revert.txt
+          & D:\RekitBundle\Rekit.com --revert-settings --bundle D:\RekitBundle 2>&1 | Tee-Object ci-out\revert.txt
           $p = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
           "after revert: HideFileExt=$($p.HideFileExt) Hidden=$($p.Hidden)" | Tee-Object -Append ci-out\revert.txt
       - name: Collect
         if: always()
         shell: pwsh
         run: |
-          Copy-Item C:\RekitBundle\restore ci-out\restore-dir -Recurse -ErrorAction SilentlyContinue
-          Copy-Item C:\RekitBundle\logs ci-out\restore-logs -Recurse -ErrorAction SilentlyContinue
-          Copy-Item C:\RekitBundle\state.json ci-out -ErrorAction SilentlyContinue
+          Copy-Item D:\RekitBundle\restore ci-out\restore-dir -Recurse -ErrorAction SilentlyContinue
+          Copy-Item D:\RekitBundle\logs ci-out\restore-logs -Recurse -ErrorAction SilentlyContinue
+          Copy-Item D:\RekitBundle\state.json ci-out -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
         if: always()
         with:

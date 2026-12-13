@@ -64,6 +64,8 @@ public sealed class ManifestExcluded
     public string Name { get; set; } = "";
     public string? Id { get; set; }
     public string Tier { get; set; } = "";
+    /// <summary>Set when Rekit left it out by itself, e.g. "Installed by Visual Studio ...".</summary>
+    public string? Reason { get; set; }
 }
 
 public sealed class ManifestConfig

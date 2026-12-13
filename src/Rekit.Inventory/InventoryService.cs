@@ -135,6 +135,8 @@ public sealed class InventoryService
             findings.Add(new Finding(Severity.Info, "Recipes", $"Recipe `{r.Id}` matched by its files ({r.Match.PathExists}) rather than an installed program."));
         foreach (var a in apps) AppMatcher.AssignTier(a);
         foreach (var a in apps.Where(a => a.Category == AppCategory.DriverPackage)) a.Notes.Add("Install fresh from the vendor (spec §8)");
+        var parts = ComponentRules.Apply(apps);
+        if (parts > 0) Step($"Left out {parts} component(s) that come back with their parent app");
 
         DownloadsInstallerFinder.Attach(_fs, _sys.KnownFolder("Downloads"), apps.Where(a => a.Tier == Tier.D && a.Include));
         scan.Apps = apps.OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase).ToList();

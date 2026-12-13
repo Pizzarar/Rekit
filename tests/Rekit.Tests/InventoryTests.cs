@@ -244,3 +244,31 @@ public class ClassifierTests
         Assert.Equal(expected, a.Category);
     }
 }
+
+public class ComponentRulesTests
+{
+    private static AppEntry App(string name, Tier tier, string? id = null) =>
+        new() { Key = name, Name = name, Tier = tier, WingetId = id, Category = AppCategory.App };
+
+    [Fact]
+    public void Components_leave_only_when_their_parent_reinstalls()
+    {
+        var apps = new List<AppEntry>
+        {
+            App("Visual Studio Enterprise 2022", Tier.A, "Microsoft.VisualStudio.2022.Enterprise"),
+            App("Microsoft Visual Studio Installer", Tier.D),
+            App("vs_CoreEditorFonts", Tier.D),
+            App("Microsoft .NET SDK 11.0.100 (x64) from Visual Studio", Tier.D),
+            App("Microsoft System CLR Types for SQL Server 2016", Tier.D),
+            App("Mozilla Maintenance Service", Tier.D),          // no Firefox on the list: stays manual
+            App("Microsoft Windows Application Compatibility Fix Database", Tier.D),
+            App("Contoso Widget Studio", Tier.D),
+        };
+        Assert.Equal(5, ComponentRules.Apply(apps));
+        Assert.False(apps.Single(a => a.Name == "vs_CoreEditorFonts").Include);
+        Assert.Contains("Visual Studio Enterprise 2022", apps.Single(a => a.Name == "Microsoft Visual Studio Installer").ExcludedReason);
+        Assert.True(apps.Single(a => a.Name == "Mozilla Maintenance Service").Include);
+        Assert.True(apps.Single(a => a.Name == "Contoso Widget Studio").Include);
+        Assert.True(apps.Single(a => a.Name == "Visual Studio Enterprise 2022").Include);
+    }
+}

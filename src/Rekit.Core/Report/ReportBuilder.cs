@@ -57,7 +57,7 @@ public static class ReportBuilder
             var showVersion = a.Version is not null && !a.Name.Contains(a.Version, StringComparison.OrdinalIgnoreCase);
             var line = $"{a.Name}{(showVersion ? " " + a.Version : "")}{(a.Publisher is null ? "" : $" ({a.Publisher})")}";
             if (a.Recipes.Count > 0) line += $". Settings recipe: {string.Join(", ", a.Recipes)}";
-            if (a.HelpLink is not null) line += $": {a.HelpLink}";
+            line += $": {Rekit.Core.Manifest.ManifestBuilder.ManualLink(a)}";
             if (a.LocalInstallers.Count > 0) line += $". Installer in Downloads: `{a.LocalInstallers[0]}`";
             if (a.Category == AppCategory.DriverPackage) line += ". Install fresh from the vendor.";
             return line;
@@ -95,7 +95,7 @@ public static class ReportBuilder
         if (excluded.Count > 0)
         {
             doc.H3("Excluded");
-            doc.Bullets(excluded.Select(a => $"{a.Name} ({a.Tier})"));
+            doc.Bullets(excluded.Select(a => $"{a.Name} ({a.Tier})" + (a.ExcludedReason is null ? "" : ": " + a.ExcludedReason)));
         }
 
         doc.H2("Game libraries");
