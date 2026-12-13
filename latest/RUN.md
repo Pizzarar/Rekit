@@ -1,3 +1,3 @@
-run: https://github.com/Pizzarar/Rekit/actions/runs/49094825100
-ref: claude/project-thread-xv4aqv  sha: 0e426b6fa6cd4801678cca2ab897ff69de9a4489
-build: failure  capture: skipped  restore: skipped
+run: https://github.com/Pizzarar/Rekit/actions/runs/49095104548
+ref: claude/project-thread-xv4aqv  sha: 10bcaec55fecd6e6a186ddb08951dff4c47a88f0
+build: cancelled  capture: cancelled  restore: cancelled
