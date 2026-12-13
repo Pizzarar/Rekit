@@ -1,0 +1,145 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 13, 2026 10:14:50 AM
+   Source : C:\RekitBundle\portable\portable-apache24\
+     Dest : C:\Tools\Apache24\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XO /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        18        18        18         0         0         0
+   Files :       820       820         0         0         0         1
+   Bytes :   34.94 m   34.94 m         0         0         0    24.3 k
+   Times :   0:00:09   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           39,618,838 Bytes/sec.
+   Speed :            2,267.008 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:14:51 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 13, 2026 10:14:51 AM
+   Source : C:\RekitBundle\portable\portable-helloportable\
+     Dest : C:\Tools\HelloPortable\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XO /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         1         0         0         0         0
+   Files :         2         2         0         0         0         0
+   Bytes :    64.0 k    64.0 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           13,112,400 Bytes/sec.
+   Speed :              750.298 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:14:51 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 13, 2026 10:14:51 AM
+   Source : C:\RekitBundle\portable\portable-nginx\
+     Dest : C:\Tools\nginx-1.31.10\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XO /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        12        12        12         0         0         1
+   Files :        35        35         0         0         0         0
+   Bytes :    7.40 m    7.40 m         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           165,215,340 Bytes/sec.
+   Speed :             9,453.697 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:14:51 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 13, 2026 10:14:51 AM
+   Source : C:\RekitBundle\portable\portable-php\
+     Dest : C:\Tools\php\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XO /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         8         8         8         0         0         0
+   Files :        83        83         0         0         0         0
+   Bytes :  101.95 m  101.95 m         0         0         0         0
+   Times :   0:00:03   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           280,599,913 Bytes/sec.
+   Speed :            16,056.056 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:14:51 AM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 13, 2026 10:14:52 AM
+   Source : C:\RekitBundle\portable\portable-zstd\
+     Dest : C:\Tools\zstd\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XO /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         9         9         9         0         0         0
+   Files :        31        31         0         0         0         0
+   Bytes :    4.21 m    4.21 m         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           74,987,152 Bytes/sec.
+   Speed :            4,290.799 MegaBytes/min.
+   Ended : Sunday, December 13, 2026 10:14:52 AM
+
