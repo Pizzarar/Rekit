@@ -169,7 +169,7 @@ public static class ReportBuilder
             doc.Table(["Path", "Size", "Changed", "What happens", "Note"],
                 scan.BigItems.Select(b => new[]
                 {
-                    $"`{b.Path}`" + (b.IsFolder ? "\\" : ""),
+                    $"`{b.Path}{(b.IsFolder ? "\\" : "")}`",
                     Format.Bytes(b.SizeBytes),
                     Format.Date(b.LastWriteUtc),
                     b.CopiedByRekit && !b.Include ? "Left out of the bundle" : b.WhatHappens,

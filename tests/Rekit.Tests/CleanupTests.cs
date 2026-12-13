@@ -120,17 +120,20 @@ public class BigItemTests
             .File(@"C:\Users\aub\Documents\notes.txt", "hi")
             .File(@"C:\Users\aub\Downloads\BigSetup.exe", length: 600 * MB)
             .File(@"C:\Users\aub\AppData\Local\OldTool\data.bin", length: 1500 * MB)
+            .File(@"C:\Users\aub\AppData\Local\ContosoOldTool\data.bin", length: 1500 * MB)
             .File(@"C:\Users\aub\AppData\Local\Discord\app.asar", length: 1200 * MB)
             .File(@"C:\Users\aub\AppData\Roaming\Code\User\History\big.bin", length: 1100 * MB)
             .File(@"C:\Users\aub\AppData\Local\Temp\junk.tmp", length: 1100 * MB)
             .File(@"C:\Games\Something\game.pak", length: 5 * GB)
+            .File(@"C:\ProgramData\chocolatey\bin\choco.exe", length: 1 * MB)
+            .File(@"C:\ProgramData\chocolatey\lib\big.nupkg", length: 1200 * MB)
             .File(@"C:\Windows.old\Windows\big.dat", length: 10 * GB)
             .File(@"C:\Windows\System32\huge.dll", length: 9 * GB)
             .File(@"C:\Program Files\App\big.dat", length: 9 * GB)
             .File(@"D:\Stuff\other.bin", length: 9 * GB);
         var scan = new ScanResult
         {
-            Apps = [new AppEntry { Name = "Discord", Publisher = "Discord Inc." }, new AppEntry { Name = "Visual Studio Code", WingetId = "Microsoft.VisualStudioCode" }],
+            Apps = [new AppEntry { Name = "Discord", Publisher = "Discord Inc." }, new AppEntry { Name = "Visual Studio Code", WingetId = "Microsoft.VisualStudioCode" }, new AppEntry { Name = "Contoso Widget Studio", Publisher = "Contoso Ltd" }],
             UserFolders =
             [
                 new UserFolderEntry { Name = "Documents", Path = @"C:\Users\aub\Documents", Include = true },
@@ -183,7 +186,9 @@ public class BigItemTests
     {
         var items = Scan(out _);
         Assert.True(Item(items, @"C:\Users\aub\AppData\Local\OldTool").Leftover);
+        Assert.True(Item(items, @"C:\Users\aub\AppData\Local\ContosoOldTool").Leftover); // same publisher, different app
         Assert.False(Item(items, @"C:\Users\aub\AppData\Local\Discord").Leftover);
+        Assert.False(Item(items, @"C:\ProgramData\chocolatey").Leftover); // holds programs
         Assert.False(Item(items, @"C:\Users\aub\AppData\Roaming\Code").Leftover);
         var temp = Item(items, @"C:\Users\aub\AppData\Local\Temp");
         Assert.False(temp.Leftover);

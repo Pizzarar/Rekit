@@ -63,6 +63,6 @@ function Rot13([string]$s) {
 $ua = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count'
 New-Item -Force $ua -ErrorAction SilentlyContinue | Out-Null
 $rec = New-Object byte[] 72
-[BitConverter]::GetBytes([DateTime]::new(2024, 1, 15, 12, 0, 0, 'Utc').ToFileTimeUtc()).CopyTo($rec, 60)
+[BitConverter]::GetBytes([DateTime]::new(2024, 1, 15, 12, 0, 0, [DateTimeKind]::Utc).ToFileTimeUtc()).CopyTo($rec, 60)
 New-ItemProperty -Force $ua -Name (Rot13 '{6D809377-6AF0-444B-8957-A3773F02200E}\WinMerge\WinMergeU.exe') -PropertyType Binary -Value $rec | Out-Null
 "cleanup seeded" | Out-File (Join-Path $Out 'seeded.txt') -Append

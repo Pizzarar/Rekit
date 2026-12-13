@@ -178,12 +178,24 @@ public sealed class BigItemScanner
         // AppData\Local\X, AppData\Roaming\X and ProgramData\X folders no installed app owns.
         var appDataParents = new[] { _sys.LocalAppData, _sys.AppData, _sys.ProgramData, PathUtil.Combine(PathUtil.GetParent(_sys.LocalAppData) ?? "", "LocalLow") };
         if (i.IsFolder && appDataParents.Any(p => string.Equals(PathUtil.Normalize(p), parent, StringComparison.OrdinalIgnoreCase))
-            && !WindowsOwned.Contains(name) && !CacheNames.Contains(name) && !OwnedByApp(name, scan.Apps))
+            && !WindowsOwned.Contains(name) && !CacheNames.Contains(name) && !OwnedByApp(name, scan.Apps) && !HoldsPrograms(i.Path))
         {
             i.Leftover = true;
             i.Hint ??= "Left over from an app that isn't installed now";
             if (i.CopiedByRekit && i.Hint.StartsWith("Left over", StringComparison.Ordinal)) i.Include = false;
         }
+    }
+
+    /// <summary>A folder with .exe files near its top (ProgramData\chocolatey\bin) is a program kept outside the
+    /// installed list, not a leftover.</summary>
+    private bool HoldsPrograms(string dir, int depth = 0)
+    {
+        foreach (var e in _fs.EnumerateEntries(dir))
+        {
+            if (!e.IsDirectory && e.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return true;
+            if (e.IsDirectory && !e.IsReparsePoint && depth < 1 && HoldsPrograms(e.FullPath, depth + 1)) return true;
+        }
+        return false;
     }
 
     public static bool OwnedByApp(string folder, IEnumerable<AppEntry> apps)
@@ -196,7 +208,9 @@ public sealed class BigItemScanner
             var p = NameMatcher.Normalize(a.Publisher).Replace(" ", "");
             var id = (a.WingetId ?? "").ToLowerInvariant().Replace(".", "");
             if (n.Length > 0 && (n.Contains(f) || f.Contains(n))) return true;
-            if (p.Length > 2 && (p.Contains(f) || f.Contains(p))) return true;
+            // Publisher folders (Mozilla, JetBrains) count; a folder that only starts with a publisher's name
+            // (ContosoOldTool vs Contoso) doesn't, or every removed app from a publisher would look owned.
+            if (p.Length > 2 && p.Contains(f)) return true;
             if (id.Length > 2 && id.Contains(f)) return true;
             if (a.InstallLocation is { } loc && PathUtil.GetFileName(loc).Replace(" ", "").Equals(folder.Replace(" ", ""), StringComparison.OrdinalIgnoreCase)) return true;
             if (NameMatcher.NameSimilarity(folder, a.Name) >= 0.8) return true;
