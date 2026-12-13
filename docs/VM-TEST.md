@@ -5,6 +5,33 @@ a checkpoint right after setup, restore, look, revert to the checkpoint, try aga
 
 Windows Sandbox won't do: it resets on close, can't reboot, and has no winget or Store.
 
+## The quick way: one command, no clicks
+
+`tools/vm-loop.ps1` does sections 1 to 5 by itself on a Windows 11 Pro PC with Hyper-V on. From an
+**elevated** PowerShell (right-click PowerShell > Run as administrator):
+
+```powershell
+New-Item -ItemType Directory -Force C:\RekitTest | Out-Null; irm https://raw.githubusercontent.com/Pizzarar/Rekit/main/tools/vm-loop.ps1 -OutFile C:\RekitTest\vm-loop.ps1; powershell -ExecutionPolicy Bypass -File C:\RekitTest\vm-loop.ps1
+```
+
+It installs git, the .NET 10 SDK and the GitHub CLI if they're missing (the GitHub CLI asks you to sign in
+once, in a browser, so it can push results), builds Rekit from `main`, captures this PC into a bundle on its
+own virtual disk, builds a never-booted Windows 11 disk straight from the ISO in `C:\RekitTest` (no Setup
+screens), boots it, lets Rekit restore through its restarts, checks the result inside the VM, and shuts the
+VM down. Results land in `C:\RekitTest\results\<time>\` and on the `vm-results` branch on GitHub
+(`latest/summary.md`), so they can be read from anywhere. It takes about an hour; leave it running.
+
+Useful switches: `-NoPush` (keep results local), `-ReuseBundle` (skip the capture), `-RebuildBase` (rebuild
+the Windows disk from the ISO), `-Iso <path>`, `-Branch <name>`, `-CaptureArgs @('--firefox')`.
+
+The VM's local account is `rekit` / `Rekit-VM-test-1`, a throwaway that exists only in the test VM.
+
+GitHub's own Windows machines run the same capture and restore on every push (`.github/workflows/windows-e2e.yml`,
+results on the `ci-results` branch). They are Windows Server, without Hyper-V, the Store, an NVIDIA card or
+restarts, so the VM loop covers what they can't.
+
+The rest of this page is the same loop by hand.
+
 ## 1. Make the VM (once)
 
 1. Turn on Hyper-V: Settings > System > Optional features > More Windows features > Hyper-V, then restart.
@@ -97,6 +124,9 @@ Run it at least twice: the second run on the same VM (without reverting) should 
 
 ## Needs a real-Windows check
 
+Already run on real Windows by the GitHub workflow: `Rekit.com` output and exit codes, capture, `--verify`,
+winget installs, portable apps, app configs, Windows settings, running restore twice, `--revert-settings`.
+
 Covered by unit tests with fakes on Linux, not yet run against real Windows:
 
 - NvAPI calls (struct versions on your driver, admin needed for saving, profile/program creation).
@@ -105,7 +135,7 @@ Covered by unit tests with fakes on Linux, not yet run against real Windows:
 - The elevated `pnputil /export-driver` helper and `pnputil /add-driver` in pre-flight.
 - The "Rekit Resume" scheduled task and the de-elevated per-user installer launch.
 - `powercfg` import and Ultimate Performance duplication.
-- `Rekit.com` output and exit codes, the Firefox password box and default-profile switch, Steam's first run.
+- The Firefox password box and default-profile switch, Steam's first run.
 - The power plan export (`powercfg /export`); its error now includes powercfg's own message.
 - autounattend.xml in real setup (BypassNRO may not work on the newest Windows 11 builds).
 - Store app installs through winget's msstore source.

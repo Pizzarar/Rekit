@@ -35,7 +35,7 @@ public static partial class Cli
     }
 
     private const string Help = """
-Rekit 0.6
+Rekit 1.0
 
 Run these from a terminal as .\Rekit.com (cmd also takes plain "Rekit"): Rekit.com waits for the result, prints it and returns
 its exit code. Rekit.exe on its own is the window app; a terminal doesn't wait for it.

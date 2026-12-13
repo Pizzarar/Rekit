@@ -159,6 +159,19 @@ public class AppMatcherTests
     }
 
     [Theory]
+    [InlineData("Microsoft SQL Server 2025 LocalDB", "Microsoft SQL Server 2025 Developer", "Microsoft.SQLServer.2025.Developer", false)]
+    [InlineData("Windows Software Development Kit - Windows 10.0.26100.7705", "Windows Software Development Kit - Windows 10.0.19041.685", "Microsoft.WindowsSDK.10.0.19041", false)]
+    [InlineData("Windows Software Development Kit - Windows 10.0.26100.7705", "Windows Software Development Kit - Windows 10.0.26100.7705", "Microsoft.WindowsSDK.10.0.26100", true)]
+    [InlineData("Mozilla Firefox (x64 en-US)", "Mozilla Firefox", "Mozilla.Firefox", true)]
+    [InlineData("Microsoft Azure Service Fabric", "Microsoft Azure Service Fabric Runtime", "Microsoft.ServiceFabricRuntime", true)]
+    [InlineData("Spotify", "Spotify - Music and Podcasts", "9NCBCSZSJRSB", true)]
+    public void Search_hits_must_be_the_same_product(string installed, string rowName, string rowId, bool ok)
+    {
+        var row = new WingetRow(rowName, rowId, "1.0", null, "winget", null);
+        Assert.Equal(ok, AppMatcher.SearchCompatible(App(installed, null, "1.0"), row));
+    }
+
+    [Theory]
     [InlineData("Mozilla Firefox (x64 en-US)", "Mozilla Firefox")]
     [InlineData("7-Zip 24.08 (x64)", "7-Zip")]
     [InlineData("Notepad++ (64-bit x64)", "Notepad++")]

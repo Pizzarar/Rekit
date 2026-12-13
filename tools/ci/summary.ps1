@@ -8,7 +8,7 @@ function N($t) { if ($by -and $by.ContainsKey($t)) { $by[$t].Count } else { 0 } 
 $total = $apps.Count
 $auto = (N 'A') + (N 'B') + (N 'C') + (N 'E')
 $rate = if ($total) { [math]::Round(100.0 * $auto / $total, 1) } else { 0 }
-$likely = @($apps | Where-Object { $_.match -eq 'Likely' }).Count
+$likely = @($apps | Where-Object { $_.match -like 'likely*' }).Count
 $lines = @(
   "## $Title",
   "",
@@ -19,7 +19,7 @@ $lines = @(
 )
 $lines += $apps | Where-Object tier -eq 'D' | Sort-Object name | ForEach-Object { "- $($_.name) | $($_.publisher) | $($_.capturedVersion) | $($_.category)" }
 $lines += "", "### Likely matches (confirm)", ""
-$lines += $apps | Where-Object { $_.match -eq 'Likely' } | Sort-Object name | ForEach-Object { "- $($_.name) -> $($_.id) ($($_.source))" }
+$lines += $apps | Where-Object { $_.match -like 'likely*' } | Sort-Object name | ForEach-Object { "- $($_.name) -> $($_.id) ($($_.source))" }
 $lines += "", "### Excluded", ""
 $lines += @($m.excluded) | Sort-Object name | ForEach-Object { "- $($_.name) ($($_.tier))" }
 $text = $lines -join "`n"

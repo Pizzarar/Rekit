@@ -7,7 +7,7 @@ bundle you can rebuild from, then restores that bundle onto the fresh install.
 
 Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one self-contained `Rekit.exe`, plus `Rekit.com`, a small console front for the command line.
 
-## Status: v0.6, M1 to M5 plus tonight's additions, waiting on a VM test
+## Status: v1.0, tested on real Windows (GitHub's Windows Server machines); Hyper-V VM test on Windows 11 pending
 
 | Milestone | What it does |
 | --- | --- |
@@ -17,6 +17,16 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one 
 | M4 | Windows settings, NVIDIA Control Panel 3D settings, driver export, game library re-linking, known folders |
 | M5 | Checklist, autounattend.xml, Windows disk identification, bundle verify |
 | 0.6 | Install-first list (Steam, Bitwarden), encrypted Firefox profile backup, sign-in order, `Rekit.com` |
+| 1.0 | Restarts by itself when a step needs it, parts of Visual Studio, SQL Server and the Windows SDK no longer counted as manual apps, every manual app gets a link, stricter `winget search` matches, Windows tests on every push, unattended Hyper-V test loop |
+
+### What's been tested where
+
+| Where | What |
+| --- | --- |
+| Linux, every build | 185 unit tests with fakes |
+| GitHub's Windows Server 2025 machines, every push (`.github/workflows/windows-e2e.yml`) | Unit tests; `Rekit.com` output and exit codes; capture of a machine seeded with 8 apps, a fake manual app, a portable app, configs and settings; `--verify`; restore onto a fresh machine; running restore a second time; `--revert-settings`. Last run: 98.5% of apps automatic (the one manual app is the fake one), all 66 automatic apps back, 21 of 21 checks passed. Results: `ci-results` branch |
+| Windows 11 VM on Hyper-V (`tools/vm-loop.ps1`) | Store apps, restarts and the resume task, the restore window, autounattend's first sign-in start. Results: `vm-results` branch |
+| Your PC only | NVIDIA settings (a VM has no NVIDIA card), game library re-linking, your own Firefox backup |
 
 Testing in a VM: see [docs/VM-TEST.md](docs/VM-TEST.md). Resetting a PC tonight: [docs/TONIGHT.md](docs/TONIGHT.md).
 
@@ -108,8 +118,8 @@ It builds the whole bundle and opens `checklist.html`. One admin prompt appears 
 Work through the checklist, including `.\Rekit.com --verify --bundle <dir>`.
 
 **After the reinstall:** run `Rekit.exe` from the bundle folder (or let autounattend.xml start it), check
-the plan with **Dry run**, then **Start**. It asks for admin once, restarts when needed and carries on
-after you sign in. `restore\report.html` lists anything left for you.
+the plan with **Dry run**, then **Start**. It asks for admin once, restarts Windows by itself when a step
+needs it (untick **Restart by itself when needed** to do it yourself) and carries on after you sign in. `restore\report.html` lists anything left for you.
 
 **Command line:** use `Rekit.com`, which sits next to `Rekit.exe`. `Rekit.exe` is a window app, so a
 terminal doesn't wait for it or show its output; `Rekit.com` runs it, prints its output and returns its exit

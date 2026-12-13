@@ -148,7 +148,7 @@ public sealed class AppMatcher
                 catch (OperationCanceledException) { throw; }
                 catch { continue; }
                 var best = rows
-                    .Where(r => !r.IsLocalOnly && !NameMatcher.IsTruncated(r.Id) && !claimed.Contains(r.Id))
+                    .Where(r => !r.IsLocalOnly && !NameMatcher.IsTruncated(r.Id) && !claimed.Contains(r.Id) && SearchCompatible(a, r))
                     .Select(r => (Row: r, Score: SearchScore(a, r)))
                     .OrderByDescending(x => x.Score)
                     .FirstOrDefault();
@@ -191,6 +191,28 @@ public sealed class AppMatcher
         var ver = NameMatcher.VersionSimilarity(a.Version, p.Version);
         return Math.Round(0.7 * nameScore + 0.2 * pub + 0.1 * ver, 3);
     }
+
+    private static readonly HashSet<string> SearchFiller = new(StringComparer.OrdinalIgnoreCase) { "app", "desktop", "client" };
+
+    /// <summary>
+    /// A search hit has to be the same product, not a neighbour: every word of the installed app's name
+    /// is in the hit's name or id ("SQL Server 2025 LocalDB" is not "SQL Server 2025 Developer"), and long
+    /// numbers such as years and build numbers agree ("SDK 10.0.26100" is not "SDK 10.0.19041").
+    /// </summary>
+    public static bool SearchCompatible(AppEntry a, WingetRow r)
+    {
+        var hay = new HashSet<string>(NameMatcher.Tokens(r.Name.TrimEnd('…')).Concat(NameMatcher.IdTokens(r.Id)), StringComparer.OrdinalIgnoreCase);
+        var hayJoined = string.Concat(hay);
+        foreach (var w in NameMatcher.Tokens(a.Name))
+            if (!SearchFiller.Contains(w) && !hay.Contains(w) && !hayJoined.Contains(w, StringComparison.OrdinalIgnoreCase))
+                return false;
+        var mine = LongNumbers(a.Name);
+        var theirs = LongNumbers(r.Name + " " + r.Id);
+        return mine.Count == 0 || theirs.Count == 0 || mine.Overlaps(theirs);
+    }
+
+    private static HashSet<string> LongNumbers(string s) =>
+        System.Text.RegularExpressions.Regex.Matches(s, @"\d{4,}").Select(m => m.Value).ToHashSet();
 
     public static double SearchScore(AppEntry a, WingetRow r)
     {
