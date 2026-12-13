@@ -1,6 +1,6 @@
 # Rekit inventory: runnervm97w80
 
-Captured 2026-12-13 10:46 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-13 11:19 on `runnervm97w80` as `runneradmin`, Windows build 26100.33828 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Captured 2026-12-13 10:46 on `runnervm97w80` as `runneradmin`, Windows build 261
 | Excluded on review | 15 |
 | Matches to confirm | 2 |
 | Game libraries | 0 |
-| Third-party drivers | 3 |
+| Third-party drivers | 1 |
 | Config folders suggested (ticked) | 7 (1) |
 
 The spec target is at least 90% automatic. This PC meets it.
@@ -163,20 +163,18 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Microsoft Azure Network Adapter (network) | NET | Microsoft | 2.0.18.52 | oem6.inf |
-| Microsoft Azure Network Adapter Virtual Bus | MULTIFUNCTION | Microsoft | 2.0.18.52 | oem7.inf |
-| ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
+| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 25.2 GB | 149.9 GB |
-| D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
+| C: (OS) | Fixed | NTFS | Windows | 28.1 GB | 149.9 GB |
+| D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
-- Drivers: Network driver(s) to keep for the network rescue step: Microsoft Azure Network Adapter (Microsoft 2.0.18.52).
+- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (3.3 KB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

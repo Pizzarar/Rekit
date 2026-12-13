@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.0.0",
-  "capturedAt": "2026-12-13T10:46:48.8931852Z",
+  "capturedAt": "2026-12-13T11:19:38.651502Z",
   "machine": {
     "name": "runnervm97w80",
     "user": "runneradmin",
@@ -886,10 +886,10 @@
     "count": 12,
     "network": [
       {
-        "device": "Microsoft Azure Network Adapter",
-        "provider": "Microsoft",
-        "version": "2.0.18.52",
-        "inf": "oem6.inf"
+        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
+        "provider": "Mellanox Technologies Ltd.",
+        "version": "23.4.26054.1",
+        "inf": "oem5.inf"
       }
     ]
   },
@@ -951,7 +951,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-13T10:47:42.6928906Z",
+    "builtAt": "2026-12-13T11:20:09.3110793Z",
     "toolVersion": "1.0.0",
     "installers": [],
     "portable": [
@@ -1024,10 +1024,9 @@
     "nvidiaSettingCount": 0,
     "osDisk": {
       "number": 0,
-      "model": "Virtual_Disk NVME Premium",
+      "model": "Msft Virtual Disk",
       "sizeBytes": 161061273600,
-      "serial": "B4D0_364B_7ACE_4752_A32C_5588_2920_D401.",
-      "bus": "NVMe"
+      "bus": "SAS"
     },
     "autounattendWritten": true,
     "priorityFile": "priority.json",
