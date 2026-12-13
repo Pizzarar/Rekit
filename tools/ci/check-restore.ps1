@@ -42,4 +42,6 @@ $text = $md -join "`n"
 Set-Content (Join-Path $Out 'restore-checks.md') $text
 if ($env:GITHUB_STEP_SUMMARY) { Add-Content $env:GITHUB_STEP_SUMMARY $text }
 $text
+# exit 0 on success: the last winget call (WinMerge must be missing) leaves a non-zero $LASTEXITCODE behind.
 if ($pass -ne $results.Count) { exit 1 }
+exit 0
