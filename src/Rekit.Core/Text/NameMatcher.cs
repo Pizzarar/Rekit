@@ -109,6 +109,10 @@ public static partial class NameMatcher
     /// <summary>
     /// Compares a display name with a name that winget truncated ("Microsoft Visual C++ 2015-2022 Redistr…").
     /// </summary>
+    public static bool IsTruncated(string s) { var t = s.TrimEnd(); return t.EndsWith('…') || t.EndsWith("..."); }
+
+    public static string TruncatedPrefix(string s) => s.TrimEnd().TrimEnd('…', '.').TrimEnd();
+
     public static bool TruncatedEquals(string full, string maybeTruncated)
     {
         var t = maybeTruncated.TrimEnd();

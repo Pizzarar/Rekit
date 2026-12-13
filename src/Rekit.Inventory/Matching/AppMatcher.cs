@@ -55,6 +55,16 @@ public sealed class AppMatcher
             claimed.Add(id);
         }
 
+        // winget's table cuts long ids ("Microsoft.VisualStud…"); map a cut id back to the one export id it starts.
+        string? FullId(string id)
+        {
+            if (!NameMatcher.IsTruncated(id)) return id;
+            var prefix = NameMatcher.TruncatedPrefix(id);
+            var hits = exportIds.Keys.Where(k => k.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).Take(2).ToList();
+            return hits.Count == 1 ? hits[0] : null;
+        }
+        listRows = listRows.Select(r => FullId(r.Id) is { } full ? r with { Id = full } : r with { Id = "" }).Where(r => r.Id.Length > 0).ToList();
+
         var candidates = apps.Where(a => a.Category != AppCategory.Portable).ToList();
 
         // 1. Saved matches from an earlier review.
@@ -138,7 +148,7 @@ public sealed class AppMatcher
                 catch (OperationCanceledException) { throw; }
                 catch { continue; }
                 var best = rows
-                    .Where(r => !r.IsLocalOnly && !claimed.Contains(r.Id))
+                    .Where(r => !r.IsLocalOnly && !NameMatcher.IsTruncated(r.Id) && !claimed.Contains(r.Id))
                     .Select(r => (Row: r, Score: SearchScore(a, r)))
                     .OrderByDescending(x => x.Score)
                     .FirstOrDefault();

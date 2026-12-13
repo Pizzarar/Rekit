@@ -109,6 +109,23 @@ public class AppMatcherTests
     }
 
     [Fact]
+    public async Task Cut_off_ids_in_the_list_table_resolve_to_the_export_id()
+    {
+        var export = WingetExportParser.Parse(WingetParserTests.ExportJson);
+        var list = new List<WingetRow>
+        {
+            new("Microsoft Visual Studio Code (User)", "Microsoft.VisualStud…", "1.95.3", null, "winget", null),
+            new("Mystery Tool", "Mystery.Too…", "1.0", null, "winget", null), // no export id starts like this: ignored
+        };
+        var apps = new List<AppEntry> { App("Microsoft Visual Studio Code (User)", "Microsoft Corporation", "1.95.3"), App("Mystery Tool", "Mystery") };
+        var res = await new AppMatcher(new MatchOptions { UseSearch = false }).MatchAsync(apps, export, list, null, null, null, default);
+        var code = res.Single(a => a.Name.StartsWith("Microsoft Visual Studio Code"));
+        Assert.Equal(("Microsoft.VisualStudioCode", "winget list"), (code.WingetId, code.MatchMethod));
+        Assert.Equal(Tier.D, res.Single(a => a.Name == "Mystery Tool").Tier);
+        Assert.DoesNotContain(res, a => a.WingetId?.EndsWith('…') == true);
+    }
+
+    [Fact]
     public async Task Saved_matches_win_and_can_force_manual()
     {
         var saved = new SavedMatches();

@@ -32,7 +32,8 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Unit tests on Windows
-        run: dotnet test -c Release --logger "trx;LogFileName=tests.trx" --results-directory ci-out
+        timeout-minutes: 12
+        run: dotnet test -c Release --logger "trx;LogFileName=tests.trx" --logger "console;verbosity=normal" --results-directory ci-out --blame-hang-timeout 4m
       - name: Publish Rekit.exe and Rekit.com
         run: dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
       - name: Rekit.com smoke test (output, exit codes)
