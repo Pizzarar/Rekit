@@ -1,0 +1,21 @@
+23:14:03 == Copy Rekit.exe into the bundle
+23:14:03 == Identify the Windows disk
+23:14:21 == Download recipe installers
+23:14:21 == Copy portable apps
+23:14:21 == Capture app configs
+23:14:21 == Copy user folders
+23:14:21 Copying C:\Users\rekit\Desktop (1 files)
+23:14:21 Copying C:\Users\rekit\Documents (2 files)
+23:14:21 Copying C:\Users\rekit\Pictures (1 files)
+23:14:21 Copying C:\Users\rekit\Videos (1 files)
+23:14:21 Copying C:\Users\rekit\Music (1 files)
+23:14:21 == Write the install-first list (priority.json)
+23:14:21 == Capture Windows settings
+23:14:21 == Capture NVIDIA settings
+23:14:21 No NVIDIA driver found; skipping NVIDIA settings.
+23:14:21 == Export drivers
+23:14:22 Drivers: Driver export didn't finish (pnputil exit code 0). Download your network driver to the bundle by hand as a fallback.
+23:14:22 == Write autounattend.xml
+23:14:22 == List what isn't in the bundle
+23:14:22 == Write the checklist
+23:14:22 == Record file hashes for Verify
