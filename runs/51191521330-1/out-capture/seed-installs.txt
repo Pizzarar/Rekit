@@ -1,0 +1,3 @@
+Notepad++.Notepad++                exit 0x00000000  17s
+VideoLAN.VLC                       exit 0x00000000  17s
+voidtools.Everything               exit 0x00000000  5s
