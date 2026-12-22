@@ -1,1 +1,1 @@
-capture exit 0 in 8.3 min
+capture exit 0 in 6.5 min

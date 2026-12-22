@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "manifestCapturedAt": "2026-12-22T23:04:57.4901664Z",
-  "startedAt": "2026-12-22T23:14:01.5469911Z",
-  "updatedAt": "2026-12-22T23:17:15.6474644Z",
-  "runs": 1,
+  "manifestCapturedAt": "2026-12-22T23:22:54.454295Z",
+  "startedAt": "2026-12-22T23:30:17.1785181Z",
+  "updatedAt": "2026-12-22T23:34:55.3141008Z",
+  "runs": 2,
   "deferredRetries": 0,
-  "finished": false,
+  "finished": true,
   "steps": [
     {
       "id": "preflight",
@@ -14,8 +14,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Admin, network and winget are ready.",
-      "startedAt": "2026-12-22T23:14:04.8883059Z",
-      "finishedAt": "2026-12-22T23:14:07.0254676Z"
+      "startedAt": "2026-12-22T23:30:20.7247988Z",
+      "finishedAt": "2026-12-22T23:31:02.8045412Z"
     },
     {
       "id": "winget:Valve.Steam",
@@ -24,8 +24,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-22T23:14:07.0279162Z",
-      "finishedAt": "2026-12-22T23:14:12.0160788Z"
+      "startedAt": "2026-12-22T23:31:02.8075001Z",
+      "finishedAt": "2026-12-22T23:31:06.1707641Z"
     },
     {
       "id": "winget:Bitwarden.Bitwarden",
@@ -34,8 +34,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-22T23:14:12.0172453Z",
-      "finishedAt": "2026-12-22T23:14:27.9820572Z"
+      "startedAt": "2026-12-22T23:31:06.1718554Z",
+      "finishedAt": "2026-12-22T23:31:16.1208551Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2013.x64",
@@ -44,8 +44,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:27.9830415Z",
-      "finishedAt": "2026-12-22T23:14:29.2751448Z"
+      "startedAt": "2026-12-22T23:31:16.1221812Z",
+      "finishedAt": "2026-12-22T23:31:16.6319385Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.14",
@@ -54,8 +54,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:29.2761576Z",
-      "finishedAt": "2026-12-22T23:14:30.3616559Z"
+      "startedAt": "2026-12-22T23:31:16.632927Z",
+      "finishedAt": "2026-12-22T23:31:17.1057316Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2015\u002B.x64",
@@ -64,8 +64,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:30.3627114Z",
-      "finishedAt": "2026-12-22T23:14:31.9058792Z"
+      "startedAt": "2026-12-22T23:31:17.1067615Z",
+      "finishedAt": "2026-12-22T23:31:17.5840905Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2015\u002B.x86",
@@ -74,8 +74,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:31.9072713Z",
-      "finishedAt": "2026-12-22T23:14:33.4335836Z"
+      "startedAt": "2026-12-22T23:31:17.5857943Z",
+      "finishedAt": "2026-12-22T23:31:18.046737Z"
     },
     {
       "id": "winget:7zip.7zip",
@@ -84,8 +84,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:33.4345463Z",
-      "finishedAt": "2026-12-22T23:14:34.6824914Z"
+      "startedAt": "2026-12-22T23:31:18.0478582Z",
+      "finishedAt": "2026-12-22T23:31:18.5062279Z"
     },
     {
       "id": "winget:Microsoft.AppInstaller",
@@ -94,8 +94,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:34.6843723Z",
-      "finishedAt": "2026-12-22T23:14:35.982755Z"
+      "startedAt": "2026-12-22T23:31:18.5082822Z",
+      "finishedAt": "2026-12-22T23:31:18.9658064Z"
     },
     {
       "id": "winget:Audacity.Audacity",
@@ -104,8 +104,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-22T23:14:35.983723Z",
-      "finishedAt": "2026-12-22T23:14:54.5005932Z"
+      "startedAt": "2026-12-22T23:31:18.9669315Z",
+      "finishedAt": "2026-12-22T23:31:27.9583859Z"
     },
     {
       "id": "winget:Amazon.AWSCLI",
@@ -114,8 +114,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:14:54.5018148Z",
-      "finishedAt": "2026-12-22T23:15:05.6602546Z"
+      "startedAt": "2026-12-22T23:31:27.9594567Z",
+      "finishedAt": "2026-12-22T23:31:28.4431656Z"
     },
     {
       "id": "winget:Amazon.SAM-CLI",
@@ -124,8 +124,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:05.6611931Z",
-      "finishedAt": "2026-12-22T23:15:08.5775636Z"
+      "startedAt": "2026-12-22T23:31:28.4441215Z",
+      "finishedAt": "2026-12-22T23:31:28.9038888Z"
     },
     {
       "id": "winget:Microsoft.Azure.CosmosEmulator",
@@ -134,8 +134,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:08.5788375Z",
-      "finishedAt": "2026-12-22T23:15:09.8133964Z"
+      "startedAt": "2026-12-22T23:31:28.9049841Z",
+      "finishedAt": "2026-12-22T23:31:29.3708894Z"
     },
     {
       "id": "winget:Kitware.CMake",
@@ -144,8 +144,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:09.8149908Z",
-      "finishedAt": "2026-12-22T23:15:11.8222952Z"
+      "startedAt": "2026-12-22T23:31:29.3719607Z",
+      "finishedAt": "2026-12-22T23:31:29.8813335Z"
     },
     {
       "id": "winget:voidtools.Everything",
@@ -154,8 +154,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-22T23:15:11.8233089Z",
-      "finishedAt": "2026-12-22T23:15:22.4830615Z"
+      "startedAt": "2026-12-22T23:31:29.8824085Z",
+      "finishedAt": "2026-12-22T23:31:42.7824651Z"
     },
     {
       "id": "winget:Git.Git",
@@ -164,8 +164,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:22.4847681Z",
-      "finishedAt": "2026-12-22T23:15:24.5374027Z"
+      "startedAt": "2026-12-22T23:31:42.7837486Z",
+      "finishedAt": "2026-12-22T23:31:43.2637184Z"
     },
     {
       "id": "winget:GitHub.cli",
@@ -174,8 +174,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:24.539055Z",
-      "finishedAt": "2026-12-22T23:15:27.8420131Z"
+      "startedAt": "2026-12-22T23:31:43.2651743Z",
+      "finishedAt": "2026-12-22T23:31:43.729778Z"
     },
     {
       "id": "winget:Google.Chrome",
@@ -184,8 +184,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:27.8430496Z",
-      "finishedAt": "2026-12-22T23:15:28.8379325Z"
+      "startedAt": "2026-12-22T23:31:43.730766Z",
+      "finishedAt": "2026-12-22T23:31:44.1774095Z"
     },
     {
       "id": "winget:ImageMagick.ImageMagick",
@@ -194,8 +194,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:28.8389493Z",
-      "finishedAt": "2026-12-22T23:15:30.4182628Z"
+      "startedAt": "2026-12-22T23:31:44.1785075Z",
+      "finishedAt": "2026-12-22T23:31:44.7088221Z"
     },
     {
       "id": "winget:JRSoftware.InnoSetup",
@@ -204,8 +204,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:30.4191337Z",
-      "finishedAt": "2026-12-22T23:15:31.615684Z"
+      "startedAt": "2026-12-22T23:31:44.7097585Z",
+      "finishedAt": "2026-12-22T23:31:45.1678133Z"
     },
     {
       "id": "winget:KeePassXCTeam.KeePassXC",
@@ -214,8 +214,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-22T23:15:31.6165213Z",
-      "finishedAt": "2026-12-22T23:15:47.9062665Z"
+      "startedAt": "2026-12-22T23:31:45.168811Z",
+      "finishedAt": "2026-12-22T23:31:52.6742491Z"
     },
     {
       "id": "winget:LLVM.LLVM",
@@ -224,8 +224,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:47.9071212Z",
-      "finishedAt": "2026-12-22T23:15:49.9949339Z"
+      "startedAt": "2026-12-22T23:31:52.6752701Z",
+      "finishedAt": "2026-12-22T23:31:53.6367152Z"
     },
     {
       "id": "winget:Microsoft.AzureCLI",
@@ -234,8 +234,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:15:49.9958847Z",
-      "finishedAt": "2026-12-22T23:15:52.1830384Z"
+      "startedAt": "2026-12-22T23:31:53.6379528Z",
+      "finishedAt": "2026-12-22T23:31:54.0882211Z"
     },
     {
       "id": "winget:Microsoft.ServiceFabricRuntime",
@@ -244,9 +244,9 @@
       "status": "Failed",
       "attempts": 2,
       "message": "the app\u0027s own installer reported an error; try installing it by hand",
-      "detail": "\u2026Found Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nThis application is licensed to you by its owner.\r\nMicrosoft is not responsible for, nor does it grant any licenses to, third-party packages.\r\nAgreements for Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nVersion: 11.3.475.1\r\nPublisher: Microsoft Corporation\r\nPublisher Url: https://github.com/microsoft/service-fabric\r\nPublisher Support Url: https://github.com/microsoft/service-fabric/issues\r\nAuthor: Microsoft Corporation\r\nHomepage: https://github.com/microsoft/service-fabric\r\nLicense: MIT License\r\nLicense Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nCopyright: Copyright (c) Microsoft Corporation. All rights reserved.\r\nCopyright Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nAgreements:\r\n  End User License Agreement (EULA): https://dotnet.microsoft.com/en-us/dotnet_library_license.htm\r\n\r\nSuccessfully verified installer hash\r\nStarting package install...\r\n\r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r   - \r   \\ \r   | \r   / \r                                                                                                                        \rInstaller failed with exit code: 1",
-      "startedAt": "2026-12-22T23:16:28.985634Z",
-      "finishedAt": "2026-12-22T23:17:02.3111019Z"
+      "detail": "Found Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nThis application is licensed to you by its owner.\r\nMicrosoft is not responsible for, nor does it grant any licenses to, third-party packages.\r\nAgreements for Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nVersion: 11.3.475.1\r\nPublisher: Microsoft Corporation\r\nPublisher Url: https://github.com/microsoft/service-fabric\r\nPublisher Support Url: https://github.com/microsoft/service-fabric/issues\r\nAuthor: Microsoft Corporation\r\nHomepage: https://github.com/microsoft/service-fabric\r\nLicense: MIT License\r\nLicense Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nCopyright: Copyright (c) Microsoft Corporation. All rights reserved.\r\nCopyright Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nAgreements:\r\n  End User License Agreement (EULA): https://dotnet.microsoft.com/en-us/dotnet_library_license.htm\r\n\r\nSuccessfully verified installer hash\r\nStarting package install...\r\nInstaller failed with exit code: 1",
+      "startedAt": "2026-12-22T23:32:29.0204563Z",
+      "finishedAt": "2026-12-22T23:33:00.6269632Z"
     },
     {
       "id": "winget:Microsoft.ServiceFabricSDK",
@@ -255,8 +255,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:02.3122124Z",
-      "finishedAt": "2026-12-22T23:17:03.4747255Z"
+      "startedAt": "2026-12-22T23:33:00.6279727Z",
+      "finishedAt": "2026-12-22T23:33:01.7570819Z"
     },
     {
       "id": "winget:Microsoft.Edge",
@@ -265,8 +265,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:03.4759412Z",
-      "finishedAt": "2026-12-22T23:17:07.0812749Z"
+      "startedAt": "2026-12-22T23:33:01.7580208Z",
+      "finishedAt": "2026-12-22T23:33:03.1868436Z"
     },
     {
       "id": "winget:Microsoft.EdgeWebView2Runtime",
@@ -275,8 +275,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:07.0822756Z",
-      "finishedAt": "2026-12-22T23:17:09.9698706Z"
+      "startedAt": "2026-12-22T23:33:03.1880003Z",
+      "finishedAt": "2026-12-22T23:33:04.207243Z"
     },
     {
       "id": "winget:Microsoft.msodbcsql.17",
@@ -285,8 +285,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:09.970677Z",
-      "finishedAt": "2026-12-22T23:17:11.0069441Z"
+      "startedAt": "2026-12-22T23:33:04.2083251Z",
+      "finishedAt": "2026-12-22T23:33:04.7882475Z"
     },
     {
       "id": "winget:Microsoft.SQLServer.OLEDBDriver.19",
@@ -295,8 +295,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:11.008166Z",
-      "finishedAt": "2026-12-22T23:17:12.1280972Z"
+      "startedAt": "2026-12-22T23:33:04.7894839Z",
+      "finishedAt": "2026-12-22T23:33:05.6129569Z"
     },
     {
       "id": "winget:Microsoft.SqlPackage.NETFramework",
@@ -305,8 +305,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:12.1292239Z",
-      "finishedAt": "2026-12-22T23:17:13.3501065Z"
+      "startedAt": "2026-12-22T23:33:05.6141774Z",
+      "finishedAt": "2026-12-22T23:33:06.2069636Z"
     },
     {
       "id": "winget:Microsoft.DataTools.IntegrationServices",
@@ -315,8 +315,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:13.3512678Z",
-      "finishedAt": "2026-12-22T23:17:14.4740985Z"
+      "startedAt": "2026-12-22T23:33:06.2080761Z",
+      "finishedAt": "2026-12-22T23:33:07.0300622Z"
     },
     {
       "id": "winget:Microsoft.CLRTypesSQLServer.2019",
@@ -325,303 +325,428 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-22T23:17:14.4750921Z",
-      "finishedAt": "2026-12-22T23:17:15.6464241Z"
+      "startedAt": "2026-12-22T23:33:07.0309633Z",
+      "finishedAt": "2026-12-22T23:33:07.5050551Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.Desktop.14",
       "title": "Install Microsoft Visual C\u002B\u002B 2015 UWP Desktop R",
       "phase": "Apps",
-      "status": "Running",
+      "status": "Skipped",
       "attempts": 1,
-      "startedAt": "2026-12-22T23:17:15.6474642Z"
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:07.506063Z",
+      "finishedAt": "2026-12-22T23:33:07.9850144Z"
     },
     {
       "id": "winget:Microsoft.WebDeploy",
       "title": "Install Microsoft Web Deploy 4.0",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:07.9858762Z",
+      "finishedAt": "2026-12-22T23:33:08.4641261Z"
     },
     {
       "id": "winget:Microsoft.webpicmd",
       "title": "Install Microsoft Web Platform Installer 5.1",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:08.4651509Z",
+      "finishedAt": "2026-12-22T23:33:08.9698701Z"
     },
     {
       "id": "winget:Microsoft.UI.Xaml.2.8",
       "title": "Install Microsoft.UI.Xaml.2.8",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:08.9708178Z",
+      "finishedAt": "2026-12-22T23:33:09.4540137Z"
     },
     {
       "id": "winget:Anaconda.Miniconda3",
       "title": "Install Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:09.4550437Z",
+      "finishedAt": "2026-12-22T23:33:09.9092523Z"
     },
     {
       "id": "winget:MongoDB.Server",
       "title": "Install MongoDB 7.0.50 2008R2Plus SSL (64 bit)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:09.9102822Z",
+      "finishedAt": "2026-12-22T23:33:10.4257819Z"
     },
     {
       "id": "winget:MongoDB.Shell",
       "title": "Install MongoDB Shell",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:10.4268018Z",
+      "finishedAt": "2026-12-22T23:33:10.9160662Z"
     },
     {
       "id": "winget:Mozilla.Firefox",
       "title": "Install Mozilla Firefox (x64 en-US)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:10.9173626Z",
+      "finishedAt": "2026-12-22T23:33:11.5616362Z"
     },
     {
       "id": "winget:Oracle.MySQL",
       "title": "Install MySQL Server 8.4",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:11.5627294Z",
+      "finishedAt": "2026-12-22T23:33:12.0651843Z"
     },
     {
       "id": "winget:OpenJS.NodeJS.22",
       "title": "Install Node.js",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:12.0662614Z",
+      "finishedAt": "2026-12-22T23:33:12.5424219Z"
     },
     {
       "id": "winget:Notepad\u002B\u002B.Notepad\u002B\u002B",
       "title": "Install Notepad\u002B\u002B (64-bit x64)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-22T23:33:12.5435024Z",
+      "finishedAt": "2026-12-22T23:33:16.5724853Z"
     },
     {
       "id": "winget:OBSProject.OBSStudio",
       "title": "Install OBS Studio",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-22T23:33:16.5738595Z",
+      "finishedAt": "2026-12-22T23:33:57.6556255Z"
     },
     {
       "id": "winget:ShiningLight.OpenSSL.Dev",
       "title": "Install OpenSSL 3.6.5 (64-bit)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:57.6568603Z",
+      "finishedAt": "2026-12-22T23:33:58.1635527Z"
     },
     {
       "id": "winget:PostgreSQL.PostgreSQL.17",
       "title": "Install PostgreSQL 17",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:58.1646546Z",
+      "finishedAt": "2026-12-22T23:33:58.6871785Z"
     },
     {
       "id": "winget:Microsoft.PowerShell",
       "title": "Install PowerShell 7-x64",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:58.6880234Z",
+      "finishedAt": "2026-12-22T23:33:59.1964492Z"
     },
     {
       "id": "winget:Python.Launcher",
       "title": "Install Python Launcher",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:33:59.1973459Z",
+      "finishedAt": "2026-12-22T23:33:59.7739289Z"
     },
     {
       "id": "winget:qBittorrent.qBittorrent",
       "title": "Install qBittorrent",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-22T23:33:59.7749782Z",
+      "finishedAt": "2026-12-22T23:34:19.7262701Z"
     },
     {
       "id": "winget:RProject.R",
       "title": "Install R for Windows 4.6.2",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:19.7273139Z",
+      "finishedAt": "2026-12-22T23:34:20.2075857Z"
     },
     {
       "id": "winget:RProject.Rtools",
       "title": "Install Rtools 4.5 (6768-6492)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:20.20874Z",
+      "finishedAt": "2026-12-22T23:34:20.6950308Z"
     },
     {
       "id": "winget:sbt.sbt",
       "title": "Install sbt 1.12.12",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:20.6961389Z",
+      "finishedAt": "2026-12-22T23:34:21.1679576Z"
     },
     {
       "id": "winget:Amazon.SessionManagerPlugin",
       "title": "Install Session Manager Plugin",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:21.1690676Z",
+      "finishedAt": "2026-12-22T23:34:21.6315249Z"
     },
     {
       "id": "winget:StrawberryPerl.StrawberryPerl",
       "title": "Install Strawberry Perl (64-bit)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:21.632517Z",
+      "finishedAt": "2026-12-22T23:34:22.1355148Z"
     },
     {
       "id": "winget:Microsoft.VisualStudio.Enterprise",
       "title": "Install Visual Studio Enterprise 2026",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:22.1365308Z",
+      "finishedAt": "2026-12-22T23:34:22.6141191Z"
     },
     {
       "id": "winget:VideoLAN.VLC",
       "title": "Install VLC media player",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-22T23:34:22.6151319Z",
+      "finishedAt": "2026-12-22T23:34:43.0670437Z"
     },
     {
       "id": "winget:Microsoft.WindowsApplicationDriver",
       "title": "Install Windows Application Driver",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:43.0684462Z",
+      "finishedAt": "2026-12-22T23:34:43.6148729Z"
     },
     {
       "id": "winget:Microsoft.WindowsSDK.10.0.26100",
       "title": "Install Windows Software Development Kit - Windows 10.0.26100.9457",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:43.6161545Z",
+      "finishedAt": "2026-12-22T23:34:44.9956335Z"
     },
     {
       "id": "winget:Microsoft.WSL",
       "title": "Install Windows Subsystem for Linux",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:44.9965598Z",
+      "finishedAt": "2026-12-22T23:34:45.7132564Z"
     },
     {
       "id": "winget:WiXToolset.WiXToolset",
       "title": "Install WiX Toolset v3.14.1.8722",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-22T23:34:45.7150139Z",
+      "finishedAt": "2026-12-22T23:34:46.6126349Z"
     },
     {
       "id": "portable:portable-apache24",
       "title": "Put back Apache24",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\Apache24. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-22T23:34:46.6137028Z",
+      "finishedAt": "2026-12-22T23:34:49.9793389Z"
     },
     {
       "id": "portable:portable-helloportable",
       "title": "Put back HelloPortable",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\HelloPortable. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-22T23:34:49.9801721Z",
+      "finishedAt": "2026-12-22T23:34:50.008921Z"
     },
     {
       "id": "portable:portable-nginx",
       "title": "Put back nginx-1.31.11",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\nginx-1.31.11. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-22T23:34:50.0098098Z",
+      "finishedAt": "2026-12-22T23:34:50.0786952Z"
     },
     {
       "id": "portable:portable-php",
       "title": "Put back php",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\php. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-22T23:34:50.0795126Z",
+      "finishedAt": "2026-12-22T23:34:50.2066774Z"
     },
     {
       "id": "portable:portable-zstd",
       "title": "Put back zstd",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\zstd. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-22T23:34:50.2075539Z",
+      "finishedAt": "2026-12-22T23:34:50.271609Z"
     },
     {
       "id": "userdata:Desktop",
       "title": "Copy back Desktop",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\runneradmin\\Desktop.",
+      "startedAt": "2026-12-22T23:34:50.2723928Z",
+      "finishedAt": "2026-12-22T23:34:50.3008355Z"
     },
     {
       "id": "userdata:Documents",
       "title": "Copy back Documents",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\runneradmin\\Documents.",
+      "startedAt": "2026-12-22T23:34:50.3016309Z",
+      "finishedAt": "2026-12-22T23:34:50.3348309Z"
     },
     {
       "id": "userdata:Pictures",
       "title": "Copy back Pictures",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\runneradmin\\Pictures.",
+      "startedAt": "2026-12-22T23:34:50.3356708Z",
+      "finishedAt": "2026-12-22T23:34:50.3655597Z"
     },
     {
       "id": "userdata:Videos",
       "title": "Copy back Videos",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\runneradmin\\Videos.",
+      "startedAt": "2026-12-22T23:34:50.3666476Z",
+      "finishedAt": "2026-12-22T23:34:50.3932418Z"
     },
     {
       "id": "userdata:Music",
       "title": "Copy back Music",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\runneradmin\\Music.",
+      "startedAt": "2026-12-22T23:34:50.3940361Z",
+      "finishedAt": "2026-12-22T23:34:50.4222145Z"
     },
     {
       "id": "config:cfg-notepad",
       "title": "Restore Notepad\u002B\u002B (64-bit x64) config settings",
       "phase": "App configs",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "4 file(s) in place.",
+      "startedAt": "2026-12-22T23:34:50.4230458Z",
+      "finishedAt": "2026-12-22T23:34:50.4626675Z"
     },
     {
       "id": "config:git",
       "title": "Restore Git settings",
       "phase": "App configs",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "1 file(s) in place.",
+      "startedAt": "2026-12-22T23:34:50.4634154Z",
+      "finishedAt": "2026-12-22T23:34:50.4646867Z"
     },
     {
       "id": "config:powershell",
       "title": "Restore PowerShell profiles settings",
       "phase": "App configs",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "1 file(s) in place.",
+      "startedAt": "2026-12-22T23:34:50.4653134Z",
+      "finishedAt": "2026-12-22T23:34:50.4662258Z"
     },
     {
       "id": "settings:windows",
       "title": "Apply Windows settings",
       "phase": "Windows settings",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "4 setting(s) changed, 6 already matched. Power plan already High performance. Sign out and back in to see the taskbar and Explorer ones.",
+      "startedAt": "2026-12-22T23:34:50.4669412Z",
+      "finishedAt": "2026-12-22T23:34:50.7233284Z"
     }
   ]
 }

@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:13:10 PM
+  Started : Tuesday, December 22, 2026 11:29:17 PM
    Source : C:\Tools\Apache24\
      Dest : D:\RekitBundle\portable\portable-apache24\
 
@@ -20,19 +20,19 @@
     Dirs :        18        18         0         0         0         0
    Files :       821       821         0         0         0         0
    Bytes :   34.97 m   34.97 m         0         0         0         0
-   Times :   0:00:03   0:00:00                       0:00:00   0:00:00
+   Times :   0:00:51   0:00:02                       0:00:00   0:00:00
 
 
-   Speed :           172,170,788 Bytes/sec.
-   Speed :             9,851.691 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:13:10 PM
+   Speed :           12,822,509 Bytes/sec.
+   Speed :              733.710 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:29:20 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:13:10 PM
+  Started : Tuesday, December 22, 2026 11:29:20 PM
    Source : C:\Tools\HelloPortable\
      Dest : D:\RekitBundle\portable\portable-helloportable\
 
@@ -50,14 +50,14 @@
    Files :         2         2         0         0         0         0
    Bytes :    64.0 k    64.0 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Tuesday, December 22, 2026 11:13:10 PM
+   Ended : Tuesday, December 22, 2026 11:29:20 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:13:10 PM
+  Started : Tuesday, December 22, 2026 11:29:20 PM
    Source : C:\Tools\nginx-1.31.11\
      Dest : D:\RekitBundle\portable\portable-nginx\
 
@@ -77,16 +77,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           485,668,875 Bytes/sec.
-   Speed :            27,790.195 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:13:10 PM
+   Speed :           114,275,029 Bytes/sec.
+   Speed :             6,538.870 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:29:20 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:13:10 PM
+  Started : Tuesday, December 22, 2026 11:29:20 PM
    Source : C:\Tools\php\
      Dest : D:\RekitBundle\portable\portable-php\
 
@@ -103,19 +103,19 @@
     Dirs :         8         8         0         0         0         0
    Files :        83        83         0         0         0         0
    Bytes :  101.98 m  101.98 m         0         0         0         0
-   Times :   0:00:06   0:00:00                       0:00:00   0:00:00
+   Times :   0:00:11   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           212,173,178 Bytes/sec.
-   Speed :            12,140.646 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:13:10 PM
+   Speed :           154,978,669 Bytes/sec.
+   Speed :             8,867.950 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:29:20 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:13:10 PM
+  Started : Tuesday, December 22, 2026 11:29:20 PM
    Source : C:\Tools\zstd\
      Dest : D:\RekitBundle\portable\portable-zstd\
 
@@ -135,7 +135,7 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           368,686,833 Bytes/sec.
-   Speed :            21,096.430 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:13:10 PM
+   Speed :           56,721,051 Bytes/sec.
+   Speed :            3,245.604 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:29:21 PM
 
