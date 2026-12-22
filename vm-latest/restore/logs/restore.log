@@ -1,0 +1,54 @@
+23:44:40 Registered the sign-in task that resumes Rekit after a restart.
+23:44:40 [Pre-flight] Check admin rights, network and winget
+23:44:49 Updating winget (App Installer).
+23:49:50 winget v1.29.380
+23:49:50   -> Done: Admin, network and winget are ready.
+23:49:50 [Install first] Install Steam
+23:49:58   -> Done: Installed.
+23:49:58 [Install first] Install Bitwarden
+23:50:16   -> Done: Installed.
+23:50:16 [Runtimes] Install Microsoft .Net Native Runtime Package 2.2
+23:50:17   -> Skipped: Already installed.
+23:50:17 [Runtimes] Install Microsoft Visual C++ 2015 UWP Desktop Runtime Package
+23:50:18   -> Skipped: Already installed.
+23:50:18 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime Package
+23:50:20   -> Skipped: Already installed.
+23:50:20 [Apps] Install App Installer
+23:50:21   -> Skipped: Already installed.
+23:50:21 [Apps] Install Copilot
+23:50:23   -> Skipped: Already installed.
+23:50:23 [Apps] Install Everything 1.4.1.1032 (x64)
+23:50:35   -> Done: Installed.
+23:50:35 [Apps] Install Microsoft Edge
+23:50:36   -> Skipped: Already installed.
+23:50:36 [Apps] Install Microsoft Edge WebView2 Runtime
+23:50:36   -> Skipped: Already installed.
+23:50:36 [Apps] Install Microsoft OneDrive
+23:50:37   -> Skipped: Already installed.
+23:50:37 [Apps] Install Microsoft Teams
+23:50:38   -> Skipped: Already installed.
+23:50:38 [Apps] Install Microsoft.UI.Xaml.2.8
+23:50:38   -> Skipped: Already installed.
+23:50:38 [Apps] Install Notepad++ (x64)
+23:50:43   -> Done: Installed.
+23:50:43 [Apps] Install Outlook for Windows
+23:50:44   -> Skipped: Already installed.
+23:50:44 [Apps] Install WindowsAppRuntime.1.3
+23:50:45   -> Skipped: Already installed.
+23:50:45 [Apps] Install WindowsAppRuntime.2
+23:50:46   -> Skipped: Already installed.
+23:50:46 [Portable apps] Put back HelloPortable
+23:50:46   -> Done: Copied to C:\Tools\HelloPortable. Pin or shortcut it yourself if you had one.
+23:50:46 [User folders] Copy back Desktop
+23:50:46   -> Done: Copied to C:\Users\rekit\Desktop.
+23:50:46 [User folders] Copy back Documents
+23:50:46   -> Done: Copied to C:\Users\rekit\Documents.
+23:50:46 [User folders] Copy back Pictures
+23:50:46   -> Done: Copied to C:\Users\rekit\Pictures.
+23:50:46 [User folders] Copy back Videos
+23:50:46   -> Done: Copied to C:\Users\rekit\Videos.
+23:50:46 [User folders] Copy back Music
+23:50:46   -> Done: Copied to C:\Users\rekit\Music.
+23:50:46 [Windows settings] Apply Windows settings
+23:50:46   -> Done: 2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.
+23:52:40 Registered the sign-in task that resumes Rekit after a restart.

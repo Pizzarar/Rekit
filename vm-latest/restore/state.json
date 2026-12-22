@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "manifestCapturedAt": "2026-12-23T07:42:08.6671012Z",
+  "startedAt": "2026-12-23T07:44:27.800078Z",
+  "updatedAt": "2026-12-23T07:52:48.1960319Z",
+  "runs": 2,
+  "deferredRetries": 0,
+  "finished": true,
+  "steps": [
+    {
+      "id": "preflight",
+      "title": "Check admin rights, network and winget",
+      "phase": "Pre-flight",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Admin, network and winget are ready.",
+      "startedAt": "2026-12-23T07:44:40.4676165Z",
+      "finishedAt": "2026-12-23T07:49:50.381207Z"
+    },
+    {
+      "id": "winget:Valve.Steam",
+      "title": "Install Steam",
+      "phase": "Install first",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-23T07:49:50.392374Z",
+      "finishedAt": "2026-12-23T07:49:58.2160346Z"
+    },
+    {
+      "id": "winget:Bitwarden.Bitwarden",
+      "title": "Install Bitwarden",
+      "phase": "Install first",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-23T07:49:58.2175186Z",
+      "finishedAt": "2026-12-23T07:50:16.2706167Z"
+    },
+    {
+      "id": "winget:Microsoft.DotNet.Native.Runtime",
+      "title": "Install Microsoft .Net Native Runtime Package 2.2",
+      "phase": "Runtimes",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:16.2756584Z",
+      "finishedAt": "2026-12-23T07:50:17.4436527Z"
+    },
+    {
+      "id": "winget:Microsoft.VCLibs.Desktop.14",
+      "title": "Install Microsoft Visual C\u002B\u002B 2015 UWP Desktop Runtime Package",
+      "phase": "Runtimes",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:17.4446625Z",
+      "finishedAt": "2026-12-23T07:50:18.5604123Z"
+    },
+    {
+      "id": "winget:Microsoft.VCLibs.14",
+      "title": "Install Microsoft Visual C\u002B\u002B 2015 UWP Runtime Package",
+      "phase": "Runtimes",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:18.5621086Z",
+      "finishedAt": "2026-12-23T07:50:20.1545724Z"
+    },
+    {
+      "id": "winget:Microsoft.AppInstaller",
+      "title": "Install App Installer",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:20.15763Z",
+      "finishedAt": "2026-12-23T07:50:21.6659897Z"
+    },
+    {
+      "id": "winget:Microsoft.365Copilot",
+      "title": "Install Copilot",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:21.6688868Z",
+      "finishedAt": "2026-12-23T07:50:23.9419457Z"
+    },
+    {
+      "id": "winget:voidtools.Everything",
+      "title": "Install Everything 1.4.1.1032 (x64)",
+      "phase": "Apps",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-23T07:50:23.9433543Z",
+      "finishedAt": "2026-12-23T07:50:35.1058824Z"
+    },
+    {
+      "id": "winget:Microsoft.Edge",
+      "title": "Install Microsoft Edge",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:35.1087712Z",
+      "finishedAt": "2026-12-23T07:50:36.0357507Z"
+    },
+    {
+      "id": "winget:Microsoft.EdgeWebView2Runtime",
+      "title": "Install Microsoft Edge WebView2 Runtime",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:36.0382224Z",
+      "finishedAt": "2026-12-23T07:50:36.7506239Z"
+    },
+    {
+      "id": "winget:Microsoft.OneDrive",
+      "title": "Install Microsoft OneDrive",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:36.7521205Z",
+      "finishedAt": "2026-12-23T07:50:37.4687238Z"
+    },
+    {
+      "id": "winget:Microsoft.Teams",
+      "title": "Install Microsoft Teams",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:37.4705909Z",
+      "finishedAt": "2026-12-23T07:50:38.1617912Z"
+    },
+    {
+      "id": "winget:Microsoft.UI.Xaml.2.8",
+      "title": "Install Microsoft.UI.Xaml.2.8",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:38.1630849Z",
+      "finishedAt": "2026-12-23T07:50:38.8289935Z"
+    },
+    {
+      "id": "winget:Notepad\u002B\u002B.Notepad\u002B\u002B",
+      "title": "Install Notepad\u002B\u002B (x64)",
+      "phase": "Apps",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-23T07:50:38.8304295Z",
+      "finishedAt": "2026-12-23T07:50:43.8993799Z"
+    },
+    {
+      "id": "winget:Microsoft.Outlook",
+      "title": "Install Outlook for Windows",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:43.9018536Z",
+      "finishedAt": "2026-12-23T07:50:44.7108302Z"
+    },
+    {
+      "id": "winget:Microsoft.WindowsAppRuntime.1.3",
+      "title": "Install WindowsAppRuntime.1.3",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:44.7124523Z",
+      "finishedAt": "2026-12-23T07:50:45.3898829Z"
+    },
+    {
+      "id": "winget:Microsoft.WindowsAppRuntime.2",
+      "title": "Install WindowsAppRuntime.2",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-23T07:50:45.3908195Z",
+      "finishedAt": "2026-12-23T07:50:46.0734474Z"
+    },
+    {
+      "id": "portable:portable-helloportable",
+      "title": "Put back HelloPortable",
+      "phase": "Portable apps",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\HelloPortable. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-23T07:50:46.0748665Z",
+      "finishedAt": "2026-12-23T07:50:46.1752173Z"
+    },
+    {
+      "id": "userdata:Desktop",
+      "title": "Copy back Desktop",
+      "phase": "User folders",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Desktop.",
+      "startedAt": "2026-12-23T07:50:46.1761172Z",
+      "finishedAt": "2026-12-23T07:50:46.2292195Z"
+    },
+    {
+      "id": "userdata:Documents",
+      "title": "Copy back Documents",
+      "phase": "User folders",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Documents.",
+      "startedAt": "2026-12-23T07:50:46.2301171Z",
+      "finishedAt": "2026-12-23T07:50:46.2937126Z"
+    },
+    {
+      "id": "userdata:Pictures",
+      "title": "Copy back Pictures",
+      "phase": "User folders",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Pictures.",
+      "startedAt": "2026-12-23T07:50:46.294832Z",
+      "finishedAt": "2026-12-23T07:50:46.3426393Z"
+    },
+    {
+      "id": "userdata:Videos",
+      "title": "Copy back Videos",
+      "phase": "User folders",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Videos.",
+      "startedAt": "2026-12-23T07:50:46.3435159Z",
+      "finishedAt": "2026-12-23T07:50:46.391285Z"
+    },
+    {
+      "id": "userdata:Music",
+      "title": "Copy back Music",
+      "phase": "User folders",
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Music.",
+      "startedAt": "2026-12-23T07:50:46.392451Z",
+      "finishedAt": "2026-12-23T07:50:46.4420318Z"
+    },
+    {
+      "id": "settings:windows",
+      "title": "Apply Windows settings",
+      "phase": "Windows settings",
+      "status": "Done",
+      "attempts": 1,
+      "message": "2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.",
+      "startedAt": "2026-12-23T07:50:46.4433547Z",
+      "finishedAt": "2026-12-23T07:50:46.6842918Z"
+    }
+  ]
+}

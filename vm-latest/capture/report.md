@@ -1,6 +1,6 @@
 # Rekit inventory: REKIT-VM
 
-Captured 2026-12-22 23:13 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.6.10121. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-22 23:42 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.29.380. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -13,11 +13,11 @@ Captured 2026-12-22 23:13 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24
 | Tier C: recipe installer | 0 |
 | Tier D: manual | 1 |
 | Tier E: portable folder | 1 |
-| Excluded on review | 40 |
+| Excluded on review | 42 |
 | Matches to confirm | 0 |
 | Game libraries | 0 |
 | Third-party drivers | 0 |
-| Config folders suggested (ticked) | 2 (1) |
+| Config folders suggested (ticked) | 1 (0) |
 
 The spec target is at least 90% automatic. This PC meets it.
 
@@ -29,21 +29,21 @@ The spec target is at least 90% automatic. This PC meets it.
 
 | Name | Version | Publisher | Tier | Source / id | Last opened | Size | Pin | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Microsoft .Net Native Runtime Pac | 2.2.28604.0 |  | A | `Microsoft.DotNet.Native.Runtime` | unknown | ? |  | runtime, installed first |
-| 7-Zip 26.06 (x64) | 26.06 | Igor Pavlov | A | `7zip.7zip` | unknown | 5.6 MB |  |  |
-| App Installer | 1.21.10120.0 |  | A | `Microsoft.AppInstaller` | unknown | ? |  |  |
+| Microsoft .Net Native Runtime Package 2.2 | 2.2.28604.0 |  | A | `Microsoft.DotNet.Native.Runtime` | unknown | ? |  | runtime, installed first |
+| Microsoft Visual C++ 2015 UWP Desktop Runtime Package | 14.0.33728.0 |  | A | `Microsoft.VCLibs.Desktop.14` | unknown | ? |  | runtime, installed first |
+| Microsoft Visual C++ 2015 UWP Runtime Package | 14.0.33519.0 |  | A | `Microsoft.VCLibs.14` | unknown | ? |  | runtime, installed first |
+| App Installer | 1.29.380.0 |  | A | `Microsoft.AppInstaller` | unknown | ? |  |  |
+| Copilot | 159.0.4402.72 | Microsoft Corporation | A | `Microsoft.365Copilot` | unknown | 2.2 GB |  |  |
 | Everything 1.4.1.1032 (x64) | 1.4.1.1032 | voidtools | A | `voidtools.Everything` | unknown | 3.2 MB |  |  |
-| Microsoft 365 (Office) | 18.2308.1034.0 |  | A | `Microsoft.365Copilot` | unknown | ? |  |  |
 | Microsoft Edge | 122.0.2365.106 | Microsoft Corporation | A | `Microsoft.Edge` | 2026-12-22 | ? |  |  |
 | Microsoft Edge WebView2 Runtime | 122.0.2365.106 |  | A | `Microsoft.EdgeWebView2Runtime` | unknown | ? |  |  |
-| Microsoft OneDrive | 23.081.0416.0001 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-22 | 275.2 MB |  |  |
+| Microsoft OneDrive | 26.218.1108.0006 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-22 | 601.2 MB |  |  |
 | Microsoft Teams | 26334.1703.5459.7547 |  | A | `Microsoft.Teams` | unknown | ? |  |  |
-| Microsoft Visual C++ 2015 UWP Des | 14.0.30704.0 |  | A | `Microsoft.VCLibs.Desktop.14` | unknown | ? |  |  |
-| Microsoft Visual C++ 2015 UWP Run | 14.0.30704.0 |  | A | `Microsoft.VCLibs.14` | unknown | ? |  |  |
-| Microsoft.UI.Xaml.2.8 | 8.2310.30001.0 |  | A | `Microsoft.UI.Xaml.2.8` | unknown | ? |  |  |
-| Notepad++ (64-bit x64) | 8.9.9.1 | Notepad++ Team | A | `Notepad++.Notepad++` | unknown | 19.6 MB |  |  |
-| Outlook for Windows | 1.0.0.0 |  | A | `Microsoft.Outlook` | unknown | ? |  |  |
-| WindowsAppRuntime.1.3 | 3000.934.1904.0 |  | A | `Microsoft.WindowsAppRuntime.1.3` | unknown | ? |  |  |
+| Microsoft.UI.Xaml.2.8 | 8.2501.31001.0 |  | A | `Microsoft.UI.Xaml.2.8` | unknown | ? |  |  |
+| Notepad++ (x64) | 8.9.9.1 | Notepad++ team (MSI installer) | A | `Notepad++.Notepad++` | unknown | 27.1 MB |  |  |
+| Outlook for Windows | 1.2026.1201.200 |  | A | `Microsoft.Outlook` | unknown | ? |  |  |
+| WindowsAppRuntime.1.3 | 1.3.3 |  | A | `Microsoft.WindowsAppRuntime.1.3` | unknown | ? |  |  |
+| WindowsAppRuntime.2 | 2.7.2.0 |  | A | `Microsoft.WindowsAppRuntime.2` | unknown | ? |  |  |
 | Clipchamp | 3.0.10220.0 | 33F0F141-36F3-4EC2-A77D-51B53D0BA0E4 | D |  | unknown | ? |  |  |
 | HelloPortable |  |  | E | `C:\Tools\HelloPortable` | unknown | 64 KB |  |  |
 
@@ -56,7 +56,6 @@ The spec target is at least 90% automatic. This PC meets it.
 - Bing Search (D)
 - Bing Weather (D)
 - Client Web Experience (D)
-- Copilot (D)
 - Cross Device (D)
 - Gaming App (D)
 - Get Help (D)
@@ -70,10 +69,13 @@ The spec target is at least 90% automatic. This PC meets it.
 - Raw Image Extension (D)
 - Screen Sketch (D)
 - Store Purchase App (D)
+- Sysinternals Suite (B)
 - Todos (D)
 - VP9Video Extensions (D)
 - Web Media Extensions (D)
 - Webp Image Extension (D)
+- Win App Runtime Main 1 8 (A)
+- Win App Runtime Singleton (D)
 - Windows Alarms (D)
 - Windows Calculator (D)
 - Windows Camera (D)
@@ -100,7 +102,6 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 
 | Include | App | Path | Size | Changed | Why |
 | --- | --- | --- | --- | --- | --- |
-| yes | Notepad++ (64-bit x64) | `%APPDATA%\Notepad++` | 27.4 KB | 2026-10-16 | Folder name matches the installed app |
 |  |  | `%USERPROFILE%\.ssh` | 16 B | 2026-12-22 | No installed app matched this name |
 
 ## User folders
@@ -124,7 +125,7 @@ _None._
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 81.7 GB | 99.1 GB |
+| C: (OS) | Fixed | NTFS | Windows | 78.8 GB | 99.1 GB |
 | D: | Fixed | NTFS | REKITBUNDLE | 39.8 GB | 40 GB |
 
 ## Scan notes

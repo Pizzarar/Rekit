@@ -4,14 +4,14 @@
   Reading registry uninstall keys
   Found 6 programs in the registry
   Running winget export and list
-  winget v1.6.10121: 16 packages exported, 63 rows listed
+  winget v1.29.380: 18 packages exported, 76 rows listed
   Reading Store apps
   Finding game libraries
   Matching apps to winget
   Reading portable folders
   Matching recipes
   Checking when each app was last opened
-  Last opened known for 7 of 57 apps; 0 not opened in 90 days left out
+  Last opened known for 8 of 59 apps; 0 not opened in 90 days left out
   Listing third-party drivers
   Sizing user folders
   Looking for config folders to carry over
@@ -20,10 +20,10 @@
   Scan finished
 
 Apps to reinstall: 17  (A winget 15, B Store 0, C recipe 0, D manual 1, E portable 1)
-Excluded: 40   To confirm: 0
-Game libraries: 0   Config folders ticked: 1 of 2
+Excluded: 42   To confirm: 0
+Game libraries: 0   Config folders ticked: 0 of 1
 User folders to copy: Desktop 282 B, Documents 421 B, Pictures 504 B, Videos 504 B, Music 504 B
-Last opened known for 7 of 57 apps; left out as unused: none
+Last opened known for 8 of 59 apps; left out as unused: none
 
 Wrote D:\RekitBundle\manifest.json
 Wrote D:\RekitBundle\report.html
@@ -44,7 +44,7 @@ Building the bundle. This copies files into it and changes nothing else on this 
   List what isn't in the bundle
   Write the checklist
   Record file hashes for Verify
-Bundle built: 0 installers, 1 portable apps, 1 app configs, 5 user folders, 0 driver files, NVIDIA settings 0.
+Bundle built: 0 installers, 1 portable apps, 0 app configs, 5 user folders, 0 driver files, NVIDIA settings 0.
 warning: [Drivers] Driver export didn't finish (pnputil exit code 0). Download your network driver to the bundle by hand as a fallback.
 Read before you wipe: D:\RekitBundle\checklist.html
 Not in the bundle: 6 item(s) on the Windows drive. The checklist lists them.

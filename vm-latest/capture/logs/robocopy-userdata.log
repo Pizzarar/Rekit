@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:14:21 PM
+  Started : Tuesday, December 22, 2026 11:42:45 PM
    Source : C:\Users\rekit\Desktop\
      Dest : D:\RekitBundle\userdata\Desktop\
 
@@ -23,16 +23,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :             141,000 Bytes/sec.
-   Speed :               8.068 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:14:21 PM
+   Speed :             282,000 Bytes/sec.
+   Speed :              16.136 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:42:45 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:14:21 PM
+  Started : Tuesday, December 22, 2026 11:42:45 PM
    Source : C:\Users\rekit\Documents\
      Dest : D:\RekitBundle\userdata\Documents\
 
@@ -52,68 +52,18 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :             421,000 Bytes/sec.
-   Speed :              24.090 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:14:21 PM
+   Speed :             210,500 Bytes/sec.
+   Speed :              12.045 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:42:45 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Tuesday, December 22, 2026 11:14:21 PM
+  Started : Tuesday, December 22, 2026 11:42:45 PM
    Source : C:\Users\rekit\Pictures\
      Dest : D:\RekitBundle\userdata\Pictures\
-
-    Files : *.*
-	    
-  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XJ /MT:16 /R:1 /W:1 
-
-------------------------------------------------------------------------------
-
-
-------------------------------------------------------------------------------
-
-               Total    Copied   Skipped  Mismatch    FAILED    Extras
-    Dirs :         1         1         0         0         0         0
-   Files :         1         1         0         0         0         0
-   Bytes :       504       504         0         0         0         0
-   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Tuesday, December 22, 2026 11:14:21 PM
-
-
--------------------------------------------------------------------------------
-   ROBOCOPY     ::     Robust File Copy for Windows                              
--------------------------------------------------------------------------------
-
-  Started : Tuesday, December 22, 2026 11:14:21 PM
-   Source : C:\Users\rekit\Videos\
-     Dest : D:\RekitBundle\userdata\Videos\
-
-    Files : *.*
-	    
-  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XJ /MT:16 /R:1 /W:1 
-
-------------------------------------------------------------------------------
-
-
-------------------------------------------------------------------------------
-
-               Total    Copied   Skipped  Mismatch    FAILED    Extras
-    Dirs :         1         1         0         0         0         0
-   Files :         1         1         0         0         0         0
-   Bytes :       504       504         0         0         0         0
-   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Tuesday, December 22, 2026 11:14:21 PM
-
-
--------------------------------------------------------------------------------
-   ROBOCOPY     ::     Robust File Copy for Windows                              
--------------------------------------------------------------------------------
-
-  Started : Tuesday, December 22, 2026 11:14:21 PM
-   Source : C:\Users\rekit\Music\
-     Dest : D:\RekitBundle\userdata\Music\
 
     Files : *.*
 	    
@@ -133,5 +83,59 @@
 
    Speed :             504,000 Bytes/sec.
    Speed :              28.839 MegaBytes/min.
-   Ended : Tuesday, December 22, 2026 11:14:21 PM
+   Ended : Tuesday, December 22, 2026 11:42:45 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 22, 2026 11:42:45 PM
+   Source : C:\Users\rekit\Videos\
+     Dest : D:\RekitBundle\userdata\Videos\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         1         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :       504       504         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Tuesday, December 22, 2026 11:42:45 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Tuesday, December 22, 2026 11:42:46 PM
+   Source : C:\Users\rekit\Music\
+     Dest : D:\RekitBundle\userdata\Music\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DAT /COPY:DAT /NP /XJ /MT:16 /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         1         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :       504       504         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             252,000 Bytes/sec.
+   Speed :              14.420 MegaBytes/min.
+   Ended : Tuesday, December 22, 2026 11:42:46 PM
 
