@@ -80,6 +80,13 @@ public static class ChecklistBuilder
             doc.Checklist(manual.Select(a => a.Name + (a.Link is null ? "" : " " + a.Link)));
         }
 
+        var assumed = m.Excluded.Where(e => e.Reason == Rekit.Inventory.Scanners.StoreScanner.InboxNote).Select(e => e.Name).ToList();
+        if (assumed.Count > 0)
+        {
+            doc.H3("Store apps Rekit won't reinstall");
+            doc.P($"Rekit takes these to be part of Windows or a driver. If you installed one yourself, get it from the Microsoft Store afterwards: {string.Join(", ", assumed)}.");
+        }
+
         doc.H2("Installing Windows");
         var install = new List<string>
         {

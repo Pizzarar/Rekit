@@ -89,6 +89,31 @@ public class PilotSafetyTests
     }
 }
 
+public class StoreAppTests
+{
+    private static AppEntry Store(string name, string? id = null)
+    {
+        var a = StoreScanner.ToApp(new AppxPackage(name, name + "_8wekyb3d8bbwe", "1.0", "CN=Microsoft Corporation", null, false));
+        if (id is not null) { a.WingetId = id; a.WingetSource = "msstore"; a.Match = MatchConfidence.Exact; }
+        return a;
+    }
+
+    [Fact]
+    public void Microsoft_store_apps_winget_can_reinstall_are_kept_and_the_rest_are_named()
+    {
+        var suite = Store("Microsoft.SysinternalsSuite", "9P7KNL5RWT25");
+        var paint = Store("Microsoft.Paint");
+        Assert.False(suite.Include);
+        StoreScanner.KeepMatched([suite, paint]);
+        Assert.True(suite.Include);
+        Assert.False(paint.Include);
+
+        var t = new TestRestore();
+        t.Manifest.Excluded.Add(new ManifestExcluded { Name = "Paint", Reason = paint.ExcludedReason });
+        Assert.Contains("yourself, get it from the Microsoft Store afterwards: Paint", ChecklistBuilder.Build(t.Manifest, t.Layout).ToMarkdown());
+    }
+}
+
 public class NotCopiedTests
 {
     private static async Task<TestRestore> Run(Action<TestRestore> setup)

@@ -2,7 +2,7 @@ name: win11-vm
 
 # The full pilot, in a VM: install Windows 11 (Microsoft's 90-day evaluation ISO), capture it, then restore the
 # bundle into a second, fresh Windows 11 through the restore window, with the restart and resume at sign-in.
-# About 1-2 hours, so it only runs by hand or when its own files change. Results: vm-latest/ on ci-results.
+# About 45 minutes; runs when the app or this test changes, or by hand. Results: vm-latest/ on ci-results.
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
         required: false
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/win11-vm.yml', 'tools/ci/win11/**']
+    paths: ['src/**', '.github/workflows/win11-vm.yml', 'tools/ci/win11/**']
 
 permissions:
   contents: write
