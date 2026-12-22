@@ -53,7 +53,7 @@ capture|restore)
   cp vars-base.fd vars.fd; rm -f os.qcow2; qemu-img create -q -f qcow2 -b base.qcow2 -F qcow2 os.qcow2
   ok=0; vm "$1" os.qcow2 80 -drive if=none,id=b,file=bundle.raw,format=raw,cache=unsafe -device ide-hd,drive=b,bus=ide.3 || ok=1
   collect "$1"; cat "$OUT/$1/phase.log" || true
-  if [ "$1" = capture ]; then tr -d '\r' < "$OUT/capture/phase.log" | grep -qa 'verify exit 0' || { cat "$OUT"/capture/{capture,verify}.txt; exit 1; }
+  if [ "$1" = capture ]; then tr -d '\r\0' < "$OUT/capture/phase.log" | grep -qa 'verify exit 0' || { cat "$OUT"/capture/{capture,verify}.txt; exit 1; }
   else cat "$OUT/restore/vm-checks.md"; [ -f "$OUT/restore/ok.txt" ] || exit 1; fi
   exit $ok ;;
 esac

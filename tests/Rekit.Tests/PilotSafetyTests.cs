@@ -65,6 +65,16 @@ public class PilotSafetyTests
         Assert.False(t.Platform.ResumeRegistered);
     }
 
+    [Fact]
+    public async Task Preflight_updates_winget_before_any_store_app()
+    {
+        var t = new TestRestore().NoPriority();
+        t.App("9P7KNL5RWT25", "Sysinternals Suite", source: "msstore");
+        await t.Engine().RunAsync(new RestoreRunOptions());
+        var calls = t.Proc.Calls.Where(c => c.File == "winget").Select(c => c.Args[0]).ToList();
+        Assert.InRange(calls.IndexOf("upgrade"), 0, calls.IndexOf("install"));
+    }
+
     [Theory]
     [InlineData("dev-box.vhdx")]
     [InlineData("server.vmdk")]

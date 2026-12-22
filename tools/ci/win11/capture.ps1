@@ -12,6 +12,10 @@ if ($LASTEXITCODE -ne 0) {
   Install-Module Microsoft.WinGet.Client -Force -Scope AllUsers; Repair-WinGetPackageManager -Latest -Force
   "winget repaired: $(winget --version 2>&1)"
 }
+# The winget a fresh Windows 11 ships with can't use the Store source (0x8A15005E); a PC in use has a newer one.
+winget upgrade --id Microsoft.AppInstaller -e --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-Null
+for ($i = 0; $i -lt 24; $i++) { Start-Sleep 5; $v = winget --version 2>$null; if ($LASTEXITCODE -eq 0 -and $v) { break } }
+"winget after update: $v"
 foreach ($x in '7zip.7zip', 'Notepad++.Notepad++', 'voidtools.Everything') {
   winget install --id $x -e --silent --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-Null
   "seed $x exit 0x{0:X8}" -f $LASTEXITCODE
