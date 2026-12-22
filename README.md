@@ -131,7 +131,7 @@ needs it (untick **Restart by itself when needed** to do it yourself) and carrie
 
 **Command line:** use `Rekit.com`, which sits next to `Rekit.exe`. `Rekit.exe` is a window app, so a
 terminal doesn't wait for it or show its output; `Rekit.com` runs it, prints its output and returns its exit
-code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps).
+code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps, or the build left something out).
 
 ```
 .\Rekit.com --build --out D:\RekitBundle --firefox   scan and build the bundle without the review step
@@ -176,9 +176,9 @@ RekitBundle\
 Paths in the manifest use tokens (`%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%DOCUMENTS%`,
 `%SAVEDGAMES%`, ...) so they still work if your user name or profile path changes.
 
-## Not yet checked on real Windows
+## Not yet checked on a real PC
 
-Everything is covered by unit tests with fakes on Linux (177 tests). These parts haven't run against a real
+These are covered by unit tests with fakes, and some by the Windows runs in the table above, but not on a real
 PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 
 - winget output parsing on a real machine (other languages, truncated names)

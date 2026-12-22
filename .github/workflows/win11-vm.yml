@@ -1,0 +1,64 @@
+name: win11-vm
+
+# The full pilot, in a VM: install Windows 11 (Microsoft's 90-day evaluation ISO), capture it, then restore the
+# bundle into a second, fresh Windows 11 through the restore window, with the restart and resume at sign-in.
+# About 1-2 hours, so it only runs by hand or when its own files change. Results: vm-latest/ on ci-results.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/win11-vm.yml', 'tools/ci/win11/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: win11-vm-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      APP: ${{ github.workspace }}/publish
+      OUT: ${{ github.workspace }}/out
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build Rekit
+        run: dotnet publish src/Rekit.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+      - name: QEMU, KVM and disk space
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm; ls -l /dev/kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf genisoimage ntfs-3g gdisk socat netpbm >/dev/null
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h / /mnt
+          w=/mnt/vm; if [ "$(df --output=avail / | tail -1)" -gt "$(df --output=avail /mnt | tail -1)" ]; then w=/vm; fi
+          sudo mkdir -p $w && sudo chown "$USER" $w && echo "WORK=$w" >> "$GITHUB_ENV"
+      - name: Download the Windows 11 evaluation ISO from Microsoft
+        run: tools/ci/win11/run.sh iso
+      - name: Install Windows 11
+        run: tools/ci/win11/run.sh base
+      - name: Capture it
+        run: tools/ci/win11/run.sh capture
+      - name: Restore into a fresh Windows 11
+        run: tools/ci/win11/run.sh restore
+      - name: Push results to the ci-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p out; find out -type f -size +5M -delete
+          echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}  sha: ${GITHUB_SHA}  result: ${{ job.status }}" > out/RUN.md
+          git config --global user.name rekit-ci; git config --global user.email rekit-ci@users.noreply.github.com
+          for i in 1 2 3; do
+            rm -rf res; git clone -q --depth 1 --branch ci-results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res
+            rm -rf res/vm-latest; cp -r out res/vm-latest
+            git -C res add -A; git -C res commit -qm "VM results ${GITHUB_RUN_ID} (${GITHUB_SHA::7})"; git -C res push -q origin ci-results && exit 0; sleep 10
+          done; exit 1

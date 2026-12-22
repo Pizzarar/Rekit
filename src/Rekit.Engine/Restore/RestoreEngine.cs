@@ -152,6 +152,7 @@ public sealed class RestoreEngine
         }
 
         var reboot = false;
+        var changed = false; // a step did something this run
         foreach (var step in _steps)
         {
             ct.ThrowIfCancellationRequested();
@@ -195,12 +196,15 @@ public sealed class RestoreEngine
             st.Link = outcome.Link;
             st.FinishedAt = DateTime.UtcNow;
             reboot |= outcome.RebootRequired;
+            changed |= outcome.Status == StepStatus.Done;
             _ctx.Log($"  -> {outcome.Status}: {outcome.Message}");
             Save();
             StepChanged?.Invoke(st);
         }
 
-        reboot |= _ctx.Platform.IsRebootPending();
+        // Windows' own "reboot pending" flag only counts when this run changed something. Some PCs always have it set
+        // (an updater queues a file rename at every start), and with automatic restarts that would loop forever.
+        reboot |= changed && _ctx.Platform.IsRebootPending();
         var deferred = State.Steps.Count(s => s.Status == StepStatus.Deferred);
         var keepTask = reboot || (deferred > 0 && State.DeferredRetries < opt.MaxDeferredRetries);
         if (resumeRegistered && !keepTask)

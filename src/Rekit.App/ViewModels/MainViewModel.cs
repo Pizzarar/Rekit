@@ -341,7 +341,8 @@ public sealed partial class MainViewModel : ObservableObject
             var progress = new Progress<string>(s => Status = "Building the bundle: " + s + "…");
             await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, Rekit.Engine.Bundle.BundleBuilder.DefaultParts(), progress));
             var problems = ctx.Info.Problems.Count;
-            Status = $"Bundle saved to {dir}." + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
+            var incomplete = ctx.Info.Problems.Any(p => p.Severity == "error");
+            Status = (incomplete ? $"INCOMPLETE bundle in {dir}: don't wipe yet." : $"Bundle saved to {dir}.") + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
             AppServices.Open(File.Exists(ctx.Bundle.ChecklistHtml) ? ctx.Bundle.ChecklistHtml : files.ReportHtml);
         }
         catch (Exception ex)

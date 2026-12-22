@@ -140,6 +140,8 @@ public sealed class BundleInfo
     public string? NvidiaDriverVersion { get; set; }
     public int NvidiaSettingCount { get; set; }
     public OsDiskInfo? OsDisk { get; set; }
+    /// <summary>What's on the OS drive but not in the bundle, one line each, for the checklist.</summary>
+    public List<string> NotCopied { get; set; } = new();
     public bool AutounattendWritten { get; set; }
     /// <summary>The password-encrypted Firefox profile backup, when one was made.</summary>
     public BundledFirefox? Firefox { get; set; }
@@ -209,6 +211,8 @@ public sealed class BundledUserFolder
 
 public sealed class OsDiskInfo
 {
+    /// <summary>Other drive letters on the same physical disk ("D:"). Deleting all of that disk's partitions would erase them.</summary>
+    public List<string> OtherDrives { get; set; } = new();
     public int? Number { get; set; }
     public string? Model { get; set; }
     public long? SizeBytes { get; set; }

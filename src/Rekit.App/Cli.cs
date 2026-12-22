@@ -80,7 +80,8 @@ Build options:
 Install first: priority.json in the bundle lists apps installed straight after the pre-flight check, in order
 (Steam and Bitwarden unless you edit it).
 
-Exit codes: 0 fine, 1 failed, 2 bad arguments or nothing to do, 3 restore finished with failed steps.
+Exit codes: 0 fine, 1 failed, 2 bad arguments or nothing to do, 3 finished with failed steps (restore) or an
+incomplete bundle (build).
 
 Capture only reads the PC and writes into the bundle folder. Restore logs every registry change with its
 earlier value (restore\changes.json) and backs up any file it replaces as <name>.rekit-bak.
@@ -231,7 +232,7 @@ earlier value (restore\changes.json) and backs up any file it replaces as <name>
                 Console.WriteLine("Building the bundle. This copies files into it and changes nothing else on this PC.");
                 var open = Rekit.Engine.Bundle.BundleBuilder.OpenApps(new Rekit.Engine.Windows.WindowsPlatform(new Rekit.Inventory.Windows.ProcessRunner()));
                 if (open.Count > 0) Console.WriteLine($"Warning: {string.Join(", ", open)} open. Close them first for a complete copy (open apps lock some files).");
-                await RestoreCli.BuildBundleAsync(outDir, bopt);
+                return await RestoreCli.BuildBundleAsync(outDir, bopt);
             }
             return 0;
         }

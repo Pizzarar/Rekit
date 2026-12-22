@@ -19,7 +19,24 @@ public sealed class OsDiskPart : IBundlePart
         var r = await ctx.Proc.RunAsync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", cmd], TimeSpan.FromMinutes(1), ct);
         if (!r.Started || r.ExitCode != 0 || string.IsNullOrWhiteSpace(r.StdOut)) { ctx.Log("Couldn't read the Windows disk details."); return; }
         ctx.Info.OsDisk = Parse(r.StdOut);
+        if (ctx.Info.OsDisk is null) return;
+
+        // A drive letter isn't a disk: D: can be a partition next to C:, and "wipe that disk" would erase it too.
+        var parts = $"(Get-Partition -DiskNumber (Get-Partition -DriveLetter {letter}).DiskNumber | ForEach-Object {{ [string]$_.DriveLetter }}) -join ','";
+        var p = await ctx.Proc.RunAsync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", parts], TimeSpan.FromMinutes(1), ct);
+        if (!p.Started || p.ExitCode != 0)
+        {
+            ctx.Problem("Windows disk", "Couldn't check which other drives share the Windows disk. Before you delete partitions in setup, check in Disk Management that the bundle drive is on a different disk.");
+            return;
+        }
+        ctx.Info.OsDisk.OtherDrives = OtherLetters(p.StdOut, letter);
+        if (ctx.Info.OsDisk.OtherDrives.FirstOrDefault(d => PathUtil.IsOnDrive(ctx.Bundle.Root, d)) is { } same)
+            ctx.Problem("Windows disk", $"The bundle drive ({same}) is a partition on the same physical disk as Windows. Deleting all partitions or cleaning the disk in setup erases the bundle. Copy the bundle to another disk, or delete only the {ctx.Sys.OsDrive} partition.");
     }
+
+    public static List<string> OtherLetters(string csv, string osLetter) =>
+        csv.Split(',').Select(s => s.Trim()).Where(s => s.Length == 1 && char.IsAsciiLetter(s[0]) && !s.Equals(osLetter, StringComparison.OrdinalIgnoreCase))
+            .Select(s => s.ToUpperInvariant() + ":").Distinct().ToList();
 
     public static OsDiskInfo? Parse(string json)
     {

@@ -33,6 +33,7 @@ param(
     [string[]]$CaptureArgs = @('--no-userdata'),
     [switch]$ReuseBundle,
     [switch]$NoPush,
+    [switch]$PushPublic,
     [switch]$RebuildBase
 )
 
@@ -76,6 +77,13 @@ if (-not $NoPush) {
         Need ($LASTEXITCODE -eq 0) 'GitHub sign-in failed; run again, or pass -NoPush.'
     }
     gh auth setup-git | Out-Null
+    # The results describe this PC: every installed app, folder paths, the Windows disk's serial number.
+    $slug = $Repo -replace '^https://github\.com/', '' -replace '\.git$', ''
+    $vis = gh api "repos/$slug" --jq .visibility 2>$null
+    if ($vis -ne 'private' -and -not $PushPublic) {
+        Write-Warning "$slug isn't private, so results stay on this PC. Pass -PushPublic to publish them anyway."
+        $NoPush = $true
+    }
 }
 
 if (-not $Iso) {
@@ -143,7 +151,7 @@ if ($ReuseBundle -and (Test-Path $bundleVhd)) {
     & $rekit --build --out $bundle @CaptureArgs 2>&1 | Tee-Object (Join-Path $results 'capture.txt')
     $code = $LASTEXITCODE
     "capture exit $code in $([math]::Round($sw.Elapsed.TotalMinutes, 1)) min" | Tee-Object (Join-Path $results 'capture-time.txt')
-    Need ($code -eq 0) "Capture failed (exit $code); see capture.txt."
+    Need ($code -in 0, 3) "Capture failed (exit $code); see capture.txt."   # 3 = built, but something couldn't be copied
     & $rekit --verify --bundle $bundle 2>&1 | Tee-Object (Join-Path $results 'verify.txt')
 }
 $bundle = Join-Path $root 'RekitBundle'
@@ -222,7 +230,7 @@ while ($true) {
     try { $state = Get-Content (Join-Path $b 'state.json') -Raw -ErrorAction Stop | ConvertFrom-Json } catch {}
     $running = @(Get-Process Rekit -ErrorAction SilentlyContinue).Count -gt 0
     $mins = ((Get-Date) - $start).TotalMinutes
-    if ($state -and $state.finished -and -not $running) { break }
+    if ($state -and $state.finished) { break }   # the restore window stays open when it's done
     if (-not $running -and -not $fallback -and $mins -gt 20 -and -not ($state -and ($state.steps | Where-Object { $_.status -eq 'Running' }))) {
         # Rekit isn't running and hasn't finished: note it, then run the command-line restore once.
         "fallback CLI restore at $(Get-Date -Format o) (window not running, state finished=$($state.finished))" | Add-Content $times

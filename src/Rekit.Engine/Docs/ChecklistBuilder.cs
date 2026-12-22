@@ -63,6 +63,13 @@ public static class ChecklistBuilder
             before.Add("Drivers weren't exported. If your network adapter needs a driver Windows doesn't include, download it to the bundle drive now.");
         doc.Checklist(before);
 
+        if (info.NotCopied.Count > 0)
+        {
+            doc.H3("On the Windows drive but NOT in the bundle");
+            doc.P("The wipe erases these. Copy anything you want to keep to another drive, or tick it in Rekit and build again.");
+            doc.Checklist(info.NotCopied);
+        }
+
         var manual = m.Apps.Where(a => a.Source == "manual").ToList();
         if (manual.Count > 0)
         {
@@ -81,7 +88,9 @@ public static class ChecklistBuilder
         if (info.AutounattendWritten)
             install.Add("Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.");
         if (info.OsDisk is { } d)
-            install.Add($"Wipe only the Windows disk: disk {d.Number?.ToString() ?? "?"}, {d.Model ?? "unknown model"}, {(d.SizeBytes is { } s ? Format.Bytes(s) : "unknown size")}{(d.Bus is null ? "" : ", " + d.Bus)}{(string.IsNullOrWhiteSpace(d.Serial) ? "" : ", serial " + d.Serial.Trim())}. In setup's disk list, delete only that disk's partitions.");
+            install.Add($"Wipe only the Windows disk: disk {d.Number?.ToString() ?? "?"}, {d.Model ?? "unknown model"}, {(d.SizeBytes is { } s ? Format.Bytes(s) : "unknown size")}{(d.Bus is null ? "" : ", " + d.Bus)}{(string.IsNullOrWhiteSpace(d.Serial) ? "" : ", serial " + d.Serial.Trim())}. " + (d.OtherDrives.Count == 0
+                ? "In setup's disk list, delete only that disk's partitions."
+                : $"{string.Join(", ", d.OtherDrives)} {(d.OtherDrives.Count == 1 ? "is" : "are")} on this same disk: do NOT delete every partition. In setup's disk list, delete only the Windows partition ({m.Machine.OsDrive}, match it by size) and keep the rest."));
         install.Add("Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.");
         install.Add("Use a network cable so winget can download apps straight away.");
         doc.Checklist(install);

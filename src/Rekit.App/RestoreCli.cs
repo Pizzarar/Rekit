@@ -29,7 +29,8 @@ public static partial class RestoreCli
             ? Path.GetDirectoryName(e)!
             : throw new ArgumentException("Pass --bundle <dir>."));
 
-    public static async Task BuildBundleAsync(string outDir, BundleOptions opt)
+    /// <summary>0 when everything was copied, 3 when the bundle is missing something (the checklist lists what).</summary>
+    public static async Task<int> BuildBundleAsync(string outDir, BundleOptions opt)
     {
         var log = AppServices.FileLog(Path.Combine(outDir, "logs", $"build-{DateTime.Now:yyyyMMdd-HHmmss}.log"));
         var ctx = AppServices.BundleContext(outDir, opt, log);
@@ -38,6 +39,11 @@ public static partial class RestoreCli
         Console.WriteLine($"Bundle built: {info.Installers.Count} installers, {info.Portable.Count} portable apps, {info.Configs.Count(c => c.Skipped is null)} app configs, {info.UserData.Count} user folders, {info.DriverInfCount} driver files, NVIDIA settings {info.NvidiaSettingCount}.");
         foreach (var p in info.Problems) Console.WriteLine($"{p.Severity}: [{p.Area}] {p.Message}");
         if (File.Exists(ctx.Bundle.ChecklistHtml)) Console.WriteLine("Read before you wipe: " + ctx.Bundle.ChecklistHtml);
+        if (info.NotCopied.Count > 0) Console.WriteLine($"Not in the bundle: {info.NotCopied.Count} item(s) on the Windows drive. The checklist lists them.");
+        var errors = info.Problems.Count(p => p.Severity == "error");
+        if (errors == 0) return 0;
+        Console.WriteLine($"INCOMPLETE: {errors} error(s) above. Don't wipe this PC until they're fixed and the build ends without errors.");
+        return 3;
     }
 
     public static async Task<int> RestoreAsync(string[] args)

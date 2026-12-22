@@ -12,7 +12,7 @@ writes both into `publish\`).
 
 Use `.\Rekit.com` for every command below. `Rekit.exe` is the window app: a terminal doesn't wait for it and
 shows none of its output. `Rekit.com` runs it, prints everything and returns the real exit code
-(0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps).
+(0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps, or the bundle is incomplete).
 
 ## 2. Capture (bigpp, before the wipe)
 
@@ -33,14 +33,16 @@ shows none of its output. `Rekit.com` runs it, prints everything and returns the
    .\Rekit.com --verify --bundle D:\RekitBundle
    ```
 
-   It must end with every file matching. If it doesn't, rebuild.
-4. Open `D:\RekitBundle\checklist.html` and read "Before you wipe" and the warnings at the top.
+   It must say "Bundle OK". It also fails when the build couldn't copy something; fix that and rebuild.
+4. Open `D:\RekitBundle\checklist.html` and read "Before you wipe", the warnings at the top and
+   "On the Windows drive but NOT in the bundle" (Downloads, C:\ folders, SSH keys, game saves, WSL).
 5. Optional: edit `D:\RekitBundle\priority.json` to change what installs first (Steam, then Bitwarden).
 
 If Firefox was open during the build, close it and run `.\Rekit.com --firefox-backup --bundle D:\RekitBundle`.
 
 ## 3. Before you wipe
 
+- [ ] The checklist has no "Fix these first" item you haven't dealt with.
 - [ ] The bundle is on a drive you are **not** formatting (`D:\RekitBundle`), and `--verify` passed.
 - [ ] The VM test passed.
 - [ ] Bitwarden master password: you know it without looking it up. Everything else comes back through it.
@@ -58,7 +60,8 @@ If Firefox was open during the build, close it and run `.\Rekit.com --firefox-ba
 ## 4. Reinstall Windows
 
 1. Boot the USB, pick **Custom install**, and delete/format only the partitions on the Windows disk. The
-   checklist names that disk; the bundle drive must not be touched.
+   checklist names that disk and says if another drive letter (your bundle's, say) is a partition on it: then
+   delete only the C: partition.
 2. Finish setup and sign in. Connect the network cable (Rekit doesn't bring Wi-Fi passwords).
 3. `autounattend.xml` in the bundle is optional and untested on real setup. Skip it tonight.
 
