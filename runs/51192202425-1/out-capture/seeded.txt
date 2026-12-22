@@ -1,0 +1,3 @@
+seeded
+UserAssist record for C:\Users\runneradmin\AppData\Local\Programs\WinMerge\WinMergeU.exe as {F1B32785-6FBA-4FCF-9D55-7B8E7F157091}\Programs\WinMerge\WinMergeU.exe
+cleanup seeded

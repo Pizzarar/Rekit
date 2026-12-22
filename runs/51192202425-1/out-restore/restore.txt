@@ -1,0 +1,49 @@
+23:14:04 Registered the sign-in task that resumes Rekit after a restart.
+23:14:04 [Pre-flight] Check admin rights, network and winget
+23:14:07   -> Done: Admin, network and winget are ready.
+23:14:07 [Install first] Install Steam
+23:14:12   -> Done: Installed.
+23:14:12 [Install first] Install Bitwarden
+23:14:27   -> Done: Installed.
+23:14:27 [Runtimes] Install Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660
+23:14:29   -> Skipped: Already installed.
+23:14:29 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime P
+23:14:30   -> Skipped: Already installed.
+23:14:30 [Runtimes] Install Microsoft Visual C++ v14 Redistributabl
+23:14:31   -> Skipped: Already installed.
+23:14:31 [Runtimes] Install Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029
+23:14:33   -> Skipped: Already installed.
+23:14:33 [Apps] Install 7-Zip 26.06 (x64)
+23:14:34   -> Skipped: Already installed.
+23:14:34 [Apps] Install App Installer
+23:14:35   -> Skipped: Already installed.
+23:14:35 [Apps] Install Audacity 4.0
+23:14:54   -> Done: Installed.
+23:14:54 [Apps] Install AWS Command Line Interface v2
+23:15:05   -> Skipped: Already installed.
+23:15:05 [Apps] Install AWS SAM Command Line Interface
+23:15:08   -> Skipped: Already installed.
+23:15:08 [Apps] Install Azure Cosmos DB Emulator
+23:15:09   -> Skipped: Already installed.
+23:15:09 [Apps] Install CMake
+23:15:11   -> Skipped: Already installed.
+23:15:11 [Apps] Install Everything 1.4.1.1032 (x64)
+23:15:22   -> Done: Installed.
+23:15:22 [Apps] Install Git
+23:15:24   -> Skipped: Already installed.
+23:15:24 [Apps] Install GitHub CLI
+23:15:27   -> Skipped: Already installed.
+23:15:27 [Apps] Install Google Chrome
+23:15:28   -> Skipped: Already installed.
+23:15:28 [Apps] Install ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)
+23:15:30   -> Skipped: Already installed.
+23:15:30 [Apps] Install Inno Setup version 6.7.1
+23:15:31   -> Skipped: Already installed.
+23:15:31 [Apps] Install KeePassXC
+23:15:47   -> Done: Installed.
+23:15:47 [Apps] Install LLVM
+23:15:49   -> Skipped: Already installed.
+23:15:49 [Apps] Install Microsoft Azure CLI (64-bit)
+23:15:52   -> Skipped: Already installed.
+23:15:52 [Apps] Install Microsoft Azure Service Fabric
+23:16:28 [Apps] Install Microsoft Azure Service Fabric (retry)

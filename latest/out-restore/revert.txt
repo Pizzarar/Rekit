@@ -1,0 +1,2 @@
+Nothing to revert: Rekit hasn't changed any settings from this bundle.
+after revert: HideFileExt=1 Hidden=2
