@@ -31,12 +31,10 @@ collect() { mount_bundle; sudo cp -r /mnt/bundle/RekitVM/out "$OUT/$1"; for f in
 
 case $1 in
 iso)
-  page=$(curl -fsSL -A 'Mozilla/5.0' https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise | sed 's/&amp;/\&/g')
-  for l in $(grep -oiE 'https://go\.microsoft\.com/fwlink/[^"]*linkid=[0-9]+[^"]*' <<<"$page" | grep -i 'country=us' | sort -u); do
-    u=$(curl -fsSIL -o /dev/null -w '%{url_effective}' "$l" || true); echo "$l -> $u"
-    if [[ ${u,,} == *x64*en-us.iso && ${u,,} != *ltsc* ]]; then url=$u; fi
-  done
-  curl -fL --retry 3 -sS -o win.iso "${url:?no Windows 11 x64 en-US ISO link found on the Evaluation Center page}"; ls -lh win.iso ;;
+  # Windows 11 Enterprise evaluation (24H2) from Microsoft's download CDN. The Evaluation Center page itself refuses
+  # automated visits; when this link retires, get the new one there in a browser and set WINDOWS_ISO_URL.
+  url=${WINDOWS_ISO_URL:-https://software-static.download.prss.microsoft.com/dbazure/888969d5-f34g-4e03-ac9d-1f9786c66749/26100.1742.240906-0331.ge_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso}
+  curl -fL --retry 3 -sS -o win.iso "$url"; ls -lh win.iso; sha256sum win.iso ;;
 base)
   mkdir -p ans; cp "$here/autounattend.xml" "$here/base.ps1" ans/; genisoimage -quiet -J -r -V REKITANS -o ans.iso ans
   cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd; qemu-img create -q -f qcow2 base.qcow2 100G

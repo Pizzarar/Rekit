@@ -6,6 +6,10 @@ name: win11-vm
 
 on:
   workflow_dispatch:
+    inputs:
+      iso_url:
+        description: Windows 11 x64 evaluation ISO link (blank for the built-in one)
+        required: false
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/win11-vm.yml', 'tools/ci/win11/**']
@@ -41,6 +45,8 @@ jobs:
           w=/mnt/vm; if [ "$(df --output=avail / | tail -1)" -gt "$(df --output=avail /mnt | tail -1)" ]; then w=/vm; fi
           sudo mkdir -p $w && sudo chown "$USER" $w && echo "WORK=$w" >> "$GITHUB_ENV"
       - name: Download the Windows 11 evaluation ISO from Microsoft
+        env:
+          WINDOWS_ISO_URL: ${{ inputs.iso_url }}
         run: tools/ci/win11/run.sh iso
       - name: Install Windows 11
         run: tools/ci/win11/run.sh base
