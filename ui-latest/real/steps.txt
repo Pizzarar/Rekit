@@ -1,8 +1,8 @@
-5.1 s real-1-scanning, frame cost 8 ms
-267.0 s real-2-review, frame cost 6 ms
-269.2 s real-2b-stopped, frame cost 6 ms
-274.3 s real-3-packing0, frame cost 6 ms
-279.3 s real-3-packing1, frame cost 8 ms
-284.4 s real-3-packing2, frame cost 8 ms
-287.5 s real-4-packed, frame cost 6 ms
-287.6 s end
+4.9 s real-1-scanning, frame cost 7 ms
+372.9 s real-2-review, frame cost 5 ms
+375.1 s real-2b-stopped, frame cost 5 ms
+380.2 s real-3-packing0, frame cost 5 ms
+385.2 s real-3-packing1, frame cost 6 ms
+390.3 s real-3-packing2, frame cost 4 ms
+393.4 s real-4-packed, frame cost 4 ms
+393.4 s end

@@ -1,15 +1,16 @@
-4.0 s dark-1-start, frame cost 9 ms
-8.3 s dark-2-review, frame cost 12 ms
-8.9 s dark-3-options, frame cost 13 ms
-9.9 s dark-4-tab1, frame cost 13 ms
-11.3 s dark-4-tab4, frame cost 100 ms
-13.9 s dark-5-small, frame cost 25 ms
-14.8 s closed
-15.0 s bundle
-15.5 s restore window
-17.2 s dark-6-restore, frame cost 11 ms
-25.0 s dark-7-restoring, frame cost 16 ms
-30.7 s dark-7b-folders, frame cost 15 ms
-36.9 s dark-8-failed, frame cost 6 ms
-40.5 s dark-9-done, frame cost 3 ms
-40.6 s end
+3.4 s dark-1-start, frame cost 7 ms
+7.6 s dark-2-review, frame cost 10 ms
+8.2 s dark-3-options, frame cost 10 ms
+8.9 s dark-4-tab1, frame cost 10 ms
+10.3 s dark-4-tab4, frame cost 10 ms
+12.9 s dark-5-small, frame cost 10 ms
+20.9 s dark-5b-slap, frame cost 7 ms
+21.0 s closed
+21.2 s bundle
+21.4 s restore window
+23.0 s dark-6-restore, frame cost 6 ms
+30.7 s dark-7-restoring, frame cost 5 ms
+36.5 s dark-7b-folders, frame cost 5 ms
+42.6 s dark-8-failed, frame cost 5 ms
+46.2 s dark-9-done, frame cost 3 ms
+46.2 s end
