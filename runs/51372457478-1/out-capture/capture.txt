@@ -1,0 +1,69 @@
+Scanning runnervm8z2it. This only reads; nothing on the PC changes.
+  Reading machine info and drives
+  Loading recipes
+  Reading registry uninstall keys
+  Found 66 programs in the registry
+  Running winget export and list
+  winget v1.11.510: 57 packages exported, 78 rows listed
+  Reading Store apps
+  Finding game libraries
+  Matching apps to winget
+  winget search 1/16: Mozilla Firefox (x64 en-US)
+  winget search 2/16: Mozilla Maintenance Service
+  winget search 3/16: Contoso Widget Studio
+  winget search 4/16: Microsoft Azure Service Fabric
+  winget search 5/16: Microsoft Windows Application Compatibility Fix Database
+  winget search 6/16: Microsoft .NET SDK 11.0.101 (x64) from Visual Studio
+  winget search 7/16: Microsoft Visual Studio Installer
+  winget search 8/16: Microsoft System CLR Types for SQL Server 2016
+  winget search 9/16: IIS 10.0 Express
+  winget search 10/16: PowerShell Extensions for SQL Server 2016
+  winget search 11/16: Microsoft SQL Server 2016 Management Objects  (x64)
+  winget search 12/16: Microsoft SQL Server 2025 LocalDB
+  winget search 13/16: vs_CoreEditorFonts
+  winget search 14/16: Windows SDK AddOn
+  winget search 15/16: Microsoft Visual Studio Tools for Applications 2022
+  winget search 16/16: Windows Software Development Kit - Windows 10.0.26100.7705
+  Reading portable folders
+  Matching recipes
+  Left out 12 component(s) that come back with their parent app
+  Checking when each app was last opened
+  Last opened known for 1 of 80 apps (Prefetch unreadable; run as administrator for more); 1 not opened in 90 days left out
+  Listing third-party drivers
+  Sizing user folders
+  Looking for config folders to carry over
+  Finding the biggest files and folders on C:
+  12 big items on C:; 1 kept out of the bundle (600 MB)
+  Scan finished
+
+Apps to reinstall: 65  (A winget 58, B Store 0, C recipe 0, D manual 2, E portable 5)
+Excluded: 15   To confirm: 2
+Game libraries: 0   Config folders ticked: 1 of 7
+User folders to copy: Desktop 1.4 KB, Documents 600 MB, Pictures 504 B, Videos 504 B, Music 504 B
+Last opened known for 1 of 80 apps; left out as unused: WinMerge x64 (Current user, 64-bit) (2024-01-15)
+Big items on the OS drive: 12; left out of the bundle: C:\Users\runneradmin\Documents\rekit-ci-disk.iso (600 MB)
+Warning: 2 app(s) were matched by name. Confirm them on the review screen.
+
+Wrote D:\RekitBundle\manifest.json
+Wrote D:\RekitBundle\report.html
+Open the window (run Rekit with no options) to review matches and ticks before you rely on it.
+
+Building the bundle. This copies files into it and changes nothing else on this PC.
+  Copy Rekit.exe into the bundle
+  Identify the Windows disk
+  Download recipe installers
+  Copy portable apps
+  Capture app configs
+  Copy user folders
+  Write the install-first list (priority.json)
+  Capture Windows settings
+  Capture NVIDIA settings
+  Export drivers
+  Write autounattend.xml
+  List what isn't in the bundle
+  Write the checklist
+  Record file hashes for Verify
+Bundle built: 0 installers, 5 portable apps, 3 app configs, 5 user folders, 12 driver files, NVIDIA settings 0.
+warning: [Configs] WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings.
+Read before you wipe: D:\RekitBundle\checklist.html
+Not in the bundle: 28 item(s) on the Windows drive. The checklist lists them.
