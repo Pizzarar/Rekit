@@ -1,0 +1,50 @@
+﻿Scanning REKIT-VM. This only reads; nothing on the PC changes.
+  Reading machine info and drives
+  Loading recipes
+  Reading registry uninstall keys
+  Found 6 programs in the registry
+  Running winget export and list
+  winget v1.29.380: 18 packages exported, 76 rows listed
+  Reading Store apps
+  Finding game libraries
+  Matching apps to winget
+  Reading portable folders
+  Matching recipes
+  Checking when each app was last opened
+  Last opened known for 6 of 59 apps; 0 not opened in 90 days left out
+  Listing third-party drivers
+  Sizing user folders
+  Looking for config folders to carry over
+  Finding the biggest files and folders on C:
+  0 big items on C:; 0 kept out of the bundle (0 B)
+  Scan finished
+
+Apps to reinstall: 19  (A winget 16, B Store 1, C recipe 0, D manual 1, E portable 1)
+Excluded: 40   To confirm: 0
+Game libraries: 0   Config folders ticked: 0 of 1
+User folders to copy: Desktop 2.6 KB, Documents 421 B, Pictures 504 B, Videos 504 B, Music 504 B
+Last opened known for 6 of 59 apps; left out as unused: none
+
+Wrote D:\RekitBundle\manifest.json
+Wrote D:\RekitBundle\report.html
+Open the window (run Rekit with no options) to review matches and ticks before you rely on it.
+
+Building the bundle. This copies files into it and changes nothing else on this PC.
+  Copy Rekit.exe into the bundle
+  Identify the Windows disk
+  Download recipe installers
+  Copy portable apps
+  Capture app configs
+  Copy user folders
+  Write the install-first list (priority.json)
+  Capture Windows settings
+  Capture NVIDIA settings
+  Export drivers
+  Write autounattend.xml
+  List what isn't in the bundle
+  Write the checklist
+  Record file hashes for Verify
+Bundle built: 0 installers, 1 portable apps, 0 app configs, 5 user folders, 0 driver files, NVIDIA settings 0.
+warning: [Configs] Windows Terminal: %LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json wasn't found.
+Read before you wipe: D:\RekitBundle\checklist.html
+Not in the bundle: 6 item(s) on the Windows drive. The checklist lists them.

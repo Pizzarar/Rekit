@@ -1,0 +1,43 @@
+{
+  "changes": [
+    {
+      "type": "Registry",
+      "at": "2026-12-24T00:11:19.2166116Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "name": "AppsUseLightTheme",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": false
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-24T00:11:19.2366343Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      "name": "SystemUsesLightTheme",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": false
+    },
+    {
+      "type": "Registry",
+      "at": "2026-12-24T00:11:19.2385617Z",
+      "step": "settings:windows",
+      "hive": "HKCU",
+      "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "name": "HideFileExt",
+      "oldKind": "DWord",
+      "oldValue": "1",
+      "newKind": "DWord",
+      "newValue": "0",
+      "reverted": false
+    }
+  ]
+}
