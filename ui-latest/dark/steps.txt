@@ -1,0 +1,15 @@
+3.7 s dark-1-start, frame cost 9 ms
+8.0 s dark-2-review, frame cost 12 ms
+8.6 s dark-3-options, frame cost 190 ms
+9.1 s dark-4-tab1, frame cost 13 ms
+10.5 s dark-4-tab4, frame cost 14 ms
+13.3 s dark-5-small, frame cost 12 ms
+13.5 s closed
+13.6 s bundle
+14.0 s restore window
+15.7 s dark-6-restore, frame cost 10 ms
+23.5 s dark-7-restoring, frame cost 11 ms
+29.3 s dark-7b-folders, frame cost 11 ms
+35.5 s dark-8-failed, frame cost 6 ms
+39.1 s dark-9-done, frame cost 5 ms
+39.2 s end
