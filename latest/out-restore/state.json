@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "manifestCapturedAt": "2026-12-23T15:49:17.9217128Z",
-  "startedAt": "2026-12-23T15:57:16.3894132Z",
-  "updatedAt": "2026-12-23T16:00:39.0001824Z",
+  "manifestCapturedAt": "2026-12-23T17:10:57.0097227Z",
+  "startedAt": "2026-12-23T17:16:46.1781671Z",
+  "updatedAt": "2026-12-23T17:21:47.1666604Z",
   "runs": 2,
   "deferredRetries": 0,
   "finished": true,
@@ -14,8 +14,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Admin, network and winget are ready.",
-      "startedAt": "2026-12-23T15:57:19.2969141Z",
-      "finishedAt": "2026-12-23T15:57:53.0068525Z"
+      "startedAt": "2026-12-23T17:16:49.8849968Z",
+      "finishedAt": "2026-12-23T17:17:32.5365322Z"
     },
     {
       "id": "winget:Valve.Steam",
@@ -24,8 +24,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:57:53.0087136Z",
-      "finishedAt": "2026-12-23T15:57:56.3482059Z"
+      "startedAt": "2026-12-23T17:17:32.5394776Z",
+      "finishedAt": "2026-12-23T17:17:35.8391264Z"
     },
     {
       "id": "winget:Bitwarden.Bitwarden",
@@ -34,8 +34,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:57:56.3489525Z",
-      "finishedAt": "2026-12-23T15:58:05.0194698Z"
+      "startedAt": "2026-12-23T17:17:35.840137Z",
+      "finishedAt": "2026-12-23T17:17:46.2449978Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2013.x64",
@@ -44,8 +44,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:05.0201877Z",
-      "finishedAt": "2026-12-23T15:58:05.3368827Z"
+      "startedAt": "2026-12-23T17:17:46.246084Z",
+      "finishedAt": "2026-12-23T17:17:46.7100349Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.14",
@@ -54,8 +54,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:05.3377892Z",
-      "finishedAt": "2026-12-23T15:58:05.6265035Z"
+      "startedAt": "2026-12-23T17:17:46.7110142Z",
+      "finishedAt": "2026-12-23T17:17:47.145345Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2015\u002B.x64",
@@ -64,8 +64,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:05.6274161Z",
-      "finishedAt": "2026-12-23T15:58:05.9037656Z"
+      "startedAt": "2026-12-23T17:17:47.1464171Z",
+      "finishedAt": "2026-12-23T17:17:47.5805598Z"
     },
     {
       "id": "winget:Microsoft.VCRedist.2015\u002B.x86",
@@ -74,8 +74,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:05.9052122Z",
-      "finishedAt": "2026-12-23T15:58:06.1802836Z"
+      "startedAt": "2026-12-23T17:17:47.5821461Z",
+      "finishedAt": "2026-12-23T17:17:48.0119869Z"
     },
     {
       "id": "winget:7zip.7zip",
@@ -84,8 +84,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:06.1812066Z",
-      "finishedAt": "2026-12-23T15:58:06.4646434Z"
+      "startedAt": "2026-12-23T17:17:48.013095Z",
+      "finishedAt": "2026-12-23T17:17:48.4693281Z"
     },
     {
       "id": "winget:Microsoft.AppInstaller",
@@ -94,8 +94,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:06.4661083Z",
-      "finishedAt": "2026-12-23T15:58:06.744524Z"
+      "startedAt": "2026-12-23T17:17:48.4710796Z",
+      "finishedAt": "2026-12-23T17:17:48.9049559Z"
     },
     {
       "id": "winget:Audacity.Audacity",
@@ -104,8 +104,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:58:06.7453829Z",
-      "finishedAt": "2026-12-23T15:58:14.3035144Z"
+      "startedAt": "2026-12-23T17:17:48.9059154Z",
+      "finishedAt": "2026-12-23T17:17:57.1567402Z"
     },
     {
       "id": "winget:Amazon.AWSCLI",
@@ -114,8 +114,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:14.3046104Z",
-      "finishedAt": "2026-12-23T15:58:14.6061399Z"
+      "startedAt": "2026-12-23T17:17:57.1579069Z",
+      "finishedAt": "2026-12-23T17:17:57.6432384Z"
     },
     {
       "id": "winget:Amazon.SAM-CLI",
@@ -124,8 +124,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:14.6070086Z",
-      "finishedAt": "2026-12-23T15:58:14.9048848Z"
+      "startedAt": "2026-12-23T17:17:57.6444344Z",
+      "finishedAt": "2026-12-23T17:17:58.1951084Z"
     },
     {
       "id": "winget:Microsoft.Azure.CosmosEmulator",
@@ -134,8 +134,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:14.9057132Z",
-      "finishedAt": "2026-12-23T15:58:15.1898133Z"
+      "startedAt": "2026-12-23T17:17:58.196254Z",
+      "finishedAt": "2026-12-23T17:17:58.6298611Z"
     },
     {
       "id": "winget:Kitware.CMake",
@@ -144,8 +144,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:15.1906897Z",
-      "finishedAt": "2026-12-23T15:58:15.4855669Z"
+      "startedAt": "2026-12-23T17:17:58.6309683Z",
+      "finishedAt": "2026-12-23T17:17:59.0874867Z"
     },
     {
       "id": "winget:voidtools.Everything",
@@ -154,8 +154,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:58:15.486508Z",
-      "finishedAt": "2026-12-23T15:58:17.9316272Z"
+      "startedAt": "2026-12-23T17:17:59.088446Z",
+      "finishedAt": "2026-12-23T17:18:02.3728553Z"
     },
     {
       "id": "winget:Git.Git",
@@ -164,8 +164,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:17.933938Z",
-      "finishedAt": "2026-12-23T15:58:18.2690505Z"
+      "startedAt": "2026-12-23T17:18:02.3740252Z",
+      "finishedAt": "2026-12-23T17:18:02.8300584Z"
     },
     {
       "id": "winget:GitHub.cli",
@@ -174,8 +174,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:18.2703415Z",
-      "finishedAt": "2026-12-23T15:58:18.5579782Z"
+      "startedAt": "2026-12-23T17:18:02.8314557Z",
+      "finishedAt": "2026-12-23T17:18:03.2732917Z"
     },
     {
       "id": "winget:Google.Chrome",
@@ -184,8 +184,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:18.5586698Z",
-      "finishedAt": "2026-12-23T15:58:18.842233Z"
+      "startedAt": "2026-12-23T17:18:03.2741546Z",
+      "finishedAt": "2026-12-23T17:18:03.7046605Z"
     },
     {
       "id": "winget:ImageMagick.ImageMagick",
@@ -194,8 +194,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:18.8429561Z",
-      "finishedAt": "2026-12-23T15:58:19.1169331Z"
+      "startedAt": "2026-12-23T17:18:03.7054859Z",
+      "finishedAt": "2026-12-23T17:18:04.1352339Z"
     },
     {
       "id": "winget:JRSoftware.InnoSetup",
@@ -204,8 +204,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:19.1176109Z",
-      "finishedAt": "2026-12-23T15:58:19.3898426Z"
+      "startedAt": "2026-12-23T17:18:04.1361457Z",
+      "finishedAt": "2026-12-23T17:18:04.5584947Z"
     },
     {
       "id": "winget:KeePassXCTeam.KeePassXC",
@@ -214,8 +214,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:58:19.3905508Z",
-      "finishedAt": "2026-12-23T15:58:26.0007423Z"
+      "startedAt": "2026-12-23T17:18:04.559331Z",
+      "finishedAt": "2026-12-23T17:18:11.4549929Z"
     },
     {
       "id": "winget:LLVM.LLVM",
@@ -224,8 +224,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:26.0015305Z",
-      "finishedAt": "2026-12-23T15:58:26.2910588Z"
+      "startedAt": "2026-12-23T17:18:11.4559345Z",
+      "finishedAt": "2026-12-23T17:18:12.0351022Z"
     },
     {
       "id": "winget:Microsoft.AzureCLI",
@@ -234,8 +234,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:58:26.2917624Z",
-      "finishedAt": "2026-12-23T15:58:26.5973Z"
+      "startedAt": "2026-12-23T17:18:12.036126Z",
+      "finishedAt": "2026-12-23T17:18:12.629431Z"
     },
     {
       "id": "winget:Microsoft.ServiceFabricRuntime",
@@ -245,8 +245,8 @@
       "attempts": 2,
       "message": "the app\u0027s own installer reported an error; try installing it by hand",
       "detail": "Found Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nThis application is licensed to you by its owner.\r\nMicrosoft is not responsible for, nor does it grant any licenses to, third-party packages.\r\nAgreements for Microsoft Azure Service Fabric [Microsoft.ServiceFabricRuntime] Version 11.3.475.1\r\nVersion: 11.3.475.1\r\nPublisher: Microsoft Corporation\r\nPublisher Url: https://github.com/microsoft/service-fabric\r\nPublisher Support Url: https://github.com/microsoft/service-fabric/issues\r\nAuthor: Microsoft Corporation\r\nHomepage: https://github.com/microsoft/service-fabric\r\nLicense: MIT License\r\nLicense Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nCopyright: Copyright (c) Microsoft Corporation. All rights reserved.\r\nCopyright Url: https://github.com/microsoft/service-fabric/blob/master/LICENSE\r\nAgreements:\r\n  End User License Agreement (EULA): https://dotnet.microsoft.com/en-us/dotnet_library_license.htm\r\n\r\nSuccessfully verified installer hash\r\nStarting package install...\r\nInstaller failed with exit code: 1",
-      "startedAt": "2026-12-23T15:59:00.8625864Z",
-      "finishedAt": "2026-12-23T15:59:31.7729757Z"
+      "startedAt": "2026-12-23T17:18:48.4782355Z",
+      "finishedAt": "2026-12-23T17:19:19.9961916Z"
     },
     {
       "id": "winget:Microsoft.ServiceFabricSDK",
@@ -255,8 +255,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:31.774228Z",
-      "finishedAt": "2026-12-23T15:59:32.0971041Z"
+      "startedAt": "2026-12-23T17:19:19.9971192Z",
+      "finishedAt": "2026-12-23T17:19:20.4587453Z"
     },
     {
       "id": "winget:Microsoft.Edge",
@@ -265,8 +265,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:32.0979697Z",
-      "finishedAt": "2026-12-23T15:59:32.4122989Z"
+      "startedAt": "2026-12-23T17:19:20.4597238Z",
+      "finishedAt": "2026-12-23T17:19:20.9052427Z"
     },
     {
       "id": "winget:Microsoft.EdgeWebView2Runtime",
@@ -275,8 +275,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:32.413138Z",
-      "finishedAt": "2026-12-23T15:59:32.7075872Z"
+      "startedAt": "2026-12-23T17:19:20.906163Z",
+      "finishedAt": "2026-12-23T17:19:21.3392124Z"
     },
     {
       "id": "winget:Microsoft.msodbcsql.17",
@@ -285,8 +285,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:32.7084656Z",
-      "finishedAt": "2026-12-23T15:59:33.0111527Z"
+      "startedAt": "2026-12-23T17:19:21.3401676Z",
+      "finishedAt": "2026-12-23T17:19:21.7725005Z"
     },
     {
       "id": "winget:Microsoft.SQLServer.OLEDBDriver.19",
@@ -295,8 +295,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:33.0120974Z",
-      "finishedAt": "2026-12-23T15:59:33.3062638Z"
+      "startedAt": "2026-12-23T17:19:21.7735179Z",
+      "finishedAt": "2026-12-23T17:19:22.2180316Z"
     },
     {
       "id": "winget:Microsoft.SqlPackage.NETFramework",
@@ -305,8 +305,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:33.3071431Z",
-      "finishedAt": "2026-12-23T15:59:33.6118336Z"
+      "startedAt": "2026-12-23T17:19:22.2191057Z",
+      "finishedAt": "2026-12-23T17:19:22.7453575Z"
     },
     {
       "id": "winget:Microsoft.DataTools.IntegrationServices",
@@ -315,8 +315,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:33.6127892Z",
-      "finishedAt": "2026-12-23T15:59:33.9192695Z"
+      "startedAt": "2026-12-23T17:19:22.7464768Z",
+      "finishedAt": "2026-12-23T17:19:23.2389023Z"
     },
     {
       "id": "winget:Microsoft.CLRTypesSQLServer.2019",
@@ -325,8 +325,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:33.920167Z",
-      "finishedAt": "2026-12-23T15:59:34.3982334Z"
+      "startedAt": "2026-12-23T17:19:23.2400212Z",
+      "finishedAt": "2026-12-23T17:19:23.6967636Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.Desktop.14",
@@ -335,8 +335,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:34.3990989Z",
-      "finishedAt": "2026-12-23T15:59:34.8255966Z"
+      "startedAt": "2026-12-23T17:19:23.6977395Z",
+      "finishedAt": "2026-12-23T17:19:24.1429651Z"
     },
     {
       "id": "winget:Microsoft.WebDeploy",
@@ -345,8 +345,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:34.8266873Z",
-      "finishedAt": "2026-12-23T15:59:35.1921331Z"
+      "startedAt": "2026-12-23T17:19:24.1439346Z",
+      "finishedAt": "2026-12-23T17:19:24.5843708Z"
     },
     {
       "id": "winget:Microsoft.webpicmd",
@@ -355,8 +355,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:35.1929406Z",
-      "finishedAt": "2026-12-23T15:59:35.5790994Z"
+      "startedAt": "2026-12-23T17:19:24.5853432Z",
+      "finishedAt": "2026-12-23T17:19:25.0105659Z"
     },
     {
       "id": "winget:Microsoft.UI.Xaml.2.8",
@@ -365,8 +365,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:35.5799574Z",
-      "finishedAt": "2026-12-23T15:59:35.8754854Z"
+      "startedAt": "2026-12-23T17:19:25.0115742Z",
+      "finishedAt": "2026-12-23T17:19:25.4425753Z"
     },
     {
       "id": "winget:Anaconda.Miniconda3",
@@ -375,8 +375,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:35.8762248Z",
-      "finishedAt": "2026-12-23T15:59:36.1710006Z"
+      "startedAt": "2026-12-23T17:19:25.4435028Z",
+      "finishedAt": "2026-12-23T17:19:25.8704644Z"
     },
     {
       "id": "winget:MongoDB.Server",
@@ -385,8 +385,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:36.1719905Z",
-      "finishedAt": "2026-12-23T15:59:36.4648569Z"
+      "startedAt": "2026-12-23T17:19:25.871406Z",
+      "finishedAt": "2026-12-23T17:19:26.311716Z"
     },
     {
       "id": "winget:MongoDB.Shell",
@@ -395,8 +395,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:36.465743Z",
-      "finishedAt": "2026-12-23T15:59:36.7688063Z"
+      "startedAt": "2026-12-23T17:19:26.3127432Z",
+      "finishedAt": "2026-12-23T17:19:26.7549568Z"
     },
     {
       "id": "winget:Mozilla.Firefox",
@@ -405,8 +405,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:36.7695762Z",
-      "finishedAt": "2026-12-23T15:59:37.1408509Z"
+      "startedAt": "2026-12-23T17:19:26.7558206Z",
+      "finishedAt": "2026-12-23T17:19:27.3312834Z"
     },
     {
       "id": "winget:Oracle.MySQL",
@@ -415,8 +415,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:37.1416569Z",
-      "finishedAt": "2026-12-23T15:59:37.4416566Z"
+      "startedAt": "2026-12-23T17:19:27.3321832Z",
+      "finishedAt": "2026-12-23T17:19:27.7546104Z"
     },
     {
       "id": "winget:OpenJS.NodeJS.22",
@@ -425,8 +425,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T15:59:37.4424183Z",
-      "finishedAt": "2026-12-23T15:59:37.8011471Z"
+      "startedAt": "2026-12-23T17:19:27.75553Z",
+      "finishedAt": "2026-12-23T17:19:28.1807334Z"
     },
     {
       "id": "winget:Notepad\u002B\u002B.Notepad\u002B\u002B",
@@ -435,8 +435,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:59:37.8019413Z",
-      "finishedAt": "2026-12-23T15:59:40.6186234Z"
+      "startedAt": "2026-12-23T17:19:28.1816692Z",
+      "finishedAt": "2026-12-23T17:19:31.710103Z"
     },
     {
       "id": "winget:OBSProject.OBSStudio",
@@ -445,8 +445,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T15:59:40.6196198Z",
-      "finishedAt": "2026-12-23T16:00:06.4199856Z"
+      "startedAt": "2026-12-23T17:19:31.7110691Z",
+      "finishedAt": "2026-12-23T17:20:06.9949834Z"
     },
     {
       "id": "winget:ShiningLight.OpenSSL.Dev",
@@ -455,8 +455,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:06.4207145Z",
-      "finishedAt": "2026-12-23T16:00:06.8521307Z"
+      "startedAt": "2026-12-23T17:20:06.995937Z",
+      "finishedAt": "2026-12-23T17:20:07.4400569Z"
     },
     {
       "id": "winget:PostgreSQL.PostgreSQL.17",
@@ -465,8 +465,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:06.8529159Z",
-      "finishedAt": "2026-12-23T16:00:07.1564862Z"
+      "startedAt": "2026-12-23T17:20:07.4411Z",
+      "finishedAt": "2026-12-23T17:20:07.9262554Z"
     },
     {
       "id": "winget:Microsoft.PowerShell",
@@ -475,8 +475,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:07.1573771Z",
-      "finishedAt": "2026-12-23T16:00:07.468271Z"
+      "startedAt": "2026-12-23T17:20:07.9272432Z",
+      "finishedAt": "2026-12-23T17:20:08.3627856Z"
     },
     {
       "id": "winget:Python.Launcher",
@@ -485,8 +485,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:07.4692031Z",
-      "finishedAt": "2026-12-23T16:00:08.018178Z"
+      "startedAt": "2026-12-23T17:20:08.3639672Z",
+      "finishedAt": "2026-12-23T17:20:08.8670125Z"
     },
     {
       "id": "winget:qBittorrent.qBittorrent",
@@ -495,8 +495,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T16:00:08.0191107Z",
-      "finishedAt": "2026-12-23T16:00:19.8547059Z"
+      "startedAt": "2026-12-23T17:20:08.8680208Z",
+      "finishedAt": "2026-12-23T17:20:24.7257115Z"
     },
     {
       "id": "winget:RProject.R",
@@ -505,8 +505,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:19.8555087Z",
-      "finishedAt": "2026-12-23T16:00:20.1628988Z"
+      "startedAt": "2026-12-23T17:20:24.7267383Z",
+      "finishedAt": "2026-12-23T17:20:25.1731609Z"
     },
     {
       "id": "winget:RProject.Rtools",
@@ -515,8 +515,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:20.1637199Z",
-      "finishedAt": "2026-12-23T16:00:20.5781997Z"
+      "startedAt": "2026-12-23T17:20:25.1741434Z",
+      "finishedAt": "2026-12-23T17:20:25.6313604Z"
     },
     {
       "id": "winget:sbt.sbt",
@@ -525,8 +525,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:20.5790482Z",
-      "finishedAt": "2026-12-23T16:00:20.8835769Z"
+      "startedAt": "2026-12-23T17:20:25.6323369Z",
+      "finishedAt": "2026-12-23T17:20:26.083519Z"
     },
     {
       "id": "winget:Amazon.SessionManagerPlugin",
@@ -535,8 +535,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:20.8843945Z",
-      "finishedAt": "2026-12-23T16:00:21.1815901Z"
+      "startedAt": "2026-12-23T17:20:26.0843988Z",
+      "finishedAt": "2026-12-23T17:20:26.5131214Z"
     },
     {
       "id": "winget:StrawberryPerl.StrawberryPerl",
@@ -545,8 +545,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:21.1823516Z",
-      "finishedAt": "2026-12-23T16:00:21.4811582Z"
+      "startedAt": "2026-12-23T17:20:26.51404Z",
+      "finishedAt": "2026-12-23T17:20:26.9927325Z"
     },
     {
       "id": "winget:Microsoft.VisualStudio.Enterprise",
@@ -555,8 +555,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:21.4823106Z",
-      "finishedAt": "2026-12-23T16:00:21.9539711Z"
+      "startedAt": "2026-12-23T17:20:26.9938884Z",
+      "finishedAt": "2026-12-23T17:20:27.4656042Z"
     },
     {
       "id": "winget:VideoLAN.VLC",
@@ -565,8 +565,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-23T16:00:21.9546847Z",
-      "finishedAt": "2026-12-23T16:00:33.7603671Z"
+      "startedAt": "2026-12-23T17:20:27.4665594Z",
+      "finishedAt": "2026-12-23T17:21:38.7268568Z"
     },
     {
       "id": "winget:Microsoft.WindowsApplicationDriver",
@@ -575,8 +575,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:33.7611669Z",
-      "finishedAt": "2026-12-23T16:00:34.0475436Z"
+      "startedAt": "2026-12-23T17:21:38.7279261Z",
+      "finishedAt": "2026-12-23T17:21:39.1709576Z"
     },
     {
       "id": "winget:Microsoft.WindowsSDK.10.0.26100",
@@ -585,8 +585,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:34.0483242Z",
-      "finishedAt": "2026-12-23T16:00:34.3858142Z"
+      "startedAt": "2026-12-23T17:21:39.1718692Z",
+      "finishedAt": "2026-12-23T17:21:39.7059785Z"
     },
     {
       "id": "winget:Microsoft.WSL",
@@ -595,8 +595,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:34.3866489Z",
-      "finishedAt": "2026-12-23T16:00:34.7160243Z"
+      "startedAt": "2026-12-23T17:21:39.7070454Z",
+      "finishedAt": "2026-12-23T17:21:40.1556394Z"
     },
     {
       "id": "winget:Microsoft.WindowsTerminal",
@@ -605,8 +605,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:34.716978Z",
-      "finishedAt": "2026-12-23T16:00:34.9787782Z"
+      "startedAt": "2026-12-23T17:21:40.1568108Z",
+      "finishedAt": "2026-12-23T17:21:40.6317836Z"
     },
     {
       "id": "winget:WiXToolset.WiXToolset",
@@ -615,8 +615,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-23T16:00:34.9795779Z",
-      "finishedAt": "2026-12-23T16:00:35.24719Z"
+      "startedAt": "2026-12-23T17:21:40.6326084Z",
+      "finishedAt": "2026-12-23T17:21:41.0753154Z"
     },
     {
       "id": "portable:portable-apache24",
@@ -625,8 +625,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\Apache24. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-23T16:00:35.2479474Z",
-      "finishedAt": "2026-12-23T16:00:35.961581Z"
+      "startedAt": "2026-12-23T17:21:41.0762974Z",
+      "finishedAt": "2026-12-23T17:21:41.7550079Z"
     },
     {
       "id": "portable:portable-helloportable",
@@ -635,8 +635,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\HelloPortable. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-23T16:00:35.9621505Z",
-      "finishedAt": "2026-12-23T16:00:35.978492Z"
+      "startedAt": "2026-12-23T17:21:41.7559303Z",
+      "finishedAt": "2026-12-23T17:21:41.7851143Z"
     },
     {
       "id": "portable:portable-nginx",
@@ -645,8 +645,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\nginx-1.31.11. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-23T16:00:35.9789661Z",
-      "finishedAt": "2026-12-23T16:00:36.0185795Z"
+      "startedAt": "2026-12-23T17:21:41.7858917Z",
+      "finishedAt": "2026-12-23T17:21:41.8450946Z"
     },
     {
       "id": "portable:portable-php",
@@ -655,8 +655,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\php. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-23T16:00:36.0190871Z",
-      "finishedAt": "2026-12-23T16:00:36.0920172Z"
+      "startedAt": "2026-12-23T17:21:41.8459015Z",
+      "finishedAt": "2026-12-23T17:21:41.9420286Z"
     },
     {
       "id": "portable:portable-zstd",
@@ -665,8 +665,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\zstd. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-23T16:00:36.0925961Z",
-      "finishedAt": "2026-12-23T16:00:36.1349648Z"
+      "startedAt": "2026-12-23T17:21:41.942805Z",
+      "finishedAt": "2026-12-23T17:21:42.0160141Z"
     },
     {
       "id": "userdata:Desktop",
@@ -675,8 +675,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\runneradmin\\Desktop.",
-      "startedAt": "2026-12-23T16:00:36.1355236Z",
-      "finishedAt": "2026-12-23T16:00:36.1525592Z"
+      "startedAt": "2026-12-23T17:21:42.0170594Z",
+      "finishedAt": "2026-12-23T17:21:42.0440489Z"
     },
     {
       "id": "userdata:Documents",
@@ -685,8 +685,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\runneradmin\\Documents.",
-      "startedAt": "2026-12-23T16:00:36.1530126Z",
-      "finishedAt": "2026-12-23T16:00:36.1693598Z"
+      "startedAt": "2026-12-23T17:21:42.0448641Z",
+      "finishedAt": "2026-12-23T17:21:42.0725534Z"
     },
     {
       "id": "userdata:Pictures",
@@ -695,8 +695,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\runneradmin\\Pictures.",
-      "startedAt": "2026-12-23T16:00:36.1698571Z",
-      "finishedAt": "2026-12-23T16:00:36.1849437Z"
+      "startedAt": "2026-12-23T17:21:42.0733228Z",
+      "finishedAt": "2026-12-23T17:21:42.0994091Z"
     },
     {
       "id": "userdata:Videos",
@@ -705,8 +705,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\runneradmin\\Videos.",
-      "startedAt": "2026-12-23T16:00:36.1854219Z",
-      "finishedAt": "2026-12-23T16:00:36.2002165Z"
+      "startedAt": "2026-12-23T17:21:42.1002662Z",
+      "finishedAt": "2026-12-23T17:21:42.1271739Z"
     },
     {
       "id": "userdata:Music",
@@ -715,8 +715,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\runneradmin\\Music.",
-      "startedAt": "2026-12-23T16:00:36.2006842Z",
-      "finishedAt": "2026-12-23T16:00:36.2151515Z"
+      "startedAt": "2026-12-23T17:21:42.1280555Z",
+      "finishedAt": "2026-12-23T17:21:42.1552353Z"
     },
     {
       "id": "config:cfg-notepad",
@@ -725,8 +725,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "4 file(s) in place.",
-      "startedAt": "2026-12-23T16:00:36.2156466Z",
-      "finishedAt": "2026-12-23T16:00:36.2343917Z"
+      "startedAt": "2026-12-23T17:21:42.1560906Z",
+      "finishedAt": "2026-12-23T17:21:42.1881229Z"
     },
     {
       "id": "config:git",
@@ -735,8 +735,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "1 file(s) in place.",
-      "startedAt": "2026-12-23T16:00:36.2348583Z",
-      "finishedAt": "2026-12-23T16:00:36.2355481Z"
+      "startedAt": "2026-12-23T17:21:42.1889147Z",
+      "finishedAt": "2026-12-23T17:21:42.1902431Z"
     },
     {
       "id": "config:powershell",
@@ -745,8 +745,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "1 file(s) in place.",
-      "startedAt": "2026-12-23T16:00:36.2358972Z",
-      "finishedAt": "2026-12-23T16:00:36.2363538Z"
+      "startedAt": "2026-12-23T17:21:42.1908616Z",
+      "finishedAt": "2026-12-23T17:21:42.191718Z"
     },
     {
       "id": "settings:windows",
@@ -755,8 +755,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "4 setting(s) changed, 6 already matched. Power plan already High performance. Sign out and back in to see the taskbar and Explorer ones.",
-      "startedAt": "2026-12-23T16:00:36.2367272Z",
-      "finishedAt": "2026-12-23T16:00:36.373472Z"
+      "startedAt": "2026-12-23T17:21:42.1923448Z",
+      "finishedAt": "2026-12-23T17:21:43.3440654Z"
     }
   ]
 }

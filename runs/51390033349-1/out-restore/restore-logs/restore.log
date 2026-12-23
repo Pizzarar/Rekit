@@ -1,0 +1,155 @@
+17:16:49 Registered the sign-in task that resumes Rekit after a restart.
+17:16:49 [Pre-flight] Check admin rights, network and winget
+17:16:52 Updating winget (App Installer).
+17:17:32 winget v1.29.380
+17:17:32   -> Done: Admin, network and winget are ready.
+17:17:32 [Install first] Install Steam
+17:17:35   -> Done: Installed.
+17:17:35 [Install first] Install Bitwarden
+17:17:46   -> Done: Installed.
+17:17:46 [Runtimes] Install Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660
+17:17:46   -> Skipped: Already installed.
+17:17:46 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime P
+17:17:47   -> Skipped: Already installed.
+17:17:47 [Runtimes] Install Microsoft Visual C++ v14 Redistributabl
+17:17:47   -> Skipped: Already installed.
+17:17:47 [Runtimes] Install Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029
+17:17:48   -> Skipped: Already installed.
+17:17:48 [Apps] Install 7-Zip 26.06 (x64)
+17:17:48   -> Skipped: Already installed.
+17:17:48 [Apps] Install App Installer
+17:17:48   -> Skipped: Already installed.
+17:17:48 [Apps] Install Audacity 4.0
+17:17:57   -> Done: Installed.
+17:17:57 [Apps] Install AWS Command Line Interface v2
+17:17:57   -> Skipped: Already installed.
+17:17:57 [Apps] Install AWS SAM Command Line Interface
+17:17:58   -> Skipped: Already installed.
+17:17:58 [Apps] Install Azure Cosmos DB Emulator
+17:17:58   -> Skipped: Already installed.
+17:17:58 [Apps] Install CMake
+17:17:59   -> Skipped: Already installed.
+17:17:59 [Apps] Install Everything 1.4.1.1032 (x64)
+17:18:02   -> Done: Installed.
+17:18:02 [Apps] Install Git
+17:18:02   -> Skipped: Already installed.
+17:18:02 [Apps] Install GitHub CLI
+17:18:03   -> Skipped: Already installed.
+17:18:03 [Apps] Install Google Chrome
+17:18:03   -> Skipped: Already installed.
+17:18:03 [Apps] Install ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)
+17:18:04   -> Skipped: Already installed.
+17:18:04 [Apps] Install Inno Setup version 6.7.1
+17:18:04   -> Skipped: Already installed.
+17:18:04 [Apps] Install KeePassXC
+17:18:11   -> Done: Installed.
+17:18:11 [Apps] Install LLVM
+17:18:12   -> Skipped: Already installed.
+17:18:12 [Apps] Install Microsoft Azure CLI (64-bit)
+17:18:12   -> Skipped: Already installed.
+17:18:12 [Apps] Install Microsoft Azure Service Fabric
+17:18:48 [Apps] Install Microsoft Azure Service Fabric (retry)
+17:19:19   -> Failed: the app's own installer reported an error; try installing it by hand
+17:19:19 [Apps] Install Microsoft Azure Service Fabric SDK
+17:19:20   -> Skipped: Already installed.
+17:19:20 [Apps] Install Microsoft Edge
+17:19:20   -> Skipped: Already installed.
+17:19:20 [Apps] Install Microsoft Edge WebView2 Runtime
+17:19:21   -> Skipped: Already installed.
+17:19:21 [Apps] Install Microsoft ODBC Driver 17 for SQL Server
+17:19:21   -> Skipped: Already installed.
+17:19:21 [Apps] Install Microsoft OLE DB Driver 19 for SQL Server
+17:19:22   -> Skipped: Already installed.
+17:19:22 [Apps] Install Microsoft SQL Server Data-Tier Application Framework
+17:19:22   -> Skipped: Already installed.
+17:19:22 [Apps] Install Microsoft SQL Server Integration Services Projects
+17:19:23   -> Skipped: Already installed.
+17:19:23 [Apps] Install Microsoft System CLR Types for SQL Server 2019
+17:19:23   -> Skipped: Already installed.
+17:19:23 [Apps] Install Microsoft Visual C++ 2015 UWP Desktop R
+17:19:24   -> Skipped: Already installed.
+17:19:24 [Apps] Install Microsoft Web Deploy 4.0
+17:19:24   -> Skipped: Already installed.
+17:19:24 [Apps] Install Microsoft Web Platform Installer 5.1
+17:19:25   -> Skipped: Already installed.
+17:19:25 [Apps] Install Microsoft.UI.Xaml.2.8
+17:19:25   -> Skipped: Already installed.
+17:19:25 [Apps] Install Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)
+17:19:25   -> Skipped: Already installed.
+17:19:25 [Apps] Install MongoDB 7.0.50 2008R2Plus SSL (64 bit)
+17:19:26   -> Skipped: Already installed.
+17:19:26 [Apps] Install MongoDB Shell
+17:19:26   -> Skipped: Already installed.
+17:19:26 [Apps] Install Mozilla Firefox (x64 en-US)
+17:19:27   -> Skipped: Already installed.
+17:19:27 [Apps] Install MySQL Server 8.4
+17:19:27   -> Skipped: Already installed.
+17:19:27 [Apps] Install Node.js
+17:19:28   -> Skipped: Already installed.
+17:19:28 [Apps] Install Notepad++ (64-bit x64)
+17:19:31   -> Done: Installed.
+17:19:31 [Apps] Install OBS Studio
+17:20:06   -> Done: Installed.
+17:20:06 [Apps] Install OpenSSL 3.6.5 (64-bit)
+17:20:07   -> Skipped: Already installed.
+17:20:07 [Apps] Install PostgreSQL 17
+17:20:07   -> Skipped: Already installed.
+17:20:07 [Apps] Install PowerShell 7-x64
+17:20:08   -> Skipped: Already installed.
+17:20:08 [Apps] Install Python Launcher
+17:20:08   -> Skipped: Already installed.
+17:20:08 [Apps] Install qBittorrent
+17:20:24   -> Done: Installed.
+17:20:24 [Apps] Install R for Windows 4.6.2
+17:20:25   -> Skipped: Already installed.
+17:20:25 [Apps] Install Rtools 4.5 (6768-6492)
+17:20:25   -> Skipped: Already installed.
+17:20:25 [Apps] Install sbt 1.12.12
+17:20:26   -> Skipped: Already installed.
+17:20:26 [Apps] Install Session Manager Plugin
+17:20:26   -> Skipped: Already installed.
+17:20:26 [Apps] Install Strawberry Perl (64-bit)
+17:20:26   -> Skipped: Already installed.
+17:20:26 [Apps] Install Visual Studio Enterprise 2026
+17:20:27   -> Skipped: Already installed.
+17:20:27 [Apps] Install VLC media player
+17:21:38   -> Done: Installed.
+17:21:38 [Apps] Install Windows Application Driver
+17:21:39   -> Skipped: Already installed.
+17:21:39 [Apps] Install Windows Software Development Kit - Windows 10.0.26100.9457
+17:21:39   -> Skipped: Already installed.
+17:21:39 [Apps] Install Windows Subsystem for Linux
+17:21:40   -> Skipped: Already installed.
+17:21:40 [Apps] Install Windows Terminal
+17:21:40   -> Skipped: Already installed.
+17:21:40 [Apps] Install WiX Toolset v3.14.1.8722
+17:21:41   -> Skipped: Already installed.
+17:21:41 [Portable apps] Put back Apache24
+17:21:41   -> Done: Copied to C:\Tools\Apache24. Pin or shortcut it yourself if you had one.
+17:21:41 [Portable apps] Put back HelloPortable
+17:21:41   -> Done: Copied to C:\Tools\HelloPortable. Pin or shortcut it yourself if you had one.
+17:21:41 [Portable apps] Put back nginx-1.31.11
+17:21:41   -> Done: Copied to C:\Tools\nginx-1.31.11. Pin or shortcut it yourself if you had one.
+17:21:41 [Portable apps] Put back php
+17:21:41   -> Done: Copied to C:\Tools\php. Pin or shortcut it yourself if you had one.
+17:21:41 [Portable apps] Put back zstd
+17:21:42   -> Done: Copied to C:\Tools\zstd. Pin or shortcut it yourself if you had one.
+17:21:42 [User folders] Copy back Desktop
+17:21:42   -> Done: Copied to C:\Users\runneradmin\Desktop.
+17:21:42 [User folders] Copy back Documents
+17:21:42   -> Done: Copied to C:\Users\runneradmin\Documents.
+17:21:42 [User folders] Copy back Pictures
+17:21:42   -> Done: Copied to C:\Users\runneradmin\Pictures.
+17:21:42 [User folders] Copy back Videos
+17:21:42   -> Done: Copied to C:\Users\runneradmin\Videos.
+17:21:42 [User folders] Copy back Music
+17:21:42   -> Done: Copied to C:\Users\runneradmin\Music.
+17:21:42 [App configs] Restore Notepad++ (64-bit x64) config settings
+17:21:42   -> Done: 4 file(s) in place.
+17:21:42 [App configs] Restore Git settings
+17:21:42   -> Done: 1 file(s) in place.
+17:21:42 [App configs] Restore PowerShell profiles settings
+17:21:42   -> Done: 1 file(s) in place.
+17:21:42 [Windows settings] Apply Windows settings
+17:21:43   -> Done: 4 setting(s) changed, 6 already matched. Power plan already High performance. Sign out and back in to see the taskbar and Explorer ones.
+17:21:46 Registered the sign-in task that resumes Rekit after a restart.

@@ -1,6 +1,6 @@
 # Rekit inventory: runnervm8z2it
 
-Captured 2026-12-23 15:49 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 17:10 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -170,8 +170,8 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 | --- | --- | --- | --- | --- | --- |
 | yes | Notepad++ (64-bit x64) | `%APPDATA%\Notepad++` | 27.4 KB | 2026-10-16 | Folder name matches the installed app |
 |  |  | `%USERPROFILE%\.gitconfig` | 41 B | 2026-12-23 | covered by recipe git |
-|  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.docker` | 168 B | 2026-12-14 | No installed app matched this name |
+|  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.cargo` | 171.4 MB | 2026-12-14 | No installed app matched this name |
 |  |  | `%LOCALAPPDATA%\AzureFunctionsTools` | 911.7 MB | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.rustup` | 888.8 MB | 2026-12-14 | No installed app matched this name |

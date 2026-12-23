@@ -2,7 +2,7 @@
   "changes": [
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.2447831Z",
+      "at": "2026-12-23T17:21:42.2091919Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
@@ -15,7 +15,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.2582613Z",
+      "at": "2026-12-23T17:21:42.2360628Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
@@ -28,7 +28,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.2624167Z",
+      "at": "2026-12-23T17:21:42.2436183Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
@@ -41,7 +41,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.2633995Z",
+      "at": "2026-12-23T17:21:42.2458713Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
@@ -54,7 +54,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.3227963Z",
+      "at": "2026-12-23T17:21:42.2721628Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Control Panel\\Mouse",
@@ -67,7 +67,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.3234693Z",
+      "at": "2026-12-23T17:21:42.2728859Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Control Panel\\Mouse",
@@ -80,7 +80,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-23T16:00:36.3238072Z",
+      "at": "2026-12-23T17:21:42.2733978Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Control Panel\\Mouse",

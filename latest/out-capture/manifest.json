@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-23T15:49:17.9217128Z",
+  "capturedAt": "2026-12-23T17:10:57.0097227Z",
   "machine": {
     "name": "runnervm8z2it",
     "user": "runneradmin",
@@ -949,7 +949,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-23T15:56:17.4239113Z",
+    "builtAt": "2026-12-23T17:15:47.5237189Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1068,7 +1068,7 @@
       "number": 0,
       "model": "Virtual_Disk NVME Premium",
       "sizeBytes": 161061273600,
-      "serial": "C9FD_0B04_6AF2_4B1D_92AE_77D6_0D77_C201.",
+      "serial": "2083_797E_22CD_478B_98DD_4204_F810_B501.",
       "bus": "NVMe"
     },
     "notCopied": [
@@ -1098,7 +1098,7 @@
       "C:\\Strawberry (980.3 MB, 20,669 files): not copied.",
       "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
       "C:\\vcpkg (156 MB, 14,780 files): not copied.",
-      "C:\\WindowsAzure (38.4 MB, 174 files): not copied.",
+      "C:\\WindowsAzure (38.3 MB, 174 files): not copied.",
       "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
     ],
     "autounattendWritten": true,
