@@ -223,6 +223,11 @@ public static class Program
         // The runner has gigabytes in some profile folders; the picture doesn't need them.
         foreach (var u in vm.UserFolders) if (u.Size > 200_000_000) u.Include = false;
         vm.SaveCommand.Execute(null);
+        Wait(2);
+        vm.CancelCommand.Execute(null);
+        if (!WaitFor(() => !vm.Busy, 60) || !vm.Status.StartsWith("Save stopped")) Notes.Add("CRASH Cancel didn't stop the build: " + vm.Status);
+        Shot(w, "real-2b-stopped");
+        vm.SaveCommand.Execute(null);
         for (var i = 0; i < 8 && vm.Busy; i++) { Wait(5); if (i < 5) Shot(w, "real-3-packing" + i); }
         if (!WaitFor(() => !vm.Busy, 420)) { Notes.Add("CRASH the build didn't finish"); return; }
         Wait(3);

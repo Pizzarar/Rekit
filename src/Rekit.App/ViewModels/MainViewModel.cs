@@ -331,6 +331,7 @@ public sealed partial class MainViewModel : ObservableObject
                 "Close apps first", MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK)
             return;
         Busy = true;
+        _cts = new CancellationTokenSource();
         ScenePacking();
         try
         {
@@ -345,13 +346,18 @@ public sealed partial class MainViewModel : ObservableObject
             var ctx = AppServices.BundleContext(dir, opt, log);
             var parts = Rekit.Engine.Bundle.BundleBuilder.DefaultParts();
             var progress = new PartProgress(ctx, parts.Count(p => p.Enabled(ctx)), this);
-            await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, parts, progress));
+            await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, parts, progress, _cts.Token));
             progress.Finish();
             var problems = ctx.Info.Problems.Count;
             var incomplete = ctx.Info.Problems.Any(p => p.Severity == "error");
             ScenePacked(incomplete, problems);
             Status = (incomplete ? $"INCOMPLETE bundle in {dir}: don't wipe yet." : $"Bundle saved to {dir}.") + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
             AppServices.Open(File.Exists(ctx.Bundle.ChecklistHtml) ? ctx.Bundle.ChecklistHtml : files.ReportHtml);
+        }
+        catch (OperationCanceledException)
+        {
+            Status = $"Save stopped. The bundle in {OutDir} is incomplete: don't wipe yet. Press Save bundle to build it again.";
+            SceneReview("Save stopped");
         }
         catch (Exception ex)
         {
