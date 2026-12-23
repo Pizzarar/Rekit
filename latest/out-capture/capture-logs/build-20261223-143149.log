@@ -1,0 +1,23 @@
+14:31:49 == Copy Rekit.exe into the bundle
+14:31:49 == Identify the Windows disk
+14:31:52 == Download recipe installers
+14:31:52 == Copy portable apps
+14:31:56 == Capture app configs
+14:31:56 Configs: WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings.
+14:31:56 == Copy user folders
+14:31:56 Copying C:\Users\runneradmin\Desktop (2 files)
+14:31:56 Copying C:\Users\runneradmin\Documents (4 files)
+14:31:56 Leaving out 1 item(s) unticked on the cleanup view
+14:31:56 Copying C:\Users\runneradmin\Pictures (1 files)
+14:31:56 Copying C:\Users\runneradmin\Videos (1 files)
+14:31:56 Copying C:\Users\runneradmin\Music (1 files)
+14:31:56 == Write the install-first list (priority.json)
+14:31:56 == Capture Windows settings
+14:31:56 == Capture NVIDIA settings
+14:31:56 No NVIDIA driver found; skipping NVIDIA settings.
+14:31:56 == Export drivers
+14:31:57 Exported 12 driver package(s).
+14:31:57 == Write autounattend.xml
+14:31:57 == List what isn't in the bundle
+14:31:59 == Write the checklist
+14:31:59 == Record file hashes for Verify
