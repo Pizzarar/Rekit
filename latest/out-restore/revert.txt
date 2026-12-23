@@ -1,3 +1,0 @@
-Reverted 7 change(s).
-Sign out and back in to see taskbar and Explorer settings return.
-after revert: HideFileExt=1 Hidden=2
