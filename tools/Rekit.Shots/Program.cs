@@ -29,8 +29,9 @@ public static class Program
         System.Diagnostics.PresentationTraceSources.DataBindingSource.Listeners.Add(new Listener());
         try
         {
-            var app = new Rekit.App.App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            var app = new Rekit.App.App();
             app.InitializeComponent();
+            app.ShutdownMode = ShutdownMode.OnExplicitShutdown; // after App.xaml, which sets its own
             Wait(1); // the app opens its own window as soon as messages are pumped
             foreach (Window own in app.Windows) own.Close();
             if (args.ElementAtOrDefault(1) == "real") Real(args[2]);
