@@ -1,6 +1,10 @@
 # Rekit checklist: read before you wipe
 
-Bundle for runnervm8z2it at D:\RekitBundle, built 2026-12-22. Tick these off in order.
+Bundle for runnervm8z2it at D:\RekitBundle, built 2026-12-23. Tick these off in order.
+
+## Fix these first
+
+- [ ] [Configs] WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings.
 
 ## Before you wipe
 
@@ -46,7 +50,7 @@ The wipe erases these. Copy anything you want to keep to another drive, or tick 
 - [ ] C:\tools (243.3 MB, 1,103 files): only partly copied.
 - [ ] C:\vcpkg (156 MB, 14,780 files): not copied.
 - [ ] C:\WindowsAzure (38.4 MB, 174 files): not copied.
-- [ ] C:\Users\runneradmin\AppData\LocalLow (36.6 KB, 50 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
+- [ ] C:\Users\runneradmin\AppData\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
 
 ### Apps you'll reinstall by hand
 
@@ -55,11 +59,15 @@ Download links where Rekit knows them:
 - [ ] Contoso Widget Studio https://example.com/widget
 - [ ] Windows Software Development Kit - Windows 10.0.26100.7705 https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download
 
+### Store apps Rekit won't reinstall
+
+Rekit takes these to be part of Windows or a driver. If you installed one yourself, get it from the Microsoft Store afterwards: Windows Feedback Hub, Winget Source.
+
 ## Installing Windows
 
 - [ ] Make the Windows installer on a separate USB stick (Microsoft's Media Creation Tool), not on the bundle drive.
 - [ ] Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.
-- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial E661_B2C2_55AD_497C_A8A5_27DA_CE49_E301.. In setup's disk list, delete only that disk's partitions.
+- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial DEAB_0E15_1D1B_416B_9530_0AF9_3C16_4701.. In setup's disk list, delete only that disk's partitions.
 - [ ] Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.
 - [ ] Use a network cable so winget can download apps straight away.
 

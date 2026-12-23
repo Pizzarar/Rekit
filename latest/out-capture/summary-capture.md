@@ -1,6 +1,6 @@
 ## Capture
 
-Apps: 64  (A 57, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  excluded: 16
+Apps: 65  (A 58, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  excluded: 15
 
 ### Tier D (manual)
 
@@ -27,6 +27,5 @@ Apps: 64  (A 57, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  exclu
 - vs_CoreEditorFonts (D)
 - Windows Feedback Hub (D)
 - Windows SDK AddOn (D)
-- Windows Terminal (A)
 - Winget Source (D)
 - WinMerge x64 (Current user, 64-bit) (A)

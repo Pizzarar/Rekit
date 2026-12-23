@@ -1,22 +1,22 @@
 # Rekit inventory: runnervm8z2it
 
-Captured 2026-12-22 23:22 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 00:02 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 64 |
-| Reinstall automatically (A, B, C, E) | 62 (97%) |
-| Tier A: winget | 57 |
+| Apps included | 65 |
+| Reinstall automatically (A, B, C, E) | 63 (97%) |
+| Tier A: winget | 58 |
 | Tier B: Microsoft Store | 0 |
 | Tier C: recipe installer | 0 |
 | Tier D: manual | 2 |
 | Tier E: portable folder | 5 |
-| Excluded on review | 16 |
+| Excluded on review | 15 |
 | Matches to confirm | 2 |
 | Game libraries | 0 |
-| Third-party drivers | 2 |
+| Third-party drivers | 3 |
 | Config folders suggested (ticked) | 7 (1) |
 
 The spec target is at least 90% automatic. This PC meets it.
@@ -99,6 +99,7 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Windows Application Driver | 1.2.1.0 | Microsoft Corporation | A | `Microsoft.WindowsApplicationDriver` | unknown | 6.9 MB |  |  |
 | Windows Software Development Kit - Windows 10.0.26100.9457 | 10.1.26100.9457 | Microsoft Corporation | A | `Microsoft.WindowsSDK.10.0.26100` | unknown | 2.3 GB |  |  |
 | Windows Subsystem for Linux | 3.0.5.0 |  | A | `Microsoft.WSL` | unknown | ? |  |  |
+| Windows Terminal | 1.23.20211.0 | Microsoft Corporation | A | `Microsoft.WindowsTerminal` | unknown | ? |  | recipe windows-terminal |
 | WiX Toolset v3.14.1.8722 | 3.14.1.8722 | .NET Foundation | A | `WiXToolset.WiXToolset` | unknown | 276 MB |  |  |
 | Contoso Widget Studio | 3.2.1 | Contoso Ltd | D |  | unknown | ? |  |  |
 | Windows Software Development Kit - Windows 10.0.26100.7705 | 10.1.26100.7705 | Microsoft Corporation | D |  | unknown | 96.5 MB |  |  |
@@ -121,10 +122,9 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 - Mozilla Maintenance Service (D): Installed by Firefox; it comes back when Mozilla Firefox (x64 en-US) reinstalls
 - PowerShell Extensions for SQL Server 2016 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - vs_CoreEditorFonts (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
-- Windows Feedback Hub (D)
+- Windows Feedback Hub (D): Probably comes with Windows or a driver
 - Windows SDK AddOn (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
-- Windows Terminal (A)
-- Winget Source (D)
+- Winget Source (D): Probably comes with Windows or a driver
 - WinMerge x64 (Current user, 64-bit) (A): Not opened since 2024-01-15 (Start menu, taskbar and Explorer history)
 
 ## Cleanup
@@ -149,13 +149,13 @@ Last opened is known for 1 of 80 apps; the rest show "unknown" and are never lef
 | `C:\ghcup\` | 4.2 GB | 2026-12-14 | Not copied; the reset wipes it |  |
 | `C:\rtools45\` | 3.1 GB | 2026-12-14 | Not copied; the reset wipes it |  |
 | `C:\ProgramData\chocolatey\` | 2.7 GB | 2026-12-14 | Not copied; the reset wipes it |  |
-| `C:\ProgramData\Microsoft\` | 2.2 GB | 2026-12-22 | Not copied; the reset wipes it |  |
+| `C:\ProgramData\Microsoft\` | 2.3 GB | 2026-12-23 | Not copied; the reset wipes it |  |
 | `C:\ProgramData\Package Cache\` | 1.6 GB | 2026-12-14 | Not copied; the reset wipes it | Cache or temporary files; apps rebuild them |
 | `C:\Miniconda\` | 1.6 GB | 2026-12-14 | Not copied; the reset wipes it |  |
-| `C:\Users\runneradmin\AppData\Local\ContosoOldTool\` | 1.1 GB | 2026-12-22 | Not copied; the reset wipes it | Left over from an app that isn't installed now |
-| `C:\Users\runneradmin\AppData\Local\ContosoOldTool\cache.bin` | 1.1 GB | 2026-12-22 | Not copied; the reset wipes it |  |
+| `C:\Users\runneradmin\AppData\Local\ContosoOldTool\` | 1.1 GB | 2026-12-23 | Not copied; the reset wipes it | Left over from an app that isn't installed now |
+| `C:\Users\runneradmin\AppData\Local\ContosoOldTool\cache.bin` | 1.1 GB | 2026-12-23 | Not copied; the reset wipes it |  |
 | `C:\Julia\` | 1 GB | 2026-12-13 | Not copied; the reset wipes it |  |
-| `C:\Users\runneradmin\Documents\rekit-ci-disk.iso` | 600 MB | 2026-12-22 | Left out of the bundle | Disk image; you can download it again |
+| `C:\Users\runneradmin\Documents\rekit-ci-disk.iso` | 600 MB | 2026-12-23 | Left out of the bundle | Disk image; you can download it again |
 | `C:\ghcup\ghc\9.14.2\lib\x86_64-windows-ghc-9.14.2-5179\ghc-9.14.2-774a\libHSghc-9.14.2-774a_p.a` | 570.5 MB | 2026-11-30 | Not copied; the reset wipes it |  |
 
 ## Game libraries
@@ -169,7 +169,7 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 | Include | App | Path | Size | Changed | Why |
 | --- | --- | --- | --- | --- | --- |
 | yes | Notepad++ (64-bit x64) | `%APPDATA%\Notepad++` | 27.4 KB | 2026-10-16 | Folder name matches the installed app |
-|  |  | `%USERPROFILE%\.gitconfig` | 41 B | 2026-12-22 | covered by recipe git |
+|  |  | `%USERPROFILE%\.gitconfig` | 41 B | 2026-12-23 | covered by recipe git |
 |  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.docker` | 168 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.cargo` | 171.4 MB | 2026-12-14 | No installed app matched this name |
@@ -193,20 +193,21 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-5 Ex Virtual Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
+| Microsoft Azure Network Adapter (network) | NET | Microsoft | 2.0.18.52 | oem6.inf |
+| Microsoft Azure Network Adapter Virtual Bus | MULTIFUNCTION | Microsoft | 2.0.18.52 | oem7.inf |
 | ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 21.8 GB | 149.9 GB |
+| C: (OS) | Fixed | NTFS | Windows | 21.7 GB | 149.9 GB |
 | D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
 - Cleanup: 1 app(s) weren't opened in the last 90 days and were left out. Tick them on the Apps tab to keep them.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-5 Ex Virtual Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Drivers: Network driver(s) to keep for the network rescue step: Microsoft Azure Network Adapter (Microsoft 2.0.18.52).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (600 MB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

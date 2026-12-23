@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-22T23:22:54.454295Z",
+  "capturedAt": "2026-12-23T00:02:45.0255593Z",
   "machine": {
     "name": "runnervm8z2it",
     "user": "runneradmin",
@@ -638,6 +638,20 @@
       "match": "exact (winget export)"
     },
     {
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.23.20211.0",
+      "scope": "user",
+      "category": "store",
+      "match": "exact (winget list)",
+      "recipes": [
+        "windows-terminal"
+      ]
+    },
+    {
       "id": "WiXToolset.WiXToolset",
       "name": "WiX Toolset v3.14.1.8722",
       "publisher": ".NET Foundation",
@@ -718,11 +732,6 @@
   ],
   "excluded": [
     {
-      "name": "Windows Terminal",
-      "id": "Microsoft.WindowsTerminal",
-      "tier": "A"
-    },
-    {
       "name": "WinMerge x64 (Current user, 64-bit)",
       "id": "WinMerge.WinMerge",
       "tier": "A",
@@ -785,7 +794,8 @@
     },
     {
       "name": "Windows Feedback Hub",
-      "tier": "D"
+      "tier": "D",
+      "reason": "Probably comes with Windows or a driver"
     },
     {
       "name": "Windows SDK AddOn",
@@ -794,13 +804,15 @@
     },
     {
       "name": "Winget Source",
-      "tier": "D"
+      "tier": "D",
+      "reason": "Probably comes with Windows or a driver"
     }
   ],
   "recipes": [
     "cfg-notepad",
     "git",
-    "powershell"
+    "powershell",
+    "windows-terminal"
   ],
   "suggestedConfigs": [
     {
@@ -869,10 +881,10 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-5 Ex Virtual Adapter",
-        "provider": "Mellanox Technologies Ltd.",
-        "version": "23.4.26054.1",
-        "inf": "oem5.inf"
+        "device": "Microsoft Azure Network Adapter",
+        "provider": "Microsoft",
+        "version": "2.0.18.52",
+        "inf": "oem6.inf"
       }
     ]
   },
@@ -937,7 +949,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-22T23:29:13.3346379Z",
+    "builtAt": "2026-12-23T00:07:42.8954912Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1000,6 +1012,13 @@
         "name": "PowerShell profiles",
         "dir": "configs\\powershell",
         "items": 1
+      },
+      {
+        "recipeId": "windows-terminal",
+        "name": "Windows Terminal",
+        "dir": "configs\\windows-terminal",
+        "items": 0,
+        "skipped": "WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings."
       }
     ],
     "userData": [
@@ -1049,7 +1068,7 @@
       "number": 0,
       "model": "Virtual_Disk NVME Premium",
       "sizeBytes": 161061273600,
-      "serial": "E661_B2C2_55AD_497C_A8A5_27DA_CE49_E301.",
+      "serial": "DEAB_0E15_1D1B_416B_9530_0AF9_3C16_4701.",
       "bus": "NVMe"
     },
     "notCopied": [
@@ -1080,10 +1099,16 @@
       "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
       "C:\\vcpkg (156 MB, 14,780 files): not copied.",
       "C:\\WindowsAzure (38.4 MB, 174 files): not copied.",
-      "C:\\Users\\runneradmin\\AppData\\LocalLow (36.6 KB, 50 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
+      "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
     ],
     "autounattendWritten": true,
     "priorityFile": "priority.json",
-    "problems": []
+    "problems": [
+      {
+        "severity": "warning",
+        "area": "Configs",
+        "message": "WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings."
+      }
+    ]
   }
 }

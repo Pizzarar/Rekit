@@ -1,8 +1,8 @@
 # Rekit restore report
 
-Bundle from runnervm8z2it, captured 2026-12-22 23:22 UTC. Restore started 2026-12-22 23:30 UTC, 2 run(s), last update 2026-12-22 23:34 UTC.
+Bundle from runnervm8z2it, captured 2026-12-23 00:02 UTC. Restore started 2026-12-23 00:08 UTC, 2 run(s), last update 2026-12-23 00:13 UTC.
 
-24 done, 49 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
+24 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
 
 ## Sign back in, in this order
 
@@ -101,6 +101,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install Windows Application Driver | already in place | Already installed. |
 | Install Windows Software Development Kit - Windows 10.0.26100.9457 | already in place | Already installed. |
 | Install Windows Subsystem for Linux | already in place | Already installed. |
+| Install Windows Terminal | already in place | Already installed. |
 | Install WiX Toolset v3.14.1.8722 | already in place | Already installed. |
 
 ## Portable apps

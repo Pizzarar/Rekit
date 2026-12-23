@@ -1,7 +1,7 @@
 # Rekit restore plan (dry run)
 
 Bundle: D:\RekitBundle
-Captured 2026-12-22 23:22 UTC on runnervm8z2it
+Captured 2026-12-23 00:02 UTC on runnervm8z2it
 
 
 ## Pre-flight
@@ -70,6 +70,7 @@ Captured 2026-12-22 23:22 UTC on runnervm8z2it
 - **Install Windows Application Driver**: winget install --id Microsoft.WindowsApplicationDriver --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Windows Software Development Kit - Windows 10.0.26100.9457**: winget install --id Microsoft.WindowsSDK.10.0.26100 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Windows Subsystem for Linux**: winget install --id Microsoft.WSL --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
+- **Install Windows Terminal**: winget install --id Microsoft.WindowsTerminal --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install WiX Toolset v3.14.1.8722**: winget install --id WiXToolset.WiXToolset --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 
 ## Portable apps

@@ -36,8 +36,8 @@ Scanning runnervm8z2it. This only reads; nothing on the PC changes.
   12 big items on C:; 1 kept out of the bundle (600 MB)
   Scan finished
 
-Apps to reinstall: 64  (A winget 57, B Store 0, C recipe 0, D manual 2, E portable 5)
-Excluded: 16   To confirm: 2
+Apps to reinstall: 65  (A winget 58, B Store 0, C recipe 0, D manual 2, E portable 5)
+Excluded: 15   To confirm: 2
 Game libraries: 0   Config folders ticked: 1 of 7
 User folders to copy: Desktop 1.4 KB, Documents 600 MB, Pictures 504 B, Videos 504 B, Music 504 B
 Last opened known for 1 of 80 apps; left out as unused: WinMerge x64 (Current user, 64-bit) (2024-01-15)
@@ -64,5 +64,6 @@ Building the bundle. This copies files into it and changes nothing else on this 
   Write the checklist
   Record file hashes for Verify
 Bundle built: 0 installers, 5 portable apps, 3 app configs, 5 user folders, 12 driver files, NVIDIA settings 0.
+warning: [Configs] WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings.
 Read before you wipe: D:\RekitBundle\checklist.html
 Not in the bundle: 28 item(s) on the Windows drive. The checklist lists them.
