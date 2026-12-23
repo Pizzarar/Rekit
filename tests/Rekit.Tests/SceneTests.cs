@@ -196,6 +196,74 @@ public class SceneTests
             }
     }
 
+    private static SceneModel Packed(double w = 1200, double h = 560)
+    {
+        var m = Model(Stage.Packing, w, h);
+        foreach (var i in m.Items) m.Finish(i.Id, Result.Placed);
+        m.GoTo(Stage.Packed);
+        return m;
+    }
+
+    [Theory]
+    [InlineData(1200, 560, "slap")]
+    [InlineData(1008, 263, "slap-low")]
+    [InlineData(1900, 620, "slap-wide")]
+    public void The_packed_drive_gets_one_slap_on_the_lid(int w, int h, string name)
+    {
+        var m = Packed(w, h);
+        m.Send("She's good to go!");
+        var slaps = 0;
+        for (var (t, was) = (0.0, false); t < 25; t += 1 / 30.0)
+        {
+            m.Tick(1 / 30.0);
+            if (m.SendOff is { T: > 0 } s)
+                foreach (var at in new[] { .9, 1.95, 2.3 })
+                    if (s.T >= at && s.T < at + 1 / 30.0) Draw(m, $"{name}-{at}", w, h);
+            if (m.Slapped && !was) slaps++;
+            was = m.Slapped;
+        }
+        Assert.Equal(1, slaps);
+        Assert.Null(m.SendOff);
+    }
+
+    [Fact]
+    public void The_slap_waits_until_somebody_is_looking()
+    {
+        var m = Packed();
+        m.Watched = false;
+        m.Send("She's good to go!");
+        Run(m, 60);
+        Assert.False(m.SendOff!.There);
+        m.Watched = true;
+        for (var t = 0; t < 30 * 20 && !m.Slapped; t++) m.Tick(1 / 30.0);
+        Assert.True(m.Slapped);
+    }
+
+    [Fact]
+    public void No_slap_when_something_failed_or_the_bundle_is_incomplete()
+    {
+        var m = Packed();
+        m.Trouble = true;
+        m.Send("no");
+        Assert.Null(m.SendOff);
+        m = Model(Stage.Packing);
+        m.Finish("winget:VLC", Result.Failed);
+        m.GoTo(Stage.Packed);
+        m.Send("no");
+        Assert.Null(m.SendOff);
+    }
+
+    [Fact]
+    public void Packing_again_ends_the_slap()
+    {
+        var m = Packed();
+        m.Send("She's good to go!");
+        while (!m.Slapped) m.Tick(1 / 30.0);
+        m.GoTo(Stage.Packing);
+        Assert.Null(m.SendOff);
+        Draw(m);
+    }
+
     [Fact]
     public void Pictures()
     {

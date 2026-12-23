@@ -96,6 +96,7 @@ public sealed class SceneView : FrameworkElement
         if (Scene is null) return;
         _cost.Restart();
         Scene.Still = !SystemParameters.ClientAreaAnimation && !AlwaysMove;
+        Scene.Watched = _window is { IsActive: true } || AlwaysMove;
         var software = RenderCapability.Tier >> 16 == 0;
         var fps = Scene.Still ? 3 : _window is { IsActive: false } ? 10 : software ? 12 : 30;
         var dt = _clock.Elapsed.TotalSeconds;

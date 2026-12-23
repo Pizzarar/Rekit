@@ -103,7 +103,15 @@ public static class ScenePainter
         Monitor(c, m);
         Tower(c, m);
         if (m.Stage == Stage.Done) Lodgers(c, m);
-        DriveBox(c, m);
+        if (m.SendOff is { There: true } hit)
+        {
+            c.Move(0, m.Drive.Bottom + 5);
+            c.Scale(1, 1 - .045 * hit.Dent);
+            c.Move(0, -m.Drive.Bottom - 5);
+            DriveBox(c, m);
+            c.Pop(3);
+        }
+        else DriveBox(c, m);
         if (m.Stage != Stage.Done) Scaffold(c, m);
 
         var asleep = m.Stage == Stage.Restarting;
@@ -117,6 +125,7 @@ public static class ScenePainter
         foreach (var b in m.Bits)
         {
             if (m.Stage == Stage.Done && b.N % 2 == 0) continue; // half of them have moved in
+            if (b.Crew == Crew.You && m.SendOff is { There: true } bye) { draw.Add((b.Y, () => Slap(c, m, b, bye))); continue; }
             var pose = new Pose(m.Time, b.N, b.Moving ? b.Phase : 0, b.Facing, b.Job?.Carrying == true, b.Hello > 0, false, asleep, m.Night);
             draw.Add((b.Y, () => Crews.Draw(c, b.Crew, b.X, b.Y, SceneModel.BitScale, pose)));
         }
@@ -126,6 +135,8 @@ public static class ScenePainter
         foreach (var i in m.Items) if (SceneModel.OnDesk(i.Spot) && i.Size > 0) Label(c, m, i); // over the crew, so they stay readable
 
         foreach (var p in m.Sparks) c.Box(p.Color.Fade(Math.Clamp(p.Life * 2.5, 0, 1)), p.X - p.R, p.Y - p.R, p.R * 2, p.R * 2);
+
+        if (m.SendOff is { T: > SendOff.Hit } said) Tag(c, m, m.Drive.X + m.Drive.W * .5, m.Drive.Y + 26, said.Words, "#1f7a49");
 
         var hidden = m.NotShown + m.Items.Count(i => SceneModel.OnDesk(i.Spot) && i.Size <= 0);
         if (hidden > 0) Tag(c, m, m.Mat.Right - 60, m.Mat.Bottom - 2, $"+{hidden} more", "#4b545c");
@@ -280,6 +291,30 @@ public static class ScenePainter
         c.Ring(on ? led : "#59636b", 2.4, fx, p.Y + p.H * .12, 6 * m.U);
         c.Box("#2b3137", fx - 2.6, p.Y + p.H * .12 - 9 * m.U, 5.2, 7 * m.U);
         c.Box(on ? led : "#59636b", fx - 1.2, p.Y + p.H * .12 - 9 * m.U, 2.4, 8 * m.U, 1);
+    }
+
+    /// <summary>The site manager on very long legs, clipboard over the lid.</summary>
+    private static void Slap(ICanvas c, SceneModel m, Bit b, SendOff s)
+    {
+        // The whole worker grows, the legs most of all. The boots stand in front of the drive; the body ends up level with
+        // its top edge, or a little lower in a flat window so the hard hat stays in the picture.
+        double up = Math.Clamp(s.Reach, 0, 1.1), k = SceneModel.BitScale * (1 + .75 * up);
+        var hips = Math.Max(m.Drive.Y + 4, 44);
+        var longer = ((b.Y - hips) / k - 14) * s.Reach;
+        var lean = 2 * up + 3 * s.Down - 3 * s.Raise;
+        Crews.Draw(c, Crew.You, b.X, b.Y, k, new Pose(m.Time, b.N, Hello: s.T > SendOff.Hit && s.T < SendOff.Lifted, Night: m.Night, Longer: longer, Lean: lean, Tool: false));
+
+        // The clipboard floats beside the body: upright, raised, or flat on the lid. Its near end is the hinge.
+        double sideX = b.X + (lean + 15) * k, sideY = b.Y - (longer + 15) * k;
+        double x = sideX + (m.Drive.X + 16 - sideX) * s.Down, y = sideY - 12 * s.Raise + (m.Drive.Y - 1 - sideY + 12 * s.Raise) * s.Down;
+        c.Move(x, y);
+        c.Turn(-90 - 15 * s.Raise + 90 * s.Down);
+        c.Scale(k, k);
+        c.Box("#7a4a22", -1, -8, 17, 8, 1.2);
+        c.Box("#f3f5f2", .4, -7, 13, 6, .5);
+        foreach (var line in new[] { 3.0, 6, 9 }) c.Box("#aeb7be", line, -6, .9, 4);
+        c.Box("#ff6a13", 13, -5.6, 2.6, 3.2, .7);
+        c.Pop(3);
     }
 
     private static void DriveBox(ICanvas c, SceneModel m)

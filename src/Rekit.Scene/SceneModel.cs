@@ -60,6 +60,12 @@ public sealed class SceneModel
     public double? Progress { get; set; }
     /// <summary>Something failed or the bundle is incomplete.</summary>
     public bool Trouble { get; set; }
+    /// <summary>Somebody can see the window. The send-off waits for that, because the checklist opens on top of it.</summary>
+    public bool Watched { get; set; } = true;
+    /// <summary>The clipboard is on the lid right now.</summary>
+    public bool Slapped => SendOff is { Down: >= 1 };
+    /// <summary>The slap on the packed drive, while it lasts.</summary>
+    internal SendOff? SendOff { get; private set; }
     public string PcLabel { get; set; } = "C:  Windows";
     public bool PcLabelBad { get; set; }
     public string DriveLabel { get; set; } = "RekitBundle";
@@ -216,7 +222,14 @@ public sealed class SceneModel
     {
         if (s == Stage) return;
         Stage = s;
+        SendOff = null;
         if (s is Stage.Restarting or Stage.Done or Stage.Packed or Stage.Idle or Stage.Scanning) foreach (var j in _jobs.ToList()) Land(j);
+    }
+
+    /// <summary>Everything is on the drive: the site manager gives it a slap and says these words. Not if anything failed.</summary>
+    public void Send(string words)
+    {
+        if (Stage == Stage.Packed && !Trouble && !Still && _items.All(i => i.Spot != Spot.Failed && i.Fly?.Then != Spot.Failed)) SendOff = new SendOff(words);
     }
 
     /// <summary>The scan is in: every module hops out of the PC onto the desk.</summary>
@@ -433,10 +446,13 @@ public sealed class SceneModel
 
         foreach (var j in _jobs.ToList()) Work(j, dt);
 
+        if (SendOff is { } bye) Slap(bye, dt);
+
         if (Stage != Stage.Restarting)
             foreach (var b in _bits)
             {
                 b.Hello = Math.Max(0, b.Hello - dt);
+                if (SendOff is { Seen: > LookFor } && b.Crew == Crew.You) continue;
                 if (b.Job is not null || !Walk(b, dt, 52)) continue;
                 if ((b.Rest -= dt) > 0) continue;
                 b.Rest = 1.5 + _rnd.NextDouble() * 4;
@@ -454,6 +470,38 @@ public sealed class SceneModel
             p.Y += p.Vy * dt;
             if (p.Life <= 0) Sparks.RemoveAt(k);
         }
+    }
+
+    /// <summary>Long enough for the checklist to have opened if it is going to cover the window.</summary>
+    private const double LookFor = 2;
+
+    private void Slap(SendOff s, double dt)
+    {
+        var b = _bits.First(b => b.Crew == Crew.You);
+        if (s.Seen <= LookFor)
+        {
+            s.Seen = Watched ? s.Seen + dt : 0;
+            return;
+        }
+        (b.Tx, b.Ty) = (Drive.X - 24, DeskY + 48);
+        foreach (var o in _bits)
+            if (o != b && Math.Abs(o.Tx - b.Tx) < 34) (o.Tx, o.Rest) = (b.Tx - 60 - o.N * 3, 2); // makes room
+        if (!s.There)
+        {
+            if (!Walk(b, dt, 150)) return;
+            s.T = 0;
+        }
+        (b.X, b.Y, b.Facing, b.Moving) = (b.Tx, b.Ty, 1, false); // stays put when the window is resized
+        var before = s.T;
+        s.T += dt;
+        if (before < SendOff.Hit && s.T >= SendOff.Hit)
+        {
+            Puff(Drive.X + 24, Drive.Y + 4, "#d9d2c2", 14);
+            foreach (var o in _bits) if (o != b) o.Hello = 1.2; // the crew tips its hats
+        }
+        if (!s.Over) return;
+        SendOff = null;
+        b.Rest = 1;
     }
 
     private void Work(Job j, double dt)

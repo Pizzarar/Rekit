@@ -171,6 +171,15 @@ public static class Program
         w.Width = 940; w.Height = 600; tabs.SelectedIndex = 0;
         Wait(1);
         Shot(w, theme + "-5-small");
+        w.Width = 1280; w.Height = 940;
+        vm.Scene.GoTo(Rekit.Scene.Stage.Packing);
+        foreach (var i in vm.Scene.Items) vm.Scene.Finish(i.Id, Rekit.Scene.Result.Placed);
+        vm.Scene.GoTo(Rekit.Scene.Stage.Packed);
+        (vm.Scene.Title, vm.Scene.Progress) = ("Packed and ready", 1);
+        vm.Scene.Send("She's good to go!");
+        if (!WaitFor(() => vm.Scene.Slapped, 30)) Notes.Add("CRASH nobody slapped the drive");
+        Wait(.3);
+        Shot(w, theme + "-5b-slap");
         w.Close();
         Step("closed");
         var bundle = DemoBundle(theme);

@@ -1,6 +1,6 @@
 namespace Rekit.Scene;
 
-public readonly record struct Pose(double Time, int N = 0, double Walk = 0, int Facing = 1, bool Carry = false, bool Hello = false, bool Work = false, bool Asleep = false, bool Night = false);
+public readonly record struct Pose(double Time, int N = 0, double Walk = 0, int Facing = 1, bool Carry = false, bool Hello = false, bool Work = false, bool Asleep = false, bool Night = false, double Longer = 0, double Lean = 0, bool Tool = true);
 
 /// <summary>The crew: round bodies on long legs, a hard hat, no arms. Tools float beside them.</summary>
 public static class Crews
@@ -27,7 +27,7 @@ public static class Crews
     {
         var col = Looks.CrewColor(crew);
         double w = BodyW(crew), h = BodyH(crew), st = o.Walk != 0 ? Math.Sin(o.Walk) : 0, co = o.Walk != 0 ? Math.Cos(o.Walk) : 0;
-        var leg = o.Asleep ? 1 : Build(crew).Leg - (o.Carry ? 0 : Math.Abs(st) * .9);
+        var leg = o.Asleep ? 1 : Build(crew).Leg - (o.Carry ? 0 : Math.Abs(st) * .9) + o.Longer;
         double t = -leg - h, time = o.Time + o.N;
         c.Move(x, y);
         c.Scale(scale * o.Facing, scale);
@@ -36,13 +36,14 @@ public static class Crews
         if (!o.Asleep)
             for (var q = -1; q <= 1; q += 2)
             {
-                double hx = q * w * .2, fx = hx + st * q * (o.Carry ? 3 : 5), up = o.Walk != 0 ? Math.Max(0, co * q) * 3 : 0, fy = -1.3 - up;
+                double sx = q * w * .2, hx = sx + o.Lean, fx = sx + st * q * (o.Carry ? 3 : 5), up = o.Walk != 0 ? Math.Max(0, co * q) * 3 : 0, fy = -1.3 - up;
                 double l = (leg + .4) / 2, dx = fx - hx, dy = fy + leg + 1, d = Math.Min(Math.Sqrt(dx * dx + dy * dy), l * 2 - .02);
                 var bend = Math.Min(Math.Sqrt(Math.Max(0, l * l - d * d / 4)), 3.2);
                 c.Stroke(col.Shade(q < 0 ? -.48 : -.24), 2.3, new Outline().M(hx, -leg - 1).Q((hx + fx) / 2 + bend, (fy - leg - 1) / 2, fx, fy));
                 c.Box(q < 0 ? "#1a1e22" : "#2b3137", fx - 1.7, fy - .9, 5, 2.2, 1.1);
             }
 
+        c.Move(o.Lean, 0);
         if (crew == Crew.Portable) c.Box("#39434b", -w / 2 - 2.4, t + 3, 4, h * .5, 1);
         var body = new Outline().M(-w * .36, t + 1)
             .C(-w * .42, t + h * .4, -w * .52, t + h * .5, -w * .5, t + h * .72)
@@ -60,8 +61,8 @@ public static class Crews
         c.Oval(eye, w * .26, t + h * .27, 1, shut ? .3 : 1.1);
 
         Hat(c, crew, t + .8 + (o.Hello ? -2.5 - Math.Abs(Math.Sin(time * 8)) * 1.5 : 0), w * .98, o);
-        if (!o.Carry && !o.Asleep) Tool(c, crew, w / 2 + 1.8, t + h * .78 + Math.Sin(time * 1.8) * .4, o);
-        c.Pop(2);
+        if (o.Tool && !o.Carry && !o.Asleep) Tool(c, crew, w / 2 + 1.8, t + h * .78 + Math.Sin(time * 1.8) * .4, o);
+        c.Pop(3);
     }
 
     private static void Hat(ICanvas c, Crew crew, double y, double w, Pose o)

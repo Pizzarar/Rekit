@@ -137,6 +137,7 @@ public sealed partial class MainViewModel
         // Settings come in three parts; anything a skipped part would have fetched is only listed in the manifest.
         foreach (var i in Scene.Items.Where(i => i.On && i.Spot == Spot.Desk).ToList()) Scene.Finish(i.Id, Result.Placed);
         SceneShow(Stage.Packed, incomplete ? "Incomplete: don't wipe yet" : problems > 0 ? "Packed, see the checklist" : "Packed and ready", progress: 1, trouble: incomplete);
+        Scene.Send(problems > 0 ? "Packed! Checklist first" : "She's good to go!");
     }
 
     /// <summary>
