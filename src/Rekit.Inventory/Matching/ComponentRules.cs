@@ -27,6 +27,9 @@ public static partial class ComponentRules
     [GeneratedRegex(@"^Microsoft Windows Application Compatibility Fix Database$|^Microsoft Update Health Tools$|^Update for Windows .*\(KB\d+\)$|^Windows PC Health Check$|^Microsoft Intune Management Extension$|^Teams Machine-Wide Installer$", RegexOptions.IgnoreCase)]
     private static partial Regex WindowsComponent();
 
+    [GeneratedRegex(@"^Microsoft Edge WebView2( Runtime)?$", RegexOptions.IgnoreCase)]
+    private static partial Regex WebView();
+
     private static readonly Rule[] Rules =
     [
         new(VsComponent(), VsParent(), "Visual Studio"),
@@ -37,6 +40,13 @@ public static partial class ComponentRules
     public static int Apply(IList<AppEntry> apps)
     {
         var n = 0;
+        // Windows 11 ships WebView2 and updates it in the background. In the middle of an update it can look like an
+        // ordinary app, once under its name and once more under its winget id.
+        foreach (var a in apps.Where(a => a.Include && (WebView().IsMatch(a.Name) || string.Equals(a.WingetId, "Microsoft.EdgeWebView2Runtime", StringComparison.OrdinalIgnoreCase))))
+        {
+            Leave(a, "Part of Windows; it comes back with Windows itself");
+            n++;
+        }
         foreach (var a in apps.Where(a => a.Include && a.Tier == Tier.D && a.Category is AppCategory.App or AppCategory.Runtime))
         {
             if (WindowsComponent().IsMatch(a.Name))
