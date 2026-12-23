@@ -1,7 +1,1 @@
-CRASH System.ArgumentOutOfRangeException: Specified index is out of range or child at index is null. Do not call this method if VisualChildrenCount returns zero, indicating that the Visual has no children. (Parameter 'index')
-Actual value was 0.
-   at System.Windows.FrameworkElement.GetVisualChild(Int32 index)
-   at System.Windows.Media.VisualTreeHelper.GetChild(DependencyObject reference, Int32 childIndex)
-   at Rekit.Shots.Program.Shot(Window w, String name) in D:\a\Rekit\Rekit\tools\Rekit.Shots\Program.cs:line 68
-   at Rekit.Shots.Program.Demo(String theme) in D:\a\Rekit\Rekit\tools\Rekit.Shots\Program.cs:line 136
-   at Rekit.Shots.Program.Main(String[] args) in D:\a\Rekit\Rekit\tools\Rekit.Shots\Program.cs:line 37
+no problems
