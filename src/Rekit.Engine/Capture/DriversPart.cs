@@ -33,14 +33,17 @@ public sealed class DriversPart : IBundlePart
         }
 
         var infs = TreeCopy.Files(ctx.Fs, dir, []).Count(f => f.Full.EndsWith(".inf", StringComparison.OrdinalIgnoreCase));
+        // Nothing to export only when the scan found none either; drivers that were seen but not exported are a problem.
+        var none = code == 0 && infs == 0 && ctx.Manifest.Drivers.Count == 0;
         ctx.Info.DriversExported = code == 0 && infs > 0;
         ctx.Info.DriverInfCount = infs;
         ctx.Manifest.Drivers.Exported = ctx.Info.DriversExported;
         ctx.Manifest.Drivers.Count = infs;
-        if (!ctx.Info.DriversExported)
+        if (none) ctx.Log("No third-party drivers on this PC; Windows includes the ones it uses.");
+        else if (!ctx.Info.DriversExported)
             ctx.Problem("Drivers", code == 1223
                 ? "Driver export was cancelled at the admin prompt."
-                : $"Driver export didn't finish (pnputil exit code {code}). Download your network driver to the bundle by hand as a fallback.");
+                : (code == 0 ? "Driver export finished but wrote no drivers. " : $"Driver export didn't finish (pnputil exit code {code}). ") + "Download your network driver to the bundle by hand as a fallback.");
         else ctx.Log($"Exported {infs} driver package(s).");
     }
 }

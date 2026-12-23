@@ -78,7 +78,7 @@ public sealed class TestRestore
     public RestoreContext Context(bool dryRun = false) => new()
     {
         Bundle = Layout, Manifest = Manifest, Fs = Fs, Reg = Reg, Proc = Proc, Sys = Sys, Platform = Platform, Nvidia = Nvidia,
-        Recipes = Recipes, DryRun = dryRun, LogSink = Log.Add,
+        Recipes = Recipes, DryRun = dryRun, LogSink = Log.Add, Delay = (_, _) => Task.CompletedTask,
     };
 
     public BundleContext BundleContext(BundleOptions? opt = null) => new()

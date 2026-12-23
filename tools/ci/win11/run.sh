@@ -4,6 +4,9 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); mkdir -p "$WORK" "$OUT/screens"; cd "$WORK"
 
+# Bytes the VM has read from the Windows CD so far.
+cd_bytes() { local n; n=$(echo 'info blockstats' | socat -t1 - UNIX-CONNECT:mon.sock 2>/dev/null | tr -d '\r' | sed -n 's/^cd[: ].*rd_bytes=\([0-9]*\).*/\1/p' | head -1) || true; echo "${n:-0}"; }
+
 vm() { # vm <name> <os disk> <minutes> [extra qemu args]
   local name=$1 disk=$2 mins=$3; shift 3
   rm -f mon.sock
@@ -12,9 +15,13 @@ vm() { # vm <name> <os disk> <minutes> [extra qemu args]
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=vars.fd \
     -drive if=none,id=os,file="$disk",format=qcow2,cache=unsafe,discard=unmap -device ide-hd,drive=os,bus=ide.0,bootindex=0 \
     -nic user,model=e1000e "$@" &
-  local pid=$! start=$SECONDS shot=-999
+  local pid=$! start=$SECONDS shot=-999 booted=
   while kill -0 $pid 2>/dev/null; do
-    if [ "$name" = base ] && [ $((SECONDS - start)) -lt 60 ]; then echo 'sendkey ret' | sudo socat - UNIX-CONNECT:mon.sock >/dev/null 2>&1 || true; sleep 2; continue; fi  # "press any key to boot from CD"
+    # "Press any key to boot from CD": press Enter only until the CD starts loading. One press too many lands on Setup's Cancel button.
+    if [ "$name" = base ] && [ -z "$booted" ] && [ $((SECONDS - start)) -lt 60 ]; then
+      if [ "$(cd_bytes)" -gt 30000000 ]; then booted=1; echo "CD booting after $((SECONDS - start)) s"; else echo 'sendkey ret' | socat - UNIX-CONNECT:mon.sock >/dev/null 2>&1 || true; sleep 1; fi
+      continue
+    fi
     if [ $((SECONDS - shot)) -ge 120 ]; then shot=$SECONDS
       echo "screendump $WORK/s.ppm" | socat - UNIX-CONNECT:mon.sock >/dev/null 2>&1 || true; sleep 1
       pnmtopng s.ppm > "$OUT/screens/$name-$(printf %03d $(((SECONDS - start) / 60)))min.png" 2>/dev/null || true
@@ -38,7 +45,7 @@ iso)
 base)
   mkdir -p ans; cp "$here/autounattend.xml" "$here/base.ps1" ans/; genisoimage -quiet -J -r -V REKITANS -o ans.iso ans
   cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd; qemu-img create -q -f qcow2 base.qcow2 100G
-  vm base base.qcow2 75 -drive if=none,id=cd,file=win.iso,media=cdrom,readonly=on -device ide-cd,drive=cd,bus=ide.1,bootindex=1 \
+  vm base base.qcow2 35 -drive if=none,id=cd,file=win.iso,media=cdrom,readonly=on -device ide-cd,drive=cd,bus=ide.1,bootindex=1 \
     -drive if=none,id=ans,file=ans.iso,media=cdrom,readonly=on -device ide-cd,drive=ans,bus=ide.2
   rm win.iso; cp vars.fd vars-base.fd; ls -lhs base.qcow2 ;;
 capture|restore)
