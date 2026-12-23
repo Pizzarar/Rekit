@@ -1,0 +1,5 @@
+Notepad++.Notepad++                exit 0x00000000  17s
+VideoLAN.VLC                       exit 0x00000000  26s
+voidtools.Everything               exit 0x00000000  5s
+qBittorrent.qBittorrent            exit 0x00000000  20s
+WinMerge.WinMerge                  exit 0x00000000  19s
