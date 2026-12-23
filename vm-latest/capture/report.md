@@ -1,17 +1,17 @@
 # Rekit inventory: REKIT-VM
 
-Captured 2026-12-23 16:03 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.29.380. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 17:29 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.29.380. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 19 |
-| Reinstall automatically (A, B, C, E) | 18 (95%) |
-| Tier A: winget | 16 |
+| Apps included | 21 |
+| Reinstall automatically (A, B, C, E) | 19 (90%) |
+| Tier A: winget | 17 |
 | Tier B: Microsoft Store | 1 |
 | Tier C: recipe installer | 0 |
-| Tier D: manual | 1 |
+| Tier D: manual | 2 |
 | Tier E: portable folder | 1 |
 | Excluded on review | 40 |
 | Matches to confirm | 0 |
@@ -24,6 +24,7 @@ The spec target is at least 90% automatic. This PC meets it.
 ## Manual reinstalls (Tier D)
 
 - [ ] Clipchamp 3.0.10220.0 (33F0F141-36F3-4EC2-A77D-51B53D0BA0E4): https://apps.microsoft.com/search?query=Clipchamp
+- [ ] Microsoft Edge WebView2 Runtime 122.0.2365.106: https://www.bing.com/search?q=Microsoft%20Edge%20WebView2%20Runtime%20download
 
 ## Apps
 
@@ -34,11 +35,12 @@ The spec target is at least 90% automatic. This PC meets it.
 | Microsoft Visual C++ 2015 UWP Runtime Package | 14.0.33519.0 |  | A | `Microsoft.VCLibs.14` | unknown | ? |  | runtime, installed first |
 | 7-Zip 26.06 (x64 edition) | 26.06.00.0 | Igor Pavlov | A | `7zip.7zip` | unknown | 5.8 MB |  |  |
 | App Installer | 1.29.380.0 |  | A | `Microsoft.AppInstaller` | unknown | ? |  |  |
-| Copilot | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.365Copilot` | unknown | 2.6 GB |  |  |
+| Copilot | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.365Copilot` | unknown | 2.5 GB |  |  |
 | Everything 1.4.1.1032 (x64) | 1.4.1.1032 | voidtools | A | `voidtools.Everything` | unknown | 3.2 MB |  |  |
-| Microsoft Edge | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.Edge` | unknown | 1.7 GB |  |  |
-| Microsoft OneDrive | 26.228.1122.0003 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-23 | 604.1 MB |  |  |
+| Microsoft Edge | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.Edge` | 2026-12-23 | 1.7 GB |  |  |
+| Microsoft OneDrive | 26.218.1108.0006 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-23 | 601.2 MB |  |  |
 | Microsoft Teams | 26334.1708.5530.6563 |  | A | `Microsoft.Teams` | unknown | ? |  |  |
+| Microsoft.EdgeWebView2Runtime | 122.0.2365.106 |  | A | `Microsoft.EdgeWebView2Runtime` | unknown | ? |  |  |
 | Microsoft.UI.Xaml.2.8 | 8.2501.31001.0 |  | A | `Microsoft.UI.Xaml.2.8` | unknown | ? |  |  |
 | Notepad++ (x64) | 8.9.9.1 | Notepad++ team (MSI installer) | A | `Notepad++.Notepad++` | unknown | 27.1 MB |  |  |
 | Outlook for Windows | 1.2026.1201.200 |  | A | `Microsoft.Outlook` | unknown | ? |  |  |
@@ -47,6 +49,7 @@ The spec target is at least 90% automatic. This PC meets it.
 | WindowsAppRuntime.2 | 2.7.2.0 |  | A | `Microsoft.WindowsAppRuntime.2` | unknown | ? |  |  |
 | Sysinternals Suite | 2026.12.0.0 | Microsoft Corporation | B | `9P7KNL5RWT25` | unknown | ? |  |  |
 | Clipchamp | 3.0.10220.0 | 33F0F141-36F3-4EC2-A77D-51B53D0BA0E4 | D |  | unknown | ? |  |  |
+| Microsoft Edge WebView2 Runtime | 122.0.2365.106 |  | D |  | unknown | ? |  |  |
 | HelloPortable |  |  | E | `C:\Tools\HelloPortable` | unknown | 64 KB |  |  |
 
 ### Excluded
@@ -108,7 +111,7 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 
 | Folder | Path | Size | Files | Plan (M3) |
 | --- | --- | --- | --- | --- |
-| Desktop | `C:\Users\rekit\Desktop` | 2.6 KB | 2 | Copy |
+| Desktop | `C:\Users\rekit\Desktop` | 282 B | 1 | Copy |
 | Documents | `C:\Users\rekit\Documents` | 421 B | 2 | Copy |
 | Pictures | `C:\Users\rekit\Pictures` | 504 B | 1 | Copy |
 | Videos | `C:\Users\rekit\Videos` | 504 B | 1 | Copy |
@@ -125,12 +128,12 @@ _None._
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 79.1 GB | 99.1 GB |
+| C: (OS) | Fixed | NTFS | Windows | 78.5 GB | 99.1 GB |
 | D: | Fixed | NTFS | REKITBUNDLE | 39.8 GB | 40 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
 - Drivers: No third-party network driver found: your network adapter uses a driver that ships with Windows.
-- User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (4.5 KB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
+- User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (2.2 KB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

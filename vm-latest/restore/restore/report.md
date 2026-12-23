@@ -1,8 +1,8 @@
 # Rekit restore report
 
-Bundle from REKIT-VM, captured 2026-12-24 00:03 UTC. Restore started 2026-12-24 00:04 UTC, 2 run(s), last update 2026-12-24 00:13 UTC.
+Bundle from REKIT-VM, captured 2026-12-24 01:29 UTC. Restore started 2026-12-24 01:30 UTC, 2 run(s), last update 2026-12-24 01:39 UTC.
 
-14 done, 13 already in place, 0 failed, 0 need you, 0 waiting, 0 not run yet.
+14 done, 14 already in place, 0 failed, 0 need you, 0 waiting, 0 not run yet.
 
 ## Sign back in, in this order
 
@@ -15,6 +15,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 ## Reinstall by hand
 
 - [ ] Clipchamp https://apps.microsoft.com/search?query=Clipchamp
+- [ ] Microsoft Edge WebView2 Runtime https://www.bing.com/search?q=Microsoft%20Edge%20WebView2%20Runtime%20download
 
 ## Pre-flight
 
@@ -48,6 +49,7 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install Microsoft Edge | already in place | Already installed. |
 | Install Microsoft OneDrive | already in place | Already installed. |
 | Install Microsoft Teams | already in place | Already installed. |
+| Install Microsoft.EdgeWebView2Runtime | already in place | Already installed. |
 | Install Microsoft.UI.Xaml.2.8 | already in place | Already installed. |
 | Install Notepad++ (x64) | done | Installed. |
 | Install Outlook for Windows | already in place | Already installed. |

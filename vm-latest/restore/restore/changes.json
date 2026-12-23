@@ -2,7 +2,7 @@
   "changes": [
     {
       "type": "Registry",
-      "at": "2026-12-24T00:11:19.2166116Z",
+      "at": "2026-12-24T01:38:12.5945742Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
@@ -15,7 +15,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-24T00:11:19.2366343Z",
+      "at": "2026-12-24T01:38:12.6236091Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
@@ -28,7 +28,7 @@
     },
     {
       "type": "Registry",
-      "at": "2026-12-24T00:11:19.2385617Z",
+      "at": "2026-12-24T01:38:12.6269157Z",
       "step": "settings:windows",
       "hive": "HKCU",
       "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",

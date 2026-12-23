@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "manifestCapturedAt": "2026-12-24T00:03:09.3739473Z",
-  "startedAt": "2026-12-24T00:04:39.7483622Z",
-  "updatedAt": "2026-12-24T00:13:11.0791458Z",
+  "manifestCapturedAt": "2026-12-24T01:29:00.4108495Z",
+  "startedAt": "2026-12-24T01:30:37.5484915Z",
+  "updatedAt": "2026-12-24T01:39:58.3249768Z",
   "runs": 2,
   "deferredRetries": 0,
   "finished": true,
@@ -14,8 +14,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Admin, network and winget are ready.",
-      "startedAt": "2026-12-24T00:04:56.6674207Z",
-      "finishedAt": "2026-12-24T00:09:31.7431438Z"
+      "startedAt": "2026-12-24T01:30:53.8919119Z",
+      "finishedAt": "2026-12-24T01:36:42.6304945Z"
     },
     {
       "id": "winget:Valve.Steam",
@@ -24,8 +24,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:09:31.7566084Z",
-      "finishedAt": "2026-12-24T00:10:10.6340524Z"
+      "startedAt": "2026-12-24T01:36:42.6356447Z",
+      "finishedAt": "2026-12-24T01:36:49.415752Z"
     },
     {
       "id": "winget:Bitwarden.Bitwarden",
@@ -34,8 +34,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:10:10.6355876Z",
-      "finishedAt": "2026-12-24T00:10:32.5082041Z"
+      "startedAt": "2026-12-24T01:36:49.4168752Z",
+      "finishedAt": "2026-12-24T01:37:06.8125803Z"
     },
     {
       "id": "winget:Microsoft.DotNet.Native.Runtime",
@@ -44,8 +44,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:32.5138293Z",
-      "finishedAt": "2026-12-24T00:10:34.4522402Z"
+      "startedAt": "2026-12-24T01:37:06.8145392Z",
+      "finishedAt": "2026-12-24T01:37:08.5801232Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.Desktop.14",
@@ -54,8 +54,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:34.459318Z",
-      "finishedAt": "2026-12-24T00:10:35.7196632Z"
+      "startedAt": "2026-12-24T01:37:08.5822215Z",
+      "finishedAt": "2026-12-24T01:37:09.8637758Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.14",
@@ -64,8 +64,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:35.7215727Z",
-      "finishedAt": "2026-12-24T00:10:37.174225Z"
+      "startedAt": "2026-12-24T01:37:09.8657124Z",
+      "finishedAt": "2026-12-24T01:37:11.9229387Z"
     },
     {
       "id": "winget:7zip.7zip",
@@ -74,8 +74,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:10:37.1767619Z",
-      "finishedAt": "2026-12-24T00:10:42.4850443Z"
+      "startedAt": "2026-12-24T01:37:11.9262913Z",
+      "finishedAt": "2026-12-24T01:37:20.503868Z"
     },
     {
       "id": "winget:Microsoft.AppInstaller",
@@ -84,8 +84,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:42.4861636Z",
-      "finishedAt": "2026-12-24T00:10:43.5246395Z"
+      "startedAt": "2026-12-24T01:37:20.5059121Z",
+      "finishedAt": "2026-12-24T01:37:22.1256449Z"
     },
     {
       "id": "winget:Microsoft.365Copilot",
@@ -94,8 +94,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:43.5267312Z",
-      "finishedAt": "2026-12-24T00:10:44.5734932Z"
+      "startedAt": "2026-12-24T01:37:22.1267885Z",
+      "finishedAt": "2026-12-24T01:37:23.9742518Z"
     },
     {
       "id": "winget:voidtools.Everything",
@@ -104,8 +104,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:10:44.5756388Z",
-      "finishedAt": "2026-12-24T00:10:50.6019434Z"
+      "startedAt": "2026-12-24T01:37:23.9754376Z",
+      "finishedAt": "2026-12-24T01:37:34.212699Z"
     },
     {
       "id": "winget:Microsoft.Edge",
@@ -114,8 +114,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:50.6053156Z",
-      "finishedAt": "2026-12-24T00:10:51.6251321Z"
+      "startedAt": "2026-12-24T01:37:34.2156211Z",
+      "finishedAt": "2026-12-24T01:37:35.666379Z"
     },
     {
       "id": "winget:Microsoft.OneDrive",
@@ -124,8 +124,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:51.6263801Z",
-      "finishedAt": "2026-12-24T00:10:52.5697523Z"
+      "startedAt": "2026-12-24T01:37:35.6671739Z",
+      "finishedAt": "2026-12-24T01:37:36.8615101Z"
     },
     {
       "id": "winget:Microsoft.Teams",
@@ -134,8 +134,18 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:52.571085Z",
-      "finishedAt": "2026-12-24T00:10:53.3954524Z"
+      "startedAt": "2026-12-24T01:37:36.8626609Z",
+      "finishedAt": "2026-12-24T01:37:38.4212205Z"
+    },
+    {
+      "id": "winget:Microsoft.EdgeWebView2Runtime",
+      "title": "Install Microsoft.EdgeWebView2Runtime",
+      "phase": "Apps",
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T01:37:38.4224728Z",
+      "finishedAt": "2026-12-24T01:37:39.8127009Z"
     },
     {
       "id": "winget:Microsoft.UI.Xaml.2.8",
@@ -144,8 +154,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:53.3978808Z",
-      "finishedAt": "2026-12-24T00:10:54.229519Z"
+      "startedAt": "2026-12-24T01:37:39.8141943Z",
+      "finishedAt": "2026-12-24T01:37:42.3084428Z"
     },
     {
       "id": "winget:Notepad\u002B\u002B.Notepad\u002B\u002B",
@@ -154,8 +164,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:10:54.2310505Z",
-      "finishedAt": "2026-12-24T00:10:59.6781806Z"
+      "startedAt": "2026-12-24T01:37:42.3110148Z",
+      "finishedAt": "2026-12-24T01:37:52.054781Z"
     },
     {
       "id": "winget:Microsoft.Outlook",
@@ -164,8 +174,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:10:59.6821182Z",
-      "finishedAt": "2026-12-24T00:11:00.6894272Z"
+      "startedAt": "2026-12-24T01:37:52.05657Z",
+      "finishedAt": "2026-12-24T01:37:53.0295245Z"
     },
     {
       "id": "winget:Microsoft.WindowsTerminal",
@@ -174,8 +184,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:11:00.6919821Z",
-      "finishedAt": "2026-12-24T00:11:01.5922426Z"
+      "startedAt": "2026-12-24T01:37:53.0316777Z",
+      "finishedAt": "2026-12-24T01:37:53.9742822Z"
     },
     {
       "id": "winget:Microsoft.WindowsAppRuntime.1.3",
@@ -184,8 +194,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:11:01.5936734Z",
-      "finishedAt": "2026-12-24T00:11:02.3450286Z"
+      "startedAt": "2026-12-24T01:37:53.976428Z",
+      "finishedAt": "2026-12-24T01:37:54.9986753Z"
     },
     {
       "id": "winget:Microsoft.WindowsAppRuntime.2",
@@ -194,8 +204,8 @@
       "status": "Skipped",
       "attempts": 1,
       "message": "Already installed.",
-      "startedAt": "2026-12-24T00:11:02.3477477Z",
-      "finishedAt": "2026-12-24T00:11:03.2355991Z"
+      "startedAt": "2026-12-24T01:37:55.000575Z",
+      "finishedAt": "2026-12-24T01:37:56.0039909Z"
     },
     {
       "id": "winget:9P7KNL5RWT25",
@@ -204,8 +214,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Installed.",
-      "startedAt": "2026-12-24T00:11:03.2367245Z",
-      "finishedAt": "2026-12-24T00:11:18.6518899Z"
+      "startedAt": "2026-12-24T01:37:56.0051239Z",
+      "finishedAt": "2026-12-24T01:38:12.1190469Z"
     },
     {
       "id": "portable:portable-helloportable",
@@ -214,8 +224,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Tools\\HelloPortable. Pin or shortcut it yourself if you had one.",
-      "startedAt": "2026-12-24T00:11:18.6530385Z",
-      "finishedAt": "2026-12-24T00:11:18.7798644Z"
+      "startedAt": "2026-12-24T01:38:12.121118Z",
+      "finishedAt": "2026-12-24T01:38:12.2383597Z"
     },
     {
       "id": "userdata:Desktop",
@@ -224,8 +234,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\rekit\\Desktop.",
-      "startedAt": "2026-12-24T00:11:18.7809982Z",
-      "finishedAt": "2026-12-24T00:11:18.845855Z"
+      "startedAt": "2026-12-24T01:38:12.2398698Z",
+      "finishedAt": "2026-12-24T01:38:12.304306Z"
     },
     {
       "id": "userdata:Documents",
@@ -234,8 +244,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\rekit\\Documents.",
-      "startedAt": "2026-12-24T00:11:18.8466813Z",
-      "finishedAt": "2026-12-24T00:11:18.9155136Z"
+      "startedAt": "2026-12-24T01:38:12.3051621Z",
+      "finishedAt": "2026-12-24T01:38:12.3509Z"
     },
     {
       "id": "userdata:Pictures",
@@ -244,8 +254,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\rekit\\Pictures.",
-      "startedAt": "2026-12-24T00:11:18.9163675Z",
-      "finishedAt": "2026-12-24T00:11:18.9850236Z"
+      "startedAt": "2026-12-24T01:38:12.3517699Z",
+      "finishedAt": "2026-12-24T01:38:12.4046816Z"
     },
     {
       "id": "userdata:Videos",
@@ -254,8 +264,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\rekit\\Videos.",
-      "startedAt": "2026-12-24T00:11:18.9861407Z",
-      "finishedAt": "2026-12-24T00:11:19.0721348Z"
+      "startedAt": "2026-12-24T01:38:12.4052836Z",
+      "finishedAt": "2026-12-24T01:38:12.4711401Z"
     },
     {
       "id": "userdata:Music",
@@ -264,8 +274,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "Copied to C:\\Users\\rekit\\Music.",
-      "startedAt": "2026-12-24T00:11:19.0729789Z",
-      "finishedAt": "2026-12-24T00:11:19.16177Z"
+      "startedAt": "2026-12-24T01:38:12.4719343Z",
+      "finishedAt": "2026-12-24T01:38:12.5255842Z"
     },
     {
       "id": "settings:windows",
@@ -274,8 +284,8 @@
       "status": "Done",
       "attempts": 1,
       "message": "2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.",
-      "startedAt": "2026-12-24T00:11:19.1626927Z",
-      "finishedAt": "2026-12-24T00:11:19.4558209Z"
+      "startedAt": "2026-12-24T01:38:12.5264914Z",
+      "finishedAt": "2026-12-24T01:38:12.9976177Z"
     }
   ]
 }

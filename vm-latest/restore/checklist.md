@@ -27,13 +27,14 @@ The wipe erases these. Copy anything you want to keep to another drive, or tick 
 - [ ] C:\dev (19 B, 1 files): not copied.
 - [ ] C:\RekitVM (300 B, 1 files): not copied.
 - [ ] C:\Tools (64 KB, 2 files): only partly copied.
-- [ ] C:\Users\rekit\AppData\LocalLow (320.5 KB, 38 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
+- [ ] C:\Users\rekit\AppData\LocalLow (320.3 KB, 38 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
 
 ### Apps you'll reinstall by hand
 
 Download links where Rekit knows them:
 
 - [ ] Clipchamp https://apps.microsoft.com/search?query=Clipchamp
+- [ ] Microsoft Edge WebView2 Runtime https://www.bing.com/search?q=Microsoft%20Edge%20WebView2%20Runtime%20download
 
 ### Store apps Rekit won't reinstall
 

@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 4:03:37 PM
+  Started : Wednesday, December 23, 2026 5:29:38 PM
    Source : C:\Users\rekit\Desktop\
      Dest : D:\RekitBundle\userdata\Desktop\
 
@@ -18,21 +18,21 @@
 
                Total    Copied   Skipped  Mismatch    FAILED    Extras
     Dirs :         1         1         0         0         0         0
-   Files :         2         2         0         0         0         0
-   Bytes :     2.6 k     2.6 k         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :       282       282         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           2,707,000 Bytes/sec.
-   Speed :             154.896 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 4:03:37 PM
+   Speed :             282,000 Bytes/sec.
+   Speed :              16.136 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:29:38 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 4:03:37 PM
+  Started : Wednesday, December 23, 2026 5:29:38 PM
    Source : C:\Users\rekit\Documents\
      Dest : D:\RekitBundle\userdata\Documents\
 
@@ -50,14 +50,18 @@
    Files :         2         2         0         0         0         0
    Bytes :       421       421         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Wednesday, December 23, 2026 4:03:37 PM
+
+
+   Speed :             210,500 Bytes/sec.
+   Speed :              12.045 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:29:38 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 4:03:37 PM
+  Started : Wednesday, December 23, 2026 5:29:38 PM
    Source : C:\Users\rekit\Pictures\
      Dest : D:\RekitBundle\userdata\Pictures\
 
@@ -75,14 +79,14 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Wednesday, December 23, 2026 4:03:37 PM
+   Ended : Wednesday, December 23, 2026 5:29:38 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 4:03:37 PM
+  Started : Wednesday, December 23, 2026 5:29:38 PM
    Source : C:\Users\rekit\Videos\
      Dest : D:\RekitBundle\userdata\Videos\
 
@@ -100,18 +104,14 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             504,000 Bytes/sec.
-   Speed :              28.839 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 4:03:37 PM
+   Ended : Wednesday, December 23, 2026 5:29:38 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 4:03:37 PM
+  Started : Wednesday, December 23, 2026 5:29:38 PM
    Source : C:\Users\rekit\Music\
      Dest : D:\RekitBundle\userdata\Music\
 
@@ -129,9 +129,5 @@
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             504,000 Bytes/sec.
-   Speed :              28.839 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 4:03:37 PM
+   Ended : Wednesday, December 23, 2026 5:29:38 PM
 

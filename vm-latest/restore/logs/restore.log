@@ -1,58 +1,60 @@
-16:04:56 Registered the sign-in task that resumes Rekit after a restart.
-16:04:56 [Pre-flight] Check admin rights, network and winget
-16:05:04 Updating winget (App Installer).
-16:09:31 winget v1.29.380
-16:09:31   -> Done: Admin, network and winget are ready.
-16:09:31 [Install first] Install Steam
-16:10:10   -> Done: Installed.
-16:10:10 [Install first] Install Bitwarden
-16:10:32   -> Done: Installed.
-16:10:32 [Runtimes] Install Microsoft .Net Native Runtime Package 2.2
-16:10:34   -> Skipped: Already installed.
-16:10:34 [Runtimes] Install Microsoft Visual C++ 2015 UWP Desktop Runtime Package
-16:10:35   -> Skipped: Already installed.
-16:10:35 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime Package
-16:10:37   -> Skipped: Already installed.
-16:10:37 [Apps] Install 7-Zip 26.06 (x64 edition)
-16:10:42   -> Done: Installed.
-16:10:42 [Apps] Install App Installer
-16:10:43   -> Skipped: Already installed.
-16:10:43 [Apps] Install Copilot
-16:10:44   -> Skipped: Already installed.
-16:10:44 [Apps] Install Everything 1.4.1.1032 (x64)
-16:10:50   -> Done: Installed.
-16:10:50 [Apps] Install Microsoft Edge
-16:10:51   -> Skipped: Already installed.
-16:10:51 [Apps] Install Microsoft OneDrive
-16:10:52   -> Skipped: Already installed.
-16:10:52 [Apps] Install Microsoft Teams
-16:10:53   -> Skipped: Already installed.
-16:10:53 [Apps] Install Microsoft.UI.Xaml.2.8
-16:10:54   -> Skipped: Already installed.
-16:10:54 [Apps] Install Notepad++ (x64)
-16:10:59   -> Done: Installed.
-16:10:59 [Apps] Install Outlook for Windows
-16:11:00   -> Skipped: Already installed.
-16:11:00 [Apps] Install Windows Terminal
-16:11:01   -> Skipped: Already installed.
-16:11:01 [Apps] Install WindowsAppRuntime.1.3
-16:11:02   -> Skipped: Already installed.
-16:11:02 [Apps] Install WindowsAppRuntime.2
-16:11:03   -> Skipped: Already installed.
-16:11:03 [Apps] Install Sysinternals Suite
-16:11:18   -> Done: Installed.
-16:11:18 [Portable apps] Put back HelloPortable
-16:11:18   -> Done: Copied to C:\Tools\HelloPortable. Pin or shortcut it yourself if you had one.
-16:11:18 [User folders] Copy back Desktop
-16:11:18   -> Done: Copied to C:\Users\rekit\Desktop.
-16:11:18 [User folders] Copy back Documents
-16:11:18   -> Done: Copied to C:\Users\rekit\Documents.
-16:11:18 [User folders] Copy back Pictures
-16:11:18   -> Done: Copied to C:\Users\rekit\Pictures.
-16:11:18 [User folders] Copy back Videos
-16:11:19   -> Done: Copied to C:\Users\rekit\Videos.
-16:11:19 [User folders] Copy back Music
-16:11:19   -> Done: Copied to C:\Users\rekit\Music.
-16:11:19 [Windows settings] Apply Windows settings
-16:11:19   -> Done: 2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.
-16:13:03 Registered the sign-in task that resumes Rekit after a restart.
+17:30:53 Registered the sign-in task that resumes Rekit after a restart.
+17:30:53 [Pre-flight] Check admin rights, network and winget
+17:31:02 Updating winget (App Installer).
+17:36:42 winget v1.29.380
+17:36:42   -> Done: Admin, network and winget are ready.
+17:36:42 [Install first] Install Steam
+17:36:49   -> Done: Installed.
+17:36:49 [Install first] Install Bitwarden
+17:37:06   -> Done: Installed.
+17:37:06 [Runtimes] Install Microsoft .Net Native Runtime Package 2.2
+17:37:08   -> Skipped: Already installed.
+17:37:08 [Runtimes] Install Microsoft Visual C++ 2015 UWP Desktop Runtime Package
+17:37:09   -> Skipped: Already installed.
+17:37:09 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime Package
+17:37:11   -> Skipped: Already installed.
+17:37:11 [Apps] Install 7-Zip 26.06 (x64 edition)
+17:37:20   -> Done: Installed.
+17:37:20 [Apps] Install App Installer
+17:37:22   -> Skipped: Already installed.
+17:37:22 [Apps] Install Copilot
+17:37:23   -> Skipped: Already installed.
+17:37:23 [Apps] Install Everything 1.4.1.1032 (x64)
+17:37:34   -> Done: Installed.
+17:37:34 [Apps] Install Microsoft Edge
+17:37:35   -> Skipped: Already installed.
+17:37:35 [Apps] Install Microsoft OneDrive
+17:37:36   -> Skipped: Already installed.
+17:37:36 [Apps] Install Microsoft Teams
+17:37:38   -> Skipped: Already installed.
+17:37:38 [Apps] Install Microsoft.EdgeWebView2Runtime
+17:37:39   -> Skipped: Already installed.
+17:37:39 [Apps] Install Microsoft.UI.Xaml.2.8
+17:37:42   -> Skipped: Already installed.
+17:37:42 [Apps] Install Notepad++ (x64)
+17:37:52   -> Done: Installed.
+17:37:52 [Apps] Install Outlook for Windows
+17:37:53   -> Skipped: Already installed.
+17:37:53 [Apps] Install Windows Terminal
+17:37:53   -> Skipped: Already installed.
+17:37:53 [Apps] Install WindowsAppRuntime.1.3
+17:37:54   -> Skipped: Already installed.
+17:37:55 [Apps] Install WindowsAppRuntime.2
+17:37:56   -> Skipped: Already installed.
+17:37:56 [Apps] Install Sysinternals Suite
+17:38:12   -> Done: Installed.
+17:38:12 [Portable apps] Put back HelloPortable
+17:38:12   -> Done: Copied to C:\Tools\HelloPortable. Pin or shortcut it yourself if you had one.
+17:38:12 [User folders] Copy back Desktop
+17:38:12   -> Done: Copied to C:\Users\rekit\Desktop.
+17:38:12 [User folders] Copy back Documents
+17:38:12   -> Done: Copied to C:\Users\rekit\Documents.
+17:38:12 [User folders] Copy back Pictures
+17:38:12   -> Done: Copied to C:\Users\rekit\Pictures.
+17:38:12 [User folders] Copy back Videos
+17:38:12   -> Done: Copied to C:\Users\rekit\Videos.
+17:38:12 [User folders] Copy back Music
+17:38:12   -> Done: Copied to C:\Users\rekit\Music.
+17:38:12 [Windows settings] Apply Windows settings
+17:38:12   -> Done: 2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.
+17:39:51 Registered the sign-in task that resumes Rekit after a restart.

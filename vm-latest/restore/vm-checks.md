@@ -1,11 +1,11 @@
-## Windows 11 VM: 12 of 12 checks pass
+## Windows 11 VM: 11 of 12 checks pass
 
 - pass: restore finished
 - pass: restarted and resumed by itself, once (2 sign-ins)
 - pass: reboot flag was still set at the end (loop test valid)
 - pass: resume task removed
 - pass: restore window still open
-- pass: automatic apps back: 18 of 18
+- **FAIL**: automatic apps back: 18 of 19
 - pass: Store app back
 - pass: portable app back
 - pass: Documents back
