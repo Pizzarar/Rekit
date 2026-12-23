@@ -19,7 +19,8 @@ once, in a browser, so it can push results), builds Rekit from `main`, captures 
 own virtual disk, builds a never-booted Windows 11 disk straight from the ISO in `C:\RekitTest` (no Setup
 screens), boots it, lets Rekit restore through its restarts, checks the result inside the VM, and shuts the
 VM down. Results land in `C:\RekitTest\results\<time>\` and on the `vm-results` branch on GitHub
-(`latest/summary.md`), so they can be read from anywhere. It takes about an hour; leave it running.
+(`latest/summary.md`), but only when the repo is private: they list this PC's apps, paths and disk serial.
+`-PushPublic` publishes them to a public repo anyway. It takes about an hour; leave it running.
 
 Useful switches: `-NoPush` (keep results local), `-ReuseBundle` (skip the capture), `-RebuildBase` (rebuild
 the Windows disk from the ISO), `-Iso <path>`, `-Branch <name>`, `-CaptureArgs @('--firefox')`.
@@ -28,7 +29,10 @@ The VM's local account is `rekit` / `Rekit-VM-test-1`, a throwaway that exists o
 
 GitHub's own Windows machines run the same capture and restore on every push (`.github/workflows/windows-e2e.yml`,
 results on the `ci-results` branch). They are Windows Server, without Hyper-V, the Store, an NVIDIA card or
-restarts, so the VM loop covers what they can't.
+restarts. `.github/workflows/win11-vm.yml` covers most of that gap without your PC: it installs Windows 11
+(Microsoft's evaluation ISO) in a VM on GitHub, captures it, and restores the bundle through the restore
+window into a second, fresh Windows 11, restart included (results: `vm-latest/` on `ci-results`). Run it from
+the Actions tab. The Hyper-V loop is still the only one that restores *your* apps.
 
 The rest of this page is the same loop by hand.
 

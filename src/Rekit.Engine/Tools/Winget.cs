@@ -21,6 +21,9 @@ public static class Winget
     public static List<string> ListArgs(string id, string source) =>
         ["list", "--id", id, "--exact", "--source", source, "--accept-source-agreements", "--disable-interactivity"];
 
+    public static readonly string[] SelfUpdateArgs =
+        ["upgrade", "--id", "Microsoft.AppInstaller", "--exact", "--source", "winget", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"];
+
     public static bool IsAlreadyInstalled(int code) => code is PackageAlreadyInstalled or UpdateNotApplicable or unchecked((int)0x8A15010D) or unchecked((int)0x8A15010E);
     public static bool IsReboot(int code) => code is RebootRequiredToFinish or RebootRequiredForInstall or InstallerRebootInitiated or InstallerRebootRequired or unchecked((int)0x8A15010B);
 
@@ -37,6 +40,7 @@ public static class Winget
         unchecked((int)0x8A150006) => "the app's own installer reported an error; try installing it by hand",
         unchecked((int)0x8A150008) => "the download failed; check the internet connection and press Retry failed",
         unchecked((int)0x8A150011) => "the installer didn't match winget's checksum (the vendor changed the file); try again later or install by hand",
+        unchecked((int)0x8A15005E) => "this winget is too old for the Microsoft Store; update \"App Installer\" in the Store, then press Retry failed",
         unchecked((int)0x8A150101) or unchecked((int)0x8A150103) => "the app or one of its files is in use; close it and press Retry failed",
         unchecked((int)0x8A150102) => "another install was running; press Retry failed",
         unchecked((int)0x8A150104) => "the installer needs something that isn't installed yet; press Retry failed at the end",

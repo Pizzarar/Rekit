@@ -11,12 +11,14 @@ public partial class App : Application
         if (Cli.IsCli(e.Args))
         {
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            Theme.Apply(Resources); // the password box is the one window a command line can open
             var code = await Cli.RunAsync(e.Args);
             Shutdown(code);
             return;
         }
 
         DispatcherUnhandledException += OnUnhandled;
+        Theme.Start(this);
         Window w;
         var bundle = Cli.RestoreBundle(e.Args);
         if (bundle is not null)

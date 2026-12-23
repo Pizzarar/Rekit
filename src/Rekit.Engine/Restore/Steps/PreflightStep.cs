@@ -44,6 +44,20 @@ public sealed class PreflightStep : RestoreStep
 
         // Refresh sources once so the first install doesn't stall on a stale index; failure here isn't fatal.
         await ctx.Proc.RunAsync("winget", ["source", "update", "--disable-interactivity"], TimeSpan.FromMinutes(5), ct);
+
+        // A fresh Windows 11 comes with an old winget that the Store refuses (0x8A15005E, certificate mismatch), so every
+        // Store app would fail. Update it first. winget ends itself while it's replaced, so its exit code says nothing.
+        ctx.Log("Updating winget (App Installer).");
+        await ctx.Proc.RunAsync("winget", Winget.SelfUpdateArgs, TimeSpan.FromMinutes(10), ct);
+        string? after = null;
+        for (var i = 0; i < 12; i++)
+        {
+            var v = await ctx.Proc.RunAsync("winget", ["--version"], TimeSpan.FromMinutes(1), ct);
+            if (v.Started && v.ExitCode == 0) { after = v.StdOut.Trim(); break; }
+            await ctx.Delay(TimeSpan.FromSeconds(5), ct);
+        }
+        if (after is null && await WingetReady(ctx, ct) is { } gone) return StepOutcome.Failed(gone);
+        ctx.Log("winget " + after);
         return StepOutcome.Done(notes.Count == 0 ? "Admin, network and winget are ready." : "Ready, but " + string.Join("; ", notes) + ".");
     }
 

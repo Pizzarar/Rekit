@@ -25,7 +25,7 @@ public sealed record CopyRoot(string Path, string Label);
 public sealed class BigItemScanner
 {
     /// <summary>Folders at the top of C:\ that belong to Windows or to installed programs, not to the user.</summary>
-    private static readonly HashSet<string> SystemRootFolders = new(StringComparer.OrdinalIgnoreCase)
+    public static readonly HashSet<string> SystemRootFolders = new(StringComparer.OrdinalIgnoreCase)
     {
         "Windows", "Program Files", "Program Files (x86)", "ProgramData", "Users", "Recovery", "PerfLogs",
         "System Volume Information", "Config.Msi", "OneDriveTemp", "MSOCache", "Documents and Settings", "Intel", "AMD", "NVIDIA",
@@ -163,7 +163,7 @@ public sealed class BigItemScanner
         else if (userFolder is { Include: true } || root is not null)
         {
             i.CopiedByRekit = true;
-            i.Include = i.Hint is null || i.Hint.StartsWith("Archive", StringComparison.Ordinal);
+            i.Include = i.Hint is null || i.Hint.StartsWith("Archive", StringComparison.Ordinal) || i.Hint.StartsWith("Virtual", StringComparison.Ordinal);
             i.WhatHappens = userFolder is { Include: true } ? $"Copied with {userFolder.Name}" : $"Copied as {root!.Label}";
         }
         else if (inside is not null)
@@ -244,7 +244,9 @@ public sealed class BigItemScanner
         var ext = System.IO.Path.GetExtension(name).ToLowerInvariant();
         return ext switch
         {
-            ".iso" or ".img" or ".vhd" or ".vhdx" or ".vmdk" => "Disk image; you can download it again",
+            ".iso" => "Disk image; you can download it again",
+            // These hold a machine or a backup of one, not a download: never left out unless you say so.
+            ".img" or ".vhd" or ".vhdx" or ".vmdk" or ".vdi" or ".qcow2" => "Virtual machine disk or drive image; it may hold data that exists nowhere else",
             ".exe" or ".msi" or ".msix" or ".msixbundle" or ".appx" => "Installer; you can download it again",
             ".dmp" or ".mdmp" or ".hdmp" => "Crash dump",
             ".tmp" or ".temp" or ".log" or ".etl" => "Temporary or log file",

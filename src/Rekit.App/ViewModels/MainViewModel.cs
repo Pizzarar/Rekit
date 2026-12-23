@@ -101,6 +101,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         Busy = true;
         Log.Clear();
+        SceneScanning();
         _cts = new CancellationTokenSource();
         var work = ScanSetup.NewWorkDir();
         try
@@ -113,19 +114,22 @@ public sealed partial class MainViewModel : ObservableObject
             opt.ScanStore = ScanStore;
             opt.ScanDrivers = ScanDrivers;
             opt.SuggestConfigs = SuggestConfigs;
-            var progress = new Progress<string>(s => { Status = s; Log.Add(s); });
+            var progress = new Progress<string>(s => { Status = s; Log.Add(s); Scene.Say(s); });
             _outcome = await Task.Run(() => _service.ScanAsync(opt, progress, _cts.Token));
             Load(_outcome.Result);
+            SceneReview();
             Status = $"Scan done. Review the tabs, then press Save to write the bundle to {OutDir}.";
         }
         catch (OperationCanceledException)
         {
             Status = "Scan cancelled.";
+            SceneBack();
         }
         catch (Exception ex)
         {
             Status = "Scan failed: " + ex.Message;
             Log.Add(ex.ToString());
+            SceneBack("Scan failed");
         }
         finally
         {
@@ -139,7 +143,7 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanCancel))]
     private void Cancel() => _cts?.Cancel();
 
-    private void Load(ScanResult r)
+    internal void Load(ScanResult r)
     {
         Apps.Clear();
         foreach (var a in r.Apps) Apps.Add(new AppRow(a));
@@ -327,6 +331,8 @@ public sealed partial class MainViewModel : ObservableObject
                 "Close apps first", MessageBoxButton.OKCancel, MessageBoxImage.Information) != MessageBoxResult.OK)
             return;
         Busy = true;
+        _cts = new CancellationTokenSource();
+        ScenePacking();
         try
         {
             var outcome = _outcome;
@@ -338,15 +344,25 @@ public sealed partial class MainViewModel : ObservableObject
             if (BackupFirefox && await Task.Run(AppServices.HasFirefoxProfile))
                 opt.FirefoxPassword = SecretPrompt.Ask(SecretPrompt.NewFirefoxPassword, "Back up Firefox", "Skip");
             var ctx = AppServices.BundleContext(dir, opt, log);
-            var progress = new Progress<string>(s => Status = "Building the bundle: " + s + "…");
-            await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, Rekit.Engine.Bundle.BundleBuilder.DefaultParts(), progress));
+            var parts = Rekit.Engine.Bundle.BundleBuilder.DefaultParts();
+            var progress = new PartProgress(ctx, parts.Count(p => p.Enabled(ctx)), this);
+            await Task.Run(() => Rekit.Engine.Bundle.BundleBuilder.BuildAsync(ctx, parts, progress, _cts.Token));
+            progress.Finish();
             var problems = ctx.Info.Problems.Count;
-            Status = $"Bundle saved to {dir}." + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
+            var incomplete = ctx.Info.Problems.Any(p => p.Severity == "error");
+            ScenePacked(incomplete, problems);
+            Status = (incomplete ? $"INCOMPLETE bundle in {dir}: don't wipe yet." : $"Bundle saved to {dir}.") + (problems > 0 ? $" {problems} problem(s) are listed at the top of the checklist." : "") + " Read checklist.html before you wipe.";
             AppServices.Open(File.Exists(ctx.Bundle.ChecklistHtml) ? ctx.Bundle.ChecklistHtml : files.ReportHtml);
+        }
+        catch (OperationCanceledException)
+        {
+            Status = $"Save stopped. The bundle in {OutDir} is incomplete: don't wipe yet. Press Save bundle to build it again.";
+            SceneReview("Save stopped");
         }
         catch (Exception ex)
         {
             Status = "Save failed: " + ex.Message;
+            SceneReview("Save failed");
             MessageBox.Show(ex.Message, "Couldn't save the bundle", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally

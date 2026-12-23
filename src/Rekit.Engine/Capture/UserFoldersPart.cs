@@ -26,7 +26,12 @@ public sealed class UserFoldersPart : IBundlePart
             var r = await Robocopy.RunAsync(ctx.Proc, src, dest, PathUtil.Combine(ctx.Bundle.Logs, "robocopy-userdata.log"), false, skipDirs, skipFiles, ct);
             if (!r.Success)
             {
-                ctx.Problem("User folders", $"{u.Name}: {r.Summary}. {r.Error}", "error");
+                // One locked file makes robocopy report failure although everything else was copied. Keep the folder
+                // in the bundle, marked incomplete, so restore still brings back what's there.
+                var got = ctx.Fs.DirectoryExists(dest) ? FsWalker.Measure(ctx.Fs, dest, ct: ct) : null;
+                ctx.Problem("User folders", $"{u.Name}: {r.Summary} ({got?.Files ?? 0} files are in the bundle). Look for ERROR lines in logs\\robocopy-userdata.log, close whatever has those files open and build again. {r.Error}".Trim(), "error");
+                if (got is { Files: > 0 })
+                    ctx.Info.UserData.Add(new BundledUserFolder { Name = u.Name, Dir = ctx.Bundle.Relative(dest), Files = got.Files, Bytes = got.Bytes, Verified = false });
                 continue;
             }
             var a = FsWalker.Measure(ctx.Fs, src);

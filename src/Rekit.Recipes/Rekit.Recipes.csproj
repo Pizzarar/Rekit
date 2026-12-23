@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Rekit.Core\Rekit.Core.csproj" />
-    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <EmbeddedResource Include="StarterRecipes\*.yaml" LogicalName="Rekit.Recipes.Starter.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

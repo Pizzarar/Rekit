@@ -134,6 +134,7 @@ public sealed class InventoryService
             AppClassifierHook = AppClassifier.Classify,
         };
         apps = await matcher.MatchAsync(apps, wd.Export, wd.ListRows, saved, wd.Available ? winget.SearchAsync : null, progress, ct);
+        StoreScanner.KeepMatched(apps);
 
         if (opt.PortableFolders.Count > 0)
         {

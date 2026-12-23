@@ -71,6 +71,7 @@ public static class BundleBuilder
         new Capture.NvidiaPart(),
         new Capture.DriversPart(),
         new Capture.AutounattendPart(),
+        new Capture.NotCopiedPart(),
         new Capture.ChecklistPart(),
         new Capture.IndexPart(),
     ];

@@ -10,7 +10,7 @@ public sealed class SecretPrompt : Window
 {
     private readonly PasswordBox _one = new() { Margin = new Thickness(0, 4, 0, 8), Padding = new Thickness(4) };
     private readonly PasswordBox _two = new() { Margin = new Thickness(0, 4, 0, 8), Padding = new Thickness(4) };
-    private readonly TextBlock _error = new() { Foreground = Brushes.Firebrick, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
+    private readonly TextBlock _error = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
     private readonly bool _confirm;
     public const int MinLength = 8;
     public const string TestPasswordVariable = "REKIT_TEST_PASSWORD";
@@ -20,6 +20,8 @@ public sealed class SecretPrompt : Window
     private SecretPrompt(SecretRequest req, string okLabel, string cancelLabel)
     {
         _confirm = req.Confirm;
+        Theme.Dress(this);
+        _error.SetResourceReference(TextBlock.ForegroundProperty, "BadInk");
         Title = req.Title;
         Width = 460;
         SizeToContent = SizeToContent.Height;

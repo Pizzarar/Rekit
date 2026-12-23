@@ -1,0 +1,59 @@
+name: ui-shots
+
+# Pictures of the real windows on Windows, with made-up data (light, dark, small) and from a real scan and build
+# through the capture window. Fails on a crash or a broken binding. Pictures: ui-latest/ on ci-results.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['src/Rekit.App/**', 'src/Rekit.Scene/**', 'tools/Rekit.Shots/**', '.github/workflows/ui-shots.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: '1'
+      REKIT_TEST_PASSWORD: 'ci-throwaway-password'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build tools/Rekit.Shots -c Release -o shots-bin
+      - name: Take the pictures (made-up data in light and dark, and a real scan and build)
+        timeout-minutes: 18
+        shell: pwsh
+        run: |
+          Get-Process msedge, firefox, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
+          $runs = @{ light = 240; dark = 240; real = 900 }
+          $p = @{}
+          foreach ($n in $runs.Keys) { $p[$n] = Start-Process shots-bin\Rekit.Shots.exe "ui\$n $n D:\UiBundle" -PassThru; $null = $p[$n].Handle }
+          $bad = 0
+          foreach ($n in 'light', 'dark', 'real') {
+            $done = $p[$n].WaitForExit($runs[$n] * 1000)
+            if (-not $done) { $p[$n].Kill(); "${n}: HUNG"; $bad++ } else { "${n}: exit $($p[$n].ExitCode)"; if ($p[$n].ExitCode) { $bad++ } }
+            Get-Content "ui\$n\steps.txt", "ui\$n\notes.txt" -ErrorAction Continue
+          }
+          exit $bad
+      - name: Push the pictures to the ci-results branch
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "rekit-ci"
+          git config --global user.email "rekit-ci@users.noreply.github.com"
+          git clone -q --depth 1 --branch ci-results "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" res
+          rm -rf res/ui-latest && mkdir -p res/ui-latest && cp -r ui/* res/ui-latest/
+          echo "run ${GITHUB_RUN_ID} sha ${GITHUB_SHA}" > res/ui-latest/RUN.txt
+          cd res && git add -A && git commit -qm "UI pictures ${GITHUB_RUN_ID} (${GITHUB_SHA::7})"
+          for i in 1 2 3; do git push -q origin ci-results && exit 0; git pull -q --rebase origin ci-results; done; exit 1

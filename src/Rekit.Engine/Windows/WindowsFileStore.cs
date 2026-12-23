@@ -24,8 +24,8 @@ public sealed class WindowsFileStore : IFileStore
         this.EnsureParent(path);
         // Write then swap, so a crash mid-write never leaves a half state.json.
         var tmp = path + ".tmp";
-        File.WriteAllText(tmp, text);
-        File.Move(tmp, path, overwrite: true);
+        Swap.Try(() => File.WriteAllText(tmp, text));
+        Swap.Move(tmp, path);
     }
 
     public void CopyFile(string source, string dest, bool overwrite) { this.EnsureParent(dest); File.Copy(source, dest, overwrite); }

@@ -61,6 +61,13 @@ public static class BundleVerifier
                 if (!actual.Equals(hash, StringComparison.OrdinalIgnoreCase)) problems.Add($"Changed or damaged: {rel}");
             }
         }
+        // Files that never made it into the bundle have no hash to miss, so report what the build itself said failed.
+        if (m.Bundle is null) problems.Add("Only a scan was saved here, not a full bundle. Build the bundle before you wipe.");
+        foreach (var p in (m.Bundle?.Problems ?? []).Where(p => p.Severity == "error" && p.Area != "Bundle"))
+            problems.Add($"Incomplete when built: [{p.Area}] {p.Message}");
+        // Where the bundle is now, not where it was built: it may have been moved off the OS drive since.
+        if (Rekit.Core.Paths.PathUtil.IsOnDrive(b.Root, m.Machine.OsDrive))
+            problems.Add($"The bundle is on the Windows drive ({m.Machine.OsDrive}), which the reinstall erases. Move it to another drive.");
         foreach (var u in m.Bundle?.UserData ?? [])
         {
             var dir = b.Path(u.Dir);

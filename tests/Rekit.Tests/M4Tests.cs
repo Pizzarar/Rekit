@@ -257,6 +257,19 @@ public class M4Tests
         Assert.True(t.Manifest.Drivers.Exported);
     }
 
+    [Theory]
+    [InlineData(0, 0)] // none on this PC: nothing to warn about
+    [InlineData(3, 1)] // the scan saw three but none came out
+    public async Task Drivers_export_warns_only_when_drivers_are_missing(int scanned, int warnings)
+    {
+        var t = new TestRestore { Extra = (f, _) => f == "pnputil.exe" ? TestRestore.Ok("") : null };
+        t.Manifest.Drivers.Count = scanned;
+        var ctx = t.BundleContext();
+        await new DriversPart().RunAsync(ctx, default);
+        Assert.Equal(warnings, ctx.Info.Problems.Count);
+        Assert.False(ctx.Info.DriversExported);
+    }
+
     [Fact]
     public async Task Drivers_export_uses_the_elevated_helper_when_not_admin()
     {

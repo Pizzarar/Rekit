@@ -71,7 +71,27 @@ public sealed class StoreScanner
             Include = !inbox,
         };
         app.FoundIn.Add("appx");
-        if (inbox) app.Notes.Add("Probably comes with Windows or a driver");
+        if (inbox)
+        {
+            app.Notes.Add(InboxNote);
+            app.ExcludedReason = InboxNote;
+        }
         return app;
+    }
+
+    public const string InboxNote = "Probably comes with Windows or a driver";
+
+    /// <summary>
+    /// The publisher only suggests an app came with Windows (Sysinternals, PowerToys and Minecraft are Microsoft's too).
+    /// Once winget knows exactly which package it is, reinstall it: if Windows did bring it, restore just skips it.
+    /// </summary>
+    public static void KeepMatched(IEnumerable<AppEntry> apps)
+    {
+        foreach (var a in apps.Where(a => a.ExcludedReason == InboxNote && a.WingetId is not null && (a.Match is MatchConfidence.Exact or MatchConfidence.Confirmed)))
+        {
+            a.ExcludedReason = null;
+            a.Notes.Remove(InboxNote);
+            a.Include = !a.Notes.Any(n => n.StartsWith("Game:", StringComparison.Ordinal));
+        }
     }
 }

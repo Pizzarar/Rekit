@@ -112,6 +112,9 @@ jobs:
       - name: Cleanup view checks (unused app, big file, leftover folder)
         shell: pwsh
         run: ./tools/ci/check-cleanup.ps1 -Bundle D:\RekitBundle -Out ci-out
+      - name: A locked file must fail the build and --verify, and lose only itself
+        shell: pwsh
+        run: ./tools/ci/check-locked.ps1 -Rekit .\rekit\Rekit.com -Out ci-out
       - name: Summary
         if: always()
         shell: pwsh

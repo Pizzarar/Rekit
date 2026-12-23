@@ -260,6 +260,18 @@ public class ClassifierTests
 
 public class ComponentRulesTests
 {
+    [Fact]
+    public void WebView2_is_part_of_Windows_under_either_name_and_Edge_stays()
+    {
+        var byName = new AppEntry { Key = "a", Name = "Microsoft Edge WebView2 Runtime", Category = AppCategory.App, Tier = Tier.D };
+        var byId = new AppEntry { Key = "b", Name = "Microsoft.EdgeWebView2Runtime", WingetId = "Microsoft.EdgeWebView2Runtime", Category = AppCategory.App, Tier = Tier.A };
+        var edge = new AppEntry { Key = "c", Name = "Microsoft Edge", WingetId = "Microsoft.Edge", Category = AppCategory.App, Tier = Tier.A };
+        Assert.Equal(2, ComponentRules.Apply([byName, byId, edge]));
+        Assert.False(byName.Include);
+        Assert.False(byId.Include);
+        Assert.True(edge.Include);
+    }
+
     private static AppEntry App(string name, Tier tier, string? id = null) =>
         new() { Key = name, Name = name, Tier = tier, WingetId = id, Category = AppCategory.App };
 

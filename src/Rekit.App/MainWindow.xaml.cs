@@ -10,7 +10,16 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Theme.Dress(this);
+        Bench.ModuleClicked += Vm.ToggleModule;
+        ShowBench.Click += (_, _) => ShowTheBench(ShowBench.IsChecked == true);
         Title = $"Rekit {Rekit.Inventory.CaptureWriter.ToolVersion}: capture this PC";
+    }
+
+    private void ShowTheBench(bool show)
+    {
+        BenchRow.Height = show ? new GridLength(46, GridUnitType.Star) : new GridLength(0);
+        Bench.Visibility = Splitter.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private MainViewModel Vm => (MainViewModel)DataContext;

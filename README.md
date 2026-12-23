@@ -26,6 +26,7 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm and YamlDotNet. Ships as one 
 | --- | --- |
 | Linux, every build | 201 unit tests with fakes |
 | GitHub's Windows Server 2025 machines, every push (`.github/workflows/windows-e2e.yml`) | Unit tests; `Rekit.com` output and exit codes; capture of a machine seeded with 8 apps, a fake manual app, a portable app, configs and settings; `--verify`; restore onto a fresh machine; running restore a second time; `--revert-settings`. Last run: 98.5% of apps automatic (the one manual app is the fake one), all 66 automatic apps back, 21 of 21 checks passed. Results: `ci-results` branch |
+| The same machines, when a window changes (`.github/workflows/ui-shots.yml`) | Pictures of both windows, light and dark; a real scan, a stopped build and a full build through the capture window. Pictures: `ui-latest/` on `ci-results` |
 | Windows 11 VM on Hyper-V (`tools/vm-loop.ps1`) | Store apps, restarts and the resume task, the restore window, autounattend's first sign-in start. Results: `vm-results` branch |
 | Your PC only | NVIDIA settings (a VM has no NVIDIA card), game library re-linking, your own Firefox backup |
 
@@ -131,7 +132,7 @@ needs it (untick **Restart by itself when needed** to do it yourself) and carrie
 
 **Command line:** use `Rekit.com`, which sits next to `Rekit.exe`. `Rekit.exe` is a window app, so a
 terminal doesn't wait for it or show its output; `Rekit.com` runs it, prints its output and returns its exit
-code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps).
+code (0 fine, 1 failed, 2 bad arguments, 3 restore finished with failed steps, or the build left something out).
 
 ```
 .\Rekit.com --build --out D:\RekitBundle --firefox   scan and build the bundle without the review step
@@ -176,9 +177,9 @@ RekitBundle\
 Paths in the manifest use tokens (`%APPDATA%`, `%LOCALAPPDATA%`, `%USERPROFILE%`, `%DOCUMENTS%`,
 `%SAVEDGAMES%`, ...) so they still work if your user name or profile path changes.
 
-## Not yet checked on real Windows
+## Not yet checked on a real PC
 
-Everything is covered by unit tests with fakes on Linux (177 tests). These parts haven't run against a real
+These are covered by unit tests with fakes, and some by the Windows runs in the table above, but not on a real
 PC yet; [docs/VM-TEST.md](docs/VM-TEST.md) lists how to check each one:
 
 - winget output parsing on a real machine (other languages, truncated names)
@@ -228,6 +229,10 @@ The same `dotnet test` and `dotnet publish` commands work. The WPF project build
 | Rekit.Inventory | scanners, winget matching, Windows implementations, capture writer |
 | Rekit.Recipes | YAML recipe model, loader, matcher, starter recipes |
 | Rekit.Engine | bundle build, restore engine and steps, NvAPI, checklist and autounattend |
-| Rekit.App | WPF window and command line |
+| Rekit.Scene | the workbench picture: what the crew is doing and how it's drawn, with no Windows dependency |
+| Rekit.App | WPF windows and command line |
 | Rekit.Cli | `Rekit.com`, the console front for the command line |
 | Rekit.Tests | xUnit tests against fakes |
+| tools/Rekit.Shots | CI only: opens the real windows and saves pictures of them |
+
+Headings use the Chakra Petch font (SIL Open Font License, `src/Rekit.App/Fonts/OFL.txt`).

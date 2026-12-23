@@ -1,96 +1,83 @@
 <Window x:Class="Rekit.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Rekit.App"
         xmlns:vm="clr-namespace:Rekit.App.ViewModels"
-        Title="Rekit: capture this PC" Width="1280" Height="820" MinWidth="900" MinHeight="560"
-        WindowStartupLocation="CenterScreen" FontSize="13">
+        Title="Rekit: capture this PC" Width="1280" Height="940" MinWidth="940" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
   <Window.DataContext>
     <vm:MainViewModel />
   </Window.DataContext>
-  <Window.Resources>
-    <Style TargetType="Button">
-      <Setter Property="Padding" Value="10,3" />
-      <Setter Property="Margin" Value="0,0,6,0" />
-    </Style>
-    <Style TargetType="CheckBox">
-      <Setter Property="Margin" Value="0,0,14,0" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style TargetType="DataGrid">
-      <Setter Property="AutoGenerateColumns" Value="False" />
-      <Setter Property="CanUserAddRows" Value="False" />
-      <Setter Property="CanUserDeleteRows" Value="False" />
-      <Setter Property="HeadersVisibility" Value="Column" />
-      <Setter Property="GridLinesVisibility" Value="Horizontal" />
-      <Setter Property="HorizontalGridLinesBrush" Value="#EEE" />
-      <Setter Property="RowHeaderWidth" Value="0" />
-      <Setter Property="EnableRowVirtualization" Value="True" />
-    </Style>
-  </Window.Resources>
-
-  <DockPanel Margin="12">
-    <!-- Inputs -->
-    <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-        <RowDefinition Height="Auto" />
-      </Grid.RowDefinitions>
-      <TextBlock Text="Bundle folder" VerticalAlignment="Center" Margin="0,0,8,0" />
-      <TextBox Grid.Column="1" Text="{Binding OutDir, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding NotBusy}" VerticalContentAlignment="Center" />
-      <Button Grid.Column="2" Content="Browse…" Margin="6,0,0,0" Command="{Binding BrowseOutCommand}" IsEnabled="{Binding NotBusy}" />
-      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OutDirWarning}" Foreground="#B45309" Margin="0,2,0,0" />
-
-      <TextBlock Grid.Row="2" Text="Portable apps" VerticalAlignment="Top" Margin="0,6,8,0" />
-      <ListBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding PortableFolders}" SelectedItem="{Binding SelectedPortable}" Height="44" Margin="0,4,0,0" IsEnabled="{Binding NotBusy}" />
-      <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Margin="6,4,0,0" VerticalAlignment="Top" IsEnabled="{Binding NotBusy}">
-        <Button Content="Add…" Command="{Binding AddPortableCommand}" />
-        <Button Content="Remove" Command="{Binding RemovePortableCommand}" Margin="0" />
+  <DockPanel>
+    <!-- Control band -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Band}" Padding="16,10,16,10">
+      <StackPanel>
+        <DockPanel>
+          <TextBlock Text="REKIT" Style="{StaticResource Wordmark}" Margin="0,0,20,0" />
+          <CheckBox x:Name="ShowBench" DockPanel.Dock="Right" Content="Show the crew" IsChecked="True" Style="{StaticResource BandCheck}" Margin="16,0,0,0" ToolTip="Untick to give the tables the whole window." />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0">
+            <Button Content="_Scan" Command="{Binding ScanCommand}" x:Name="ScanButton" Style="{StaticResource HotButton}" />
+            <Button Content="Save _bundle" Command="{Binding SaveCommand}" x:Name="SaveButton" Style="{StaticResource HotButton}" />
+            <Button Content="Cancel" Command="{Binding CancelCommand}" Style="{StaticResource BandButton}" Margin="0" />
+          </StackPanel>
+          <TextBlock Text="Bundle folder" VerticalAlignment="Center" Foreground="{DynamicResource BandDim}" Margin="0,0,8,0" />
+          <Button DockPanel.Dock="Right" Content="Browse…" Margin="8,0,0,0" Command="{Binding BrowseOutCommand}" IsEnabled="{Binding NotBusy}" Style="{StaticResource BandButton}" />
+          <TextBox x:Name="OutBox" AutomationProperties.Name="Bundle folder" Text="{Binding OutDir, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding NotBusy}" Height="32" />
+        </DockPanel>
+        <TextBlock Text="{Binding OutDirWarning}" Foreground="{DynamicResource BandWarn}" Margin="0,6,0,0" TextWrapping="Wrap">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Style.Triggers><DataTrigger Binding="{Binding OutDirWarning}" Value=""><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <TextBlock x:Name="StatusText" Text="{Binding Status}" Foreground="{DynamicResource BandInk}" TextWrapping="Wrap" Margin="0,8,0,4" AutomationProperties.LiveSetting="Polite" />
+        <Expander Header="Options: what to scan, portable apps, Firefox, Windows setup">
+          <StackPanel IsEnabled="{Binding NotBusy}" Margin="0,6,0,0">
+            <WrapPanel>
+              <CheckBox Content="winget search for unmatched apps" IsChecked="{Binding UseWingetSearch}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Store apps" IsChecked="{Binding ScanStore}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Drivers" IsChecked="{Binding ScanDrivers}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Suggest settings folders" IsChecked="{Binding SuggestConfigs}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Measure user folders" IsChecked="{Binding MeasureUserFolders}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Copy Downloads too" IsChecked="{Binding IncludeDownloads}" Style="{StaticResource BandCheck}" />
+              <CheckBox Content="Firefox profile, encrypted (asks for a password when you save)" IsChecked="{Binding BackupFirefox}" Style="{StaticResource BandCheck}" ToolTip="Copies the whole Firefox profile, cookies and logins included, into one password-encrypted file in the bundle." />
+              <CheckBox Content="Local account during setup (BypassNRO)" IsChecked="{Binding BypassNro}" Style="{StaticResource BandCheck}" ToolTip="Adds a line to autounattend.xml so Windows setup lets you skip the Microsoft account and internet." />
+            </WrapPanel>
+            <DockPanel Margin="0,6,0,0">
+              <TextBlock Text="Folders of portable apps" VerticalAlignment="Center" Foreground="{DynamicResource BandDim}" Margin="0,0,8,0" />
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                <Button Content="Add…" Command="{Binding AddPortableCommand}" Style="{StaticResource BandButton}" Padding="12,4" />
+                <Button Content="Remove" Command="{Binding RemovePortableCommand}" Style="{StaticResource BandButton}" Padding="12,4" Margin="0" />
+              </StackPanel>
+              <ListBox AutomationProperties.Name="Folders of portable apps" ItemsSource="{Binding PortableFolders}" SelectedItem="{Binding SelectedPortable}" Height="48" />
+            </DockPanel>
+          </StackPanel>
+        </Expander>
       </StackPanel>
+    </Border>
 
-      <WrapPanel Grid.Row="3" Grid.ColumnSpan="3" Margin="0,8,0,0" IsEnabled="{Binding NotBusy}">
-        <CheckBox Content="winget search for unmatched apps" IsChecked="{Binding UseWingetSearch}" />
-        <CheckBox Content="Store apps" IsChecked="{Binding ScanStore}" />
-        <CheckBox Content="Drivers" IsChecked="{Binding ScanDrivers}" />
-        <CheckBox Content="Local account during setup (BypassNRO)" IsChecked="{Binding BypassNro}" ToolTip="Adds a line to autounattend.xml so Windows setup lets you skip the Microsoft account and internet." />
-        <CheckBox Content="Firefox profile, encrypted (asks for a password at Save)" IsChecked="{Binding BackupFirefox}" ToolTip="Copies the whole Firefox profile, cookies and logins included, into one password-encrypted file in the bundle." />
-        <CheckBox Content="Suggest config folders" IsChecked="{Binding SuggestConfigs}" />
-        <CheckBox Content="Measure user folders" IsChecked="{Binding MeasureUserFolders}" />
-        <CheckBox Content="Copy Downloads too" IsChecked="{Binding IncludeDownloads}" />
-      </WrapPanel>
-    </Grid>
-
-    <!-- Actions and status -->
-    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-      <Button Content="Scan" Command="{Binding ScanCommand}" FontWeight="SemiBold" MinWidth="80" />
-      <Button Content="Cancel" Command="{Binding CancelCommand}" />
-      <Button Content="Save bundle" Command="{Binding SaveCommand}" FontWeight="SemiBold" MinWidth="100" />
-      <ProgressBar Width="120" Height="14" IsIndeterminate="True" Margin="6,0" Visibility="{Binding Busy, Converter={StaticResource BoolVis}}" />
-      <TextBlock Text="{Binding Status}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0,0,0" />
-    </DockPanel>
-
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition x:Name="BenchRow" Height="46*" MinHeight="0" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="54*" MinHeight="290" />
+      </Grid.RowDefinitions>
+      <local:SceneView x:Name="Bench" Scene="{Binding Scene}" />
+      <GridSplitter x:Name="Splitter" Grid.Row="1" />
+      <Border Grid.Row="2" Padding="12,4,12,12">
     <TabControl>
       <TabItem Header="Apps">
-        <DockPanel Margin="6">
-          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+        <DockPanel Margin="0">
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
             <TextBlock Text="Filter" VerticalAlignment="Center" Margin="0,0,6,0" />
-            <TextBox Width="200" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0" VerticalContentAlignment="Center" />
+            <TextBox Width="200" Height="29" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0" AutomationProperties.Name="Filter" />
             <CheckBox Content="Show excluded" IsChecked="{Binding ShowExcluded}" />
             <CheckBox Content="Only matches to confirm" IsChecked="{Binding OnlyToConfirm}" />
             <CheckBox Content="Only not opened in 90 days" IsChecked="{Binding OnlyUnused}"
                       ToolTip="Apps Windows last saw starting more than 90 days ago. They start unticked, except Steam, Bitwarden and anything on the install-first list. Apps with no record show 'unknown' and stay ticked." />
-            <TextBlock Text="Publisher" VerticalAlignment="Center" Margin="6,0,6,0" />
-            <ComboBox Width="200" ItemsSource="{Binding Publishers}" SelectedItem="{Binding SelectedPublisher}" Margin="0,0,6,0" />
-            <Button Content="Exclude publisher" Command="{Binding ExcludePublisherCommand}" />
-            <Button Content="Include publisher" Command="{Binding IncludePublisherCommand}" />
           </WrapPanel>
-          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
             <TextBlock Text="Selected rows:" VerticalAlignment="Center" Margin="0,0,6,0" />
             <Button Content="Include" Command="{Binding SetSelectedCommand}" CommandParameter="include" />
             <Button Content="Exclude" Command="{Binding SetSelectedCommand}" CommandParameter="exclude" />
@@ -98,45 +85,55 @@
             <TextBlock Text="Versions:" VerticalAlignment="Center" Margin="12,0,6,0" />
             <Button Content="Pin all" Command="{Binding PinAllCommand}" CommandParameter="pin" />
             <Button Content="Unpin all" Command="{Binding PinAllCommand}" CommandParameter="unpin" />
+            <TextBlock Text="Publisher" VerticalAlignment="Center" Margin="12,0,6,0" />
+            <ComboBox AutomationProperties.Name="Publisher" Width="180" ItemsSource="{Binding Publishers}" SelectedItem="{Binding SelectedPublisher}" Margin="0,0,6,0" />
+            <Button Content="Exclude all" Command="{Binding ExcludePublisherCommand}" />
+            <Button Content="Include all" Command="{Binding IncludePublisherCommand}" />
           </WrapPanel>
-          <TextBlock DockPanel.Dock="Bottom" Text="{Binding Counts}" Margin="0,6,0,0" Foreground="#555" />
-          <TextBlock DockPanel.Dock="Bottom" TextWrapping="Wrap" Foreground="#555" Margin="0,4,0,0"
-                     Text="Tiers: A winget · B Microsoft Store · C recipe installer · D manual (on the checklist) · E portable. Type a winget id in the winget id column to fix a match, or clear it to make the app manual. Fixes are saved to matches.json and reused next time." />
+          <TextBlock DockPanel.Dock="Bottom" Text="{Binding Counts}" TextWrapping="Wrap" ToolTip="Tiers. A: winget. B: Microsoft Store. C: recipe installer. D: manual, on the checklist. E: portable." Margin="0,6,0,0" Foreground="{DynamicResource Dim}" />
           <DataGrid x:Name="AppsGrid" ItemsSource="{Binding AppsView}" SelectionMode="Extended" SelectionChanged="AppsGrid_SelectionChanged"
                     CellEditEnding="AppsGrid_CellEditEnding" FrozenColumnCount="2">
             <DataGrid.RowStyle>
-              <Style TargetType="DataGridRow">
+              <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                 <Style.Triggers>
                   <DataTrigger Binding="{Binding Include}" Value="False">
-                    <Setter Property="Foreground" Value="#999" />
+                    <Setter Property="Foreground" Value="{DynamicResource Dim}" />
                   </DataTrigger>
                   <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
                       <Condition Binding="{Binding NeedsConfirm}" Value="True" />
                       <Condition Binding="{Binding Confirmed}" Value="False" />
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="#FFF7E0" />
+                    <Setter Property="Background" Value="{DynamicResource Warn}" />
                   </MultiDataTrigger>
                 </Style.Triggers>
               </Style>
             </DataGrid.RowStyle>
             <DataGrid.Columns>
-              <DataGridCheckBoxColumn Header="Include" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Include" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Name" Binding="{Binding Name}" IsReadOnly="True" Width="260" />
-              <DataGridTextColumn Header="Tier" Binding="{Binding Tier}" IsReadOnly="True" />
+              <DataGridTextColumn Binding="{Binding Tier}" SortMemberPath="Tier" IsReadOnly="True">
+                <DataGridTextColumn.Header>
+                  <TextBlock Text="Tier" ToolTip="A: winget. B: Microsoft Store. C: recipe installer. D: manual, on the checklist. E: portable." />
+                </DataGridTextColumn.Header>
+              </DataGridTextColumn>
               <DataGridTextColumn Header="Source" Binding="{Binding Source}" IsReadOnly="True" />
-              <DataGridTextColumn Header="winget id" Binding="{Binding WingetId, UpdateSourceTrigger=LostFocus}" Width="220" />
-              <DataGridCheckBoxColumn Header="Confirmed" Binding="{Binding Confirmed, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridTextColumn Binding="{Binding WingetId, UpdateSourceTrigger=LostFocus}" SortMemberPath="WingetId" Width="220">
+                <DataGridTextColumn.Header>
+                  <TextBlock Text="winget id (editable)" ToolTip="Type a winget id to fix a match, or clear it to make the app manual. Fixes are saved to matches.json and reused next time." />
+                </DataGridTextColumn.Header>
+              </DataGridTextColumn>
+              <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Confirmed" Binding="{Binding Confirmed, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Last opened" Binding="{Binding LastUsed}" IsReadOnly="True">
                 <DataGridTextColumn.CellStyle>
-                  <Style TargetType="DataGridCell">
+                  <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
                     <Setter Property="ToolTip" Value="{Binding LastUsedTip}" />
                   </Style>
                 </DataGridTextColumn.CellStyle>
               </DataGridTextColumn>
               <DataGridTextColumn Header="Size" Binding="{Binding Size, Converter={StaticResource Bytes}}" IsReadOnly="True" />
               <DataGridTextColumn Header="Version" Binding="{Binding Version}" IsReadOnly="True" />
-              <DataGridCheckBoxColumn Header="Pin" Binding="{Binding Pin, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Pin" Binding="{Binding Pin, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" IsReadOnly="True" Width="160" />
               <DataGridTextColumn Header="Match" Binding="{Binding MatchText}" IsReadOnly="True" Width="180" />
               <DataGridTextColumn Header="Kind" Binding="{Binding Category}" IsReadOnly="True" />
@@ -147,23 +144,23 @@
       </TabItem>
 
       <TabItem Header="Big files on C:">
-        <DockPanel Margin="6">
-          <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="#555"
+        <DockPanel Margin="0">
+          <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource Dim}"
                      Text="The biggest files and folders on the OS drive, the only drive a reset wipes. Rekit never deletes anything here. The tick only decides whether a copy goes into the bundle, and only for things the bundle would copy (inside a ticked user folder or settings folder). Installers, disk images, caches and folders left over from removed apps start unticked. Everything else on this list goes away with the reset unless you move it yourself." />
-          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+          <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
             <TextBlock Text="Selected rows:" VerticalAlignment="Center" Margin="0,0,6,0" />
             <Button Content="Copy into the bundle" Command="{Binding SetBigCommand}" CommandParameter="include" />
             <Button Content="Leave out" Command="{Binding SetBigCommand}" CommandParameter="exclude" />
           </WrapPanel>
-          <TextBlock DockPanel.Dock="Bottom" Text="{Binding BigCounts}" Margin="0,6,0,0" Foreground="#555" />
+          <TextBlock DockPanel.Dock="Bottom" Text="{Binding BigCounts}" Margin="0,6,0,0" Foreground="{DynamicResource Dim}" />
           <DataGrid x:Name="BigGrid" ItemsSource="{Binding BigItems}" SelectionMode="Extended" SelectionChanged="BigGrid_SelectionChanged">
             <DataGrid.RowStyle>
-              <Style TargetType="DataGridRow">
+              <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                 <Setter Property="ToolTip" Value="Double-click to open its folder" />
                 <EventSetter Event="MouseDoubleClick" Handler="BigRow_DoubleClick" />
                 <Style.Triggers>
                   <DataTrigger Binding="{Binding Leftover}" Value="True">
-                    <Setter Property="Background" Value="#FFF7E0" />
+                    <Setter Property="Background" Value="{DynamicResource Warn}" />
                   </DataTrigger>
                 </Style.Triggers>
               </Style>
@@ -172,7 +169,7 @@
               <DataGridTemplateColumn Header="Copy">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate>
-                    <CheckBox IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanToggle}" HorizontalAlignment="Center" Margin="0" />
+                    <CheckBox IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanToggle}" Style="{StaticResource GridCheck}" />
                   </DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
               </DataGridTemplateColumn>
@@ -187,13 +184,13 @@
         </DockPanel>
       </TabItem>
 
-      <TabItem Header="Config folders">
-        <DockPanel Margin="6">
-          <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="#555"
-                     Text="Settings folders found in AppData, your profile, My Games and Saved Games. Small folders changed in the last 90 days that match an installed app are ticked. Ticked ones are saved as simple recipes in recipes\suggested so M3 can copy them. Caches, logs, cookies and saved logins are always left out." />
+      <TabItem Header="Settings folders">
+        <DockPanel Margin="0">
+          <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource Dim}"
+                     Text="Settings folders found in AppData, your profile, My Games and Saved Games. Small folders changed in the last 90 days that match an installed app are ticked. Ticked ones are saved as simple recipes in recipes\suggested, and Save bundle copies them. Caches, logs, cookies and saved logins are always left out." />
           <DataGrid ItemsSource="{Binding Configs}">
             <DataGrid.Columns>
-              <DataGridCheckBoxColumn Header="Include" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" />
+              <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Include" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="App" Binding="{Binding App}" IsReadOnly="True" Width="200" />
               <DataGridTextColumn Header="Folder" Binding="{Binding Path}" IsReadOnly="True" Width="320" />
               <DataGridTextColumn Header="Size" Binding="{Binding Size, Converter={StaticResource Bytes}}" IsReadOnly="True" />
@@ -207,12 +204,12 @@
       </TabItem>
 
       <TabItem Header="Game libraries">
-        <DataGrid ItemsSource="{Binding Libraries}" IsReadOnly="True" Margin="6">
+        <DataGrid ItemsSource="{Binding Libraries}" IsReadOnly="True" Margin="0">
           <DataGrid.RowStyle>
-            <Style TargetType="DataGridRow">
+            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
               <Style.Triggers>
                 <DataTrigger Binding="{Binding OnOsDrive}" Value="True">
-                  <Setter Property="Background" Value="#FDECEC" />
+                  <Setter Property="Background" Value="{DynamicResource Bad}" />
                 </DataTrigger>
               </Style.Triggers>
             </Style>
@@ -220,7 +217,7 @@
           <DataGrid.Columns>
             <DataGridTextColumn Header="Launcher" Binding="{Binding Launcher}" />
             <DataGridTextColumn Header="Library" Binding="{Binding Path}" Width="300" />
-            <DataGridCheckBoxColumn Header="On OS drive" Binding="{Binding OnOsDrive}" />
+            <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="On OS drive" Binding="{Binding OnOsDrive}" />
             <DataGridTextColumn Header="Games" Binding="{Binding GameCount}" />
             <DataGridTextColumn Header="Size" Binding="{Binding SizeBytes, Converter={StaticResource Bytes}}" />
             <DataGridTextColumn Header="Re-link" Binding="{Binding Relink}" Width="180" />
@@ -229,12 +226,12 @@
       </TabItem>
 
       <TabItem Header="User folders">
-        <DataGrid ItemsSource="{Binding UserFolders}" Margin="6">
+        <DataGrid ItemsSource="{Binding UserFolders}" Margin="0">
           <DataGrid.Columns>
             <DataGridTemplateColumn Header="Copy">
               <DataGridTemplateColumn.CellTemplate>
                 <DataTemplate>
-                  <CheckBox IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanToggle}" HorizontalAlignment="Center" Margin="0" />
+                  <CheckBox IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanToggle}" Style="{StaticResource GridCheck}" />
                 </DataTemplate>
               </DataGridTemplateColumn.CellTemplate>
             </DataGridTemplateColumn>
@@ -248,9 +245,9 @@
       </TabItem>
 
       <TabItem Header="Drivers">
-        <DockPanel Margin="6">
-          <TextBlock DockPanel.Dock="Top" Margin="0,0,0,6" Foreground="#555" TextWrapping="Wrap"
-                     Text="Third-party drivers on this PC, listed only. Install GPU and chipset drivers fresh from the vendor after the reinstall. Keep the network driver handy in case Windows doesn't have one." />
+        <DockPanel Margin="0">
+          <TextBlock DockPanel.Dock="Top" Margin="0,0,0,6" Foreground="{DynamicResource Dim}" TextWrapping="Wrap"
+                     Text="Third-party drivers on this PC. Save bundle exports them all (Windows asks for permission), and a restore without internet adds them first, so the network comes up. For the newest graphics and chipset drivers, get them from the vendor afterwards." />
           <DataGrid ItemsSource="{Binding Drivers}" IsReadOnly="True">
             <DataGrid.Columns>
               <DataGridTextColumn Header="Device" Binding="{Binding DeviceName}" Width="300" />
@@ -265,7 +262,7 @@
       </TabItem>
 
       <TabItem Header="Warnings">
-        <DataGrid ItemsSource="{Binding Warnings}" IsReadOnly="True" Margin="6">
+        <DataGrid ItemsSource="{Binding Warnings}" IsReadOnly="True" Margin="0">
           <DataGrid.Columns>
             <DataGridTextColumn Header="Level" Binding="{Binding Severity}" />
             <DataGridTextColumn Header="Area" Binding="{Binding Area}" />
@@ -284,5 +281,7 @@
         <ListBox ItemsSource="{Binding Log}" Margin="6" FontFamily="Consolas" />
       </TabItem>
     </TabControl>
+      </Border>
+    </Grid>
   </DockPanel>
 </Window>

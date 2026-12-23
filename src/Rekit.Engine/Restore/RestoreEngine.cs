@@ -97,6 +97,19 @@ public sealed class RestoreEngine
         _ctx.Fs.WriteAllText(_ctx.Bundle.State, State.Serialize());
     }
 
+    /// <summary>
+    /// Between steps, a failed save is no reason to stop: the next one catches up. The first and last saves of a run
+    /// still have to work, or a restart could repeat the same steps forever.
+    /// </summary>
+    private void SaveProgress()
+    {
+        try { Save(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _ctx.Log("Couldn't save progress, carrying on: " + ex.Message);
+        }
+    }
+
     public void WriteReport()
     {
         try
@@ -152,6 +165,7 @@ public sealed class RestoreEngine
         }
 
         var reboot = false;
+        var changed = false; // a step did something this run
         foreach (var step in _steps)
         {
             ct.ThrowIfCancellationRequested();
@@ -168,7 +182,7 @@ public sealed class RestoreEngine
                 st.Attempts++;
                 st.StartedAt = DateTime.UtcNow;
                 st.Message = attempt > 1 ? "Retrying" : null;
-                Save();
+                SaveProgress();
                 StepChanged?.Invoke(st);
                 _ctx.Log($"[{step.Phase}] {step.Title}{(attempt > 1 ? " (retry)" : "")}");
                 try
@@ -179,7 +193,7 @@ public sealed class RestoreEngine
                 {
                     st.Status = StepStatus.Pending;
                     st.Message = "Stopped";
-                    Save();
+                    SaveProgress();
                     StepChanged?.Invoke(st);
                     throw;
                 }
@@ -195,12 +209,15 @@ public sealed class RestoreEngine
             st.Link = outcome.Link;
             st.FinishedAt = DateTime.UtcNow;
             reboot |= outcome.RebootRequired;
+            changed |= outcome.Status == StepStatus.Done;
             _ctx.Log($"  -> {outcome.Status}: {outcome.Message}");
-            Save();
+            SaveProgress();
             StepChanged?.Invoke(st);
         }
 
-        reboot |= _ctx.Platform.IsRebootPending();
+        // Windows' own "reboot pending" flag only counts when this run changed something. Some PCs always have it set
+        // (an updater queues a file rename at every start), and with automatic restarts that would loop forever.
+        reboot |= changed && _ctx.Platform.IsRebootPending();
         var deferred = State.Steps.Count(s => s.Status == StepStatus.Deferred);
         var keepTask = reboot || (deferred > 0 && State.DeferredRetries < opt.MaxDeferredRetries);
         if (resumeRegistered && !keepTask)
@@ -209,8 +226,8 @@ public sealed class RestoreEngine
             resumeRegistered = false;
         }
         State.Finished = !keepTask;
-        Save();
         WriteReport();
+        Save();
 
         return new RestoreResult(
             State.Steps.Count(s => s.Status == StepStatus.Done),
