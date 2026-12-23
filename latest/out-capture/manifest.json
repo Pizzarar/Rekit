@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-23T17:52:34.2444303Z",
+  "capturedAt": "2026-12-23T19:49:00.3465448Z",
   "machine": {
     "name": "runnervm8z2it",
     "user": "runneradmin",
@@ -877,7 +877,7 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
+        "device": "Mellanox ConnectX-5 Ex Virtual Adapter",
         "provider": "Mellanox Technologies Ltd.",
         "version": "23.4.26054.1",
         "inf": "oem5.inf"
@@ -945,7 +945,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-23T17:58:35.3688409Z",
+    "builtAt": "2026-12-23T19:56:02.9461757Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1093,8 +1093,8 @@
       "C:\\Strawberry (980.3 MB, 20,669 files): not copied.",
       "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
       "C:\\vcpkg (156 MB, 14,780 files): not copied.",
-      "C:\\WindowsAzure (36.8 MB, 172 files): not copied.",
-      "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
+      "C:\\WindowsAzure (42.3 MB, 174 files): not copied.",
+      "C:\\Users\\runneradmin\\AppData\\LocalLow (771.4 KB, 64 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
     ],
     "autounattendWritten": true,
     "priorityFile": "priority.json",

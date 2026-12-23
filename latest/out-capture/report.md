@@ -1,6 +1,6 @@
 # Rekit inventory: runnervm8z2it
 
-Captured 2026-12-23 17:52 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 19:49 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -170,8 +170,8 @@ Ticked items are under 200 MB and changed in the last 90 days. Caches, logs, cra
 | --- | --- | --- | --- | --- | --- |
 | yes | Notepad++ (64-bit x64) | `%APPDATA%\Notepad++` | 27.4 KB | 2026-10-16 | Folder name matches the installed app |
 |  |  | `%USERPROFILE%\.gitconfig` | 41 B | 2026-12-23 | covered by recipe git |
-|  |  | `%USERPROFILE%\.docker` | 168 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%APPDATA%\NuGet` | 210 B | 2026-12-14 | No installed app matched this name |
+|  |  | `%USERPROFILE%\.docker` | 168 B | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.cargo` | 171.4 MB | 2026-12-14 | No installed app matched this name |
 |  |  | `%LOCALAPPDATA%\AzureFunctionsTools` | 911.7 MB | 2026-12-14 | No installed app matched this name |
 |  |  | `%USERPROFILE%\.rustup` | 888.8 MB | 2026-12-14 | No installed app matched this name |
@@ -193,7 +193,7 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
+| Mellanox ConnectX-5 Ex Virtual Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
 
 ## Drives
 
@@ -206,6 +206,6 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
 - Cleanup: 1 app(s) weren't opened in the last 90 days and were left out. Tick them on the Apps tab to keep them.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-5 Ex Virtual Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (600 MB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

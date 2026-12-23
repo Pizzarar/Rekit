@@ -50,8 +50,8 @@ The wipe erases these. Copy anything you want to keep to another drive, or tick 
 - [ ] C:\Strawberry (980.3 MB, 20,669 files): not copied.
 - [ ] C:\tools (243.3 MB, 1,103 files): not copied.
 - [ ] C:\vcpkg (156 MB, 14,780 files): not copied.
-- [ ] C:\WindowsAzure (36.8 MB, 172 files): not copied.
-- [ ] C:\Users\runneradmin\AppData\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
+- [ ] C:\WindowsAzure (42.3 MB, 174 files): not copied.
+- [ ] C:\Users\runneradmin\AppData\LocalLow (771.4 KB, 64 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
 
 ### Apps you'll reinstall by hand
 

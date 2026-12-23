@@ -1,6 +1,6 @@
 # Rekit restore report
 
-Bundle from runnervm8z2it, captured 2026-12-23 17:52 UTC. Restore started 2026-12-23 17:59 UTC, 2 run(s), last update 2026-12-23 18:03 UTC.
+Bundle from runnervm8z2it, captured 2026-12-23 19:49 UTC. Restore started 2026-12-23 19:57 UTC, 2 run(s), last update 2026-12-23 20:01 UTC.
 
 24 done, 49 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
 

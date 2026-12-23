@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:58:45 PM
+  Started : Wednesday, December 23, 2026 7:56:19 PM
    Source : C:\Users\runneradmin\Desktop\
      Dest : D:\RekitBundle\userdata\Desktop\
 
@@ -21,18 +21,14 @@
    Files :         2         2         0         0         0         0
    Bytes :     1.4 k     1.4 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :           1,464,000 Bytes/sec.
-   Speed :              83.771 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:58:45 PM
+   Ended : Wednesday, December 23, 2026 7:56:19 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:58:45 PM
+  Started : Wednesday, December 23, 2026 7:56:19 PM
    Source : C:\Users\runneradmin\Documents\
      Dest : D:\RekitBundle\userdata\Documents\
 
@@ -52,18 +48,14 @@ Exc Files : C:\Users\runneradmin\Documents\rekit-ci-disk.iso
    Files :         4         3         1         0         0         0
    Bytes :  600.00 m       441  600.00 m         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             441,000 Bytes/sec.
-   Speed :              25.234 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:58:45 PM
+   Ended : Wednesday, December 23, 2026 7:56:19 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:58:45 PM
+  Started : Wednesday, December 23, 2026 7:56:19 PM
    Source : C:\Users\runneradmin\Pictures\
      Dest : D:\RekitBundle\userdata\Pictures\
 
@@ -81,18 +73,14 @@ Exc Files : C:\Users\runneradmin\Documents\rekit-ci-disk.iso
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             504,000 Bytes/sec.
-   Speed :              28.839 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:58:45 PM
+   Ended : Wednesday, December 23, 2026 7:56:19 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:58:45 PM
+  Started : Wednesday, December 23, 2026 7:56:20 PM
    Source : C:\Users\runneradmin\Videos\
      Dest : D:\RekitBundle\userdata\Videos\
 
@@ -110,14 +98,14 @@ Exc Files : C:\Users\runneradmin\Documents\rekit-ci-disk.iso
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Wednesday, December 23, 2026 5:58:45 PM
+   Ended : Wednesday, December 23, 2026 7:56:20 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:58:45 PM
+  Started : Wednesday, December 23, 2026 7:56:20 PM
    Source : C:\Users\runneradmin\Music\
      Dest : D:\RekitBundle\userdata\Music\
 
@@ -135,9 +123,5 @@ Exc Files : C:\Users\runneradmin\Documents\rekit-ci-disk.iso
    Files :         1         1         0         0         0         0
    Bytes :       504       504         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :             504,000 Bytes/sec.
-   Speed :              28.839 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:58:45 PM
+   Ended : Wednesday, December 23, 2026 7:56:20 PM
 
