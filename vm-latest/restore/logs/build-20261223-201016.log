@@ -1,0 +1,22 @@
+20:10:16 == Copy Rekit.exe into the bundle
+20:10:16 == Identify the Windows disk
+20:10:33 == Download recipe installers
+20:10:33 == Copy portable apps
+20:10:33 == Capture app configs
+20:10:33 Configs: Windows Terminal: %LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json wasn't found.
+20:10:33 == Copy user folders
+20:10:33 Copying C:\Users\rekit\Desktop (1 files)
+20:10:33 Copying C:\Users\rekit\Documents (2 files)
+20:10:33 Copying C:\Users\rekit\Pictures (1 files)
+20:10:33 Copying C:\Users\rekit\Videos (1 files)
+20:10:34 Copying C:\Users\rekit\Music (1 files)
+20:10:34 == Write the install-first list (priority.json)
+20:10:34 == Capture Windows settings
+20:10:34 == Capture NVIDIA settings
+20:10:34 No NVIDIA driver found; skipping NVIDIA settings.
+20:10:34 == Export drivers
+20:10:34 No third-party drivers on this PC; Windows includes the ones it uses.
+20:10:34 == Write autounattend.xml
+20:10:34 == List what isn't in the bundle
+20:10:34 == Write the checklist
+20:10:34 == Record file hashes for Verify

@@ -1,6 +1,6 @@
 # Rekit inventory: REKIT-VM
 
-Captured 2026-12-23 18:20 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.29.380. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 20:09 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24H2), OS drive C:. winget v1.29.380. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
@@ -13,7 +13,7 @@ Captured 2026-12-23 18:20 on `REKIT-VM` as `rekit`, Windows build 26100.1742 (24
 | Tier C: recipe installer | 0 |
 | Tier D: manual | 1 |
 | Tier E: portable folder | 1 |
-| Excluded on review | 41 |
+| Excluded on review | 40 |
 | Matches to confirm | 0 |
 | Game libraries | 0 |
 | Third-party drivers | 0 |
@@ -34,10 +34,10 @@ The spec target is at least 90% automatic. This PC meets it.
 | Microsoft Visual C++ 2015 UWP Runtime Package | 14.0.33519.0 |  | A | `Microsoft.VCLibs.14` | unknown | ? |  | runtime, installed first |
 | 7-Zip 26.06 (x64 edition) | 26.06.00.0 | Igor Pavlov | A | `7zip.7zip` | unknown | 5.8 MB |  |  |
 | App Installer | 1.29.380.0 |  | A | `Microsoft.AppInstaller` | unknown | ? |  |  |
-| Copilot | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.365Copilot` | unknown | 1.7 GB |  |  |
+| Copilot | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.365Copilot` | unknown | 2.2 GB |  |  |
 | Everything 1.4.1.1032 (x64) | 1.4.1.1032 | voidtools | A | `voidtools.Everything` | unknown | 3.2 MB |  |  |
 | Microsoft Edge | 159.0.4402.78 | Microsoft Corporation | A | `Microsoft.Edge` | 2026-12-23 | 1.7 GB |  |  |
-| Microsoft OneDrive | 26.218.1108.0006 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-23 | 601.2 MB |  |  |
+| Microsoft OneDrive | 26.228.1122.0005 | Microsoft Corporation | A | `Microsoft.OneDrive` | 2026-12-23 | 604.1 MB |  |  |
 | Microsoft Teams | 26334.1708.5530.6563 |  | A | `Microsoft.Teams` | unknown | ? |  |  |
 | Microsoft.UI.Xaml.2.8 | 8.2501.31001.0 |  | A | `Microsoft.UI.Xaml.2.8` | unknown | ? |  |  |
 | Notepad++ (x64) | 8.9.9.1 | Notepad++ team (MSI installer) | A | `Notepad++.Notepad++` | unknown | 27.1 MB |  |  |
@@ -63,7 +63,6 @@ The spec target is at least 90% automatic. This PC meets it.
 - Get Help (D): Probably comes with Windows or a driver
 - HEIFImage Extension (D): Probably comes with Windows or a driver
 - HEVCVideo Extension (D): Probably comes with Windows or a driver
-- Microsoft Edge WebView2 Runtime (A): Part of Windows; it comes back with Windows itself
 - Microsoft Solitaire Collection (D): Probably comes with Windows or a driver
 - Microsoft Sticky Notes (D): Probably comes with Windows or a driver
 - MPEG2Video Extension (D): Probably comes with Windows or a driver

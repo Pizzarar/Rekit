@@ -27,7 +27,7 @@ The wipe erases these. Copy anything you want to keep to another drive, or tick 
 - [ ] C:\dev (19 B, 1 files): not copied.
 - [ ] C:\RekitVM (300 B, 1 files): not copied.
 - [ ] C:\Tools (64 KB, 2 files): only partly copied.
-- [ ] C:\Users\rekit\AppData\LocalLow (322.7 KB, 40 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
+- [ ] C:\Users\rekit\AppData\LocalLow (320.3 KB, 38 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
 
 ### Apps you'll reinstall by hand
 

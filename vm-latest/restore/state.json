@@ -1,200 +1,281 @@
 {
   "schema": 1,
-  "manifestCapturedAt": "2026-12-24T02:20:55.5483805Z",
-  "startedAt": "2026-12-24T02:22:52.3928399Z",
-  "updatedAt": "2026-12-24T02:22:52.4080485Z",
-  "runs": 1,
+  "manifestCapturedAt": "2026-12-24T04:09:50.8991556Z",
+  "startedAt": "2026-12-24T04:11:31.1056947Z",
+  "updatedAt": "2026-12-24T04:24:12.6352473Z",
+  "runs": 2,
   "deferredRetries": 0,
-  "finished": false,
+  "finished": true,
   "steps": [
     {
       "id": "preflight",
       "title": "Check admin rights, network and winget",
       "phase": "Pre-flight",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Admin, network and winget are ready.",
+      "startedAt": "2026-12-24T04:12:14.3820346Z",
+      "finishedAt": "2026-12-24T04:20:19.6082143Z"
     },
     {
       "id": "winget:Valve.Steam",
       "title": "Install Steam",
       "phase": "Install first",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:20:19.6276412Z",
+      "finishedAt": "2026-12-24T04:20:28.4174381Z"
     },
     {
       "id": "winget:Bitwarden.Bitwarden",
       "title": "Install Bitwarden",
       "phase": "Install first",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:20:28.420927Z",
+      "finishedAt": "2026-12-24T04:20:50.8276145Z"
     },
     {
       "id": "winget:Microsoft.DotNet.Native.Runtime",
       "title": "Install Microsoft .Net Native Runtime Package 2.2",
       "phase": "Runtimes",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:20:50.8291898Z",
+      "finishedAt": "2026-12-24T04:20:52.4709996Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.Desktop.14",
       "title": "Install Microsoft Visual C\u002B\u002B 2015 UWP Desktop Runtime Package",
       "phase": "Runtimes",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:20:52.4741594Z",
+      "finishedAt": "2026-12-24T04:20:53.9608949Z"
     },
     {
       "id": "winget:Microsoft.VCLibs.14",
       "title": "Install Microsoft Visual C\u002B\u002B 2015 UWP Runtime Package",
       "phase": "Runtimes",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:20:53.9631287Z",
+      "finishedAt": "2026-12-24T04:20:55.3635919Z"
     },
     {
       "id": "winget:7zip.7zip",
       "title": "Install 7-Zip 26.06 (x64 edition)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:20:55.3684215Z",
+      "finishedAt": "2026-12-24T04:21:02.5677276Z"
     },
     {
       "id": "winget:Microsoft.AppInstaller",
       "title": "Install App Installer",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:02.5699879Z",
+      "finishedAt": "2026-12-24T04:21:04.188183Z"
     },
     {
       "id": "winget:Microsoft.365Copilot",
       "title": "Install Copilot",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:04.1904501Z",
+      "finishedAt": "2026-12-24T04:21:05.6574567Z"
     },
     {
       "id": "winget:voidtools.Everything",
       "title": "Install Everything 1.4.1.1032 (x64)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:21:05.6588132Z",
+      "finishedAt": "2026-12-24T04:21:14.9233428Z"
     },
     {
       "id": "winget:Microsoft.Edge",
       "title": "Install Microsoft Edge",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:14.9244468Z",
+      "finishedAt": "2026-12-24T04:21:17.9669243Z"
     },
     {
       "id": "winget:Microsoft.OneDrive",
       "title": "Install Microsoft OneDrive",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:17.9681502Z",
+      "finishedAt": "2026-12-24T04:21:19.7479405Z"
     },
     {
       "id": "winget:Microsoft.Teams",
       "title": "Install Microsoft Teams",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:19.7495096Z",
+      "finishedAt": "2026-12-24T04:21:21.8903631Z"
     },
     {
       "id": "winget:Microsoft.UI.Xaml.2.8",
       "title": "Install Microsoft.UI.Xaml.2.8",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:21.8925842Z",
+      "finishedAt": "2026-12-24T04:21:23.7784948Z"
     },
     {
       "id": "winget:Notepad\u002B\u002B.Notepad\u002B\u002B",
       "title": "Install Notepad\u002B\u002B (x64)",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:21:23.7801555Z",
+      "finishedAt": "2026-12-24T04:21:36.3316028Z"
     },
     {
       "id": "winget:Microsoft.Outlook",
       "title": "Install Outlook for Windows",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:36.3334012Z",
+      "finishedAt": "2026-12-24T04:21:39.6909827Z"
     },
     {
       "id": "winget:Microsoft.WindowsTerminal",
       "title": "Install Windows Terminal",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:39.6945103Z",
+      "finishedAt": "2026-12-24T04:21:42.1618085Z"
     },
     {
       "id": "winget:Microsoft.WindowsAppRuntime.1.3",
       "title": "Install WindowsAppRuntime.1.3",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:42.163678Z",
+      "finishedAt": "2026-12-24T04:21:45.4771659Z"
     },
     {
       "id": "winget:Microsoft.WindowsAppRuntime.2",
       "title": "Install WindowsAppRuntime.2",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Skipped",
+      "attempts": 1,
+      "message": "Already installed.",
+      "startedAt": "2026-12-24T04:21:45.478471Z",
+      "finishedAt": "2026-12-24T04:21:48.5305714Z"
     },
     {
       "id": "winget:9P7KNL5RWT25",
       "title": "Install Sysinternals Suite",
       "phase": "Apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Installed.",
+      "startedAt": "2026-12-24T04:21:48.5314312Z",
+      "finishedAt": "2026-12-24T04:22:11.462065Z"
     },
     {
       "id": "portable:portable-helloportable",
       "title": "Put back HelloPortable",
       "phase": "Portable apps",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Tools\\HelloPortable. Pin or shortcut it yourself if you had one.",
+      "startedAt": "2026-12-24T04:22:11.4662367Z",
+      "finishedAt": "2026-12-24T04:22:12.174867Z"
     },
     {
       "id": "userdata:Desktop",
       "title": "Copy back Desktop",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Desktop.",
+      "startedAt": "2026-12-24T04:22:12.1764637Z",
+      "finishedAt": "2026-12-24T04:22:12.2769899Z"
     },
     {
       "id": "userdata:Documents",
       "title": "Copy back Documents",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Documents.",
+      "startedAt": "2026-12-24T04:22:12.2780467Z",
+      "finishedAt": "2026-12-24T04:22:12.3871459Z"
     },
     {
       "id": "userdata:Pictures",
       "title": "Copy back Pictures",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Pictures.",
+      "startedAt": "2026-12-24T04:22:12.3878384Z",
+      "finishedAt": "2026-12-24T04:22:12.5452608Z"
     },
     {
       "id": "userdata:Videos",
       "title": "Copy back Videos",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Videos.",
+      "startedAt": "2026-12-24T04:22:12.5461375Z",
+      "finishedAt": "2026-12-24T04:22:12.6840255Z"
     },
     {
       "id": "userdata:Music",
       "title": "Copy back Music",
       "phase": "User folders",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "Copied to C:\\Users\\rekit\\Music.",
+      "startedAt": "2026-12-24T04:22:12.6860335Z",
+      "finishedAt": "2026-12-24T04:22:12.8100666Z"
     },
     {
       "id": "settings:windows",
       "title": "Apply Windows settings",
       "phase": "Windows settings",
-      "status": "Pending",
-      "attempts": 0
+      "status": "Done",
+      "attempts": 1,
+      "message": "2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.",
+      "startedAt": "2026-12-24T04:22:12.8111501Z",
+      "finishedAt": "2026-12-24T04:22:13.4885333Z"
     }
   ]
 }
