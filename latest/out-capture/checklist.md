@@ -49,7 +49,7 @@ The wipe erases these. Copy anything you want to keep to another drive, or tick 
 - [ ] C:\Strawberry (980.3 MB, 20,669 files): not copied.
 - [ ] C:\tools (243.3 MB, 1,103 files): only partly copied.
 - [ ] C:\vcpkg (156 MB, 14,780 files): not copied.
-- [ ] C:\WindowsAzure (38.4 MB, 174 files): not copied.
+- [ ] C:\WindowsAzure (36.8 MB, 172 files): not copied.
 - [ ] C:\Users\runneradmin\AppData\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves.
 
 ### Apps you'll reinstall by hand
@@ -67,7 +67,7 @@ Rekit takes these to be part of Windows or a driver. If you installed one yourse
 
 - [ ] Make the Windows installer on a separate USB stick (Microsoft's Media Creation Tool), not on the bundle drive.
 - [ ] Copy autounattend.xml from the bundle to the root of that USB stick. It skips the licence and privacy pages and starts Rekit after your first sign-in. It doesn't choose a disk; setup still asks.
-- [ ] Wipe only the Windows disk: disk 0, Virtual_Disk NVME Premium, 150 GB, NVMe, serial DEAB_0E15_1D1B_416B_9530_0AF9_3C16_4701.. In setup's disk list, delete only that disk's partitions.
+- [ ] Wipe only the Windows disk: disk 0, Msft Virtual Disk, 150 GB, SAS. In setup's disk list, delete only that disk's partitions.
 - [ ] Safest: unplug every other drive during setup. Plug the bundle drive back in before the first sign-in so Rekit can start.
 - [ ] Use a network cable so winget can download apps straight away.
 

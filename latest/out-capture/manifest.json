@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-23T00:02:45.0255593Z",
+  "capturedAt": "2026-12-23T01:05:17.3682379Z",
   "machine": {
     "name": "runnervm8z2it",
     "user": "runneradmin",
@@ -881,10 +881,10 @@
     "count": 12,
     "network": [
       {
-        "device": "Microsoft Azure Network Adapter",
-        "provider": "Microsoft",
-        "version": "2.0.18.52",
-        "inf": "oem6.inf"
+        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
+        "provider": "Mellanox Technologies Ltd.",
+        "version": "23.4.26054.1",
+        "inf": "oem5.inf"
       }
     ]
   },
@@ -949,7 +949,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-23T00:07:42.8954912Z",
+    "builtAt": "2026-12-23T01:10:12.7013901Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1066,10 +1066,9 @@
     "osDisk": {
       "otherDrives": [],
       "number": 0,
-      "model": "Virtual_Disk NVME Premium",
+      "model": "Msft Virtual Disk",
       "sizeBytes": 161061273600,
-      "serial": "DEAB_0E15_1D1B_416B_9530_0AF9_3C16_4701.",
-      "bus": "NVMe"
+      "bus": "SAS"
     },
     "notCopied": [
       "C:\\Users\\runneradmin\\Downloads (282 B, 1 files): Downloads isn't ticked.",
@@ -1098,7 +1097,7 @@
       "C:\\Strawberry (980.3 MB, 20,669 files): not copied.",
       "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
       "C:\\vcpkg (156 MB, 14,780 files): not copied.",
-      "C:\\WindowsAzure (38.4 MB, 174 files): not copied.",
+      "C:\\WindowsAzure (36.8 MB, 172 files): not copied.",
       "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
     ],
     "autounattendWritten": true,
