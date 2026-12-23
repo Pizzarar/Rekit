@@ -26,7 +26,7 @@ Scanning runnervm8z2it. This only reads; nothing on the PC changes.
   winget search 16/16: Windows Software Development Kit - Windows 10.0.26100.7705
   Reading portable folders
   Matching recipes
-  Left out 12 component(s) that come back with their parent app
+  Left out 13 component(s) that come back with their parent app
   Checking when each app was last opened
   Last opened known for 1 of 80 apps (Prefetch unreadable; run as administrator for more); 1 not opened in 90 days left out
   Listing third-party drivers
@@ -36,8 +36,8 @@ Scanning runnervm8z2it. This only reads; nothing on the PC changes.
   12 big items on C:; 1 kept out of the bundle (600 MB)
   Scan finished
 
-Apps to reinstall: 65  (A winget 58, B Store 0, C recipe 0, D manual 2, E portable 5)
-Excluded: 15   To confirm: 2
+Apps to reinstall: 64  (A winget 57, B Store 0, C recipe 0, D manual 2, E portable 5)
+Excluded: 16   To confirm: 2
 Game libraries: 0   Config folders ticked: 1 of 7
 User folders to copy: Desktop 1.4 KB, Documents 600 MB, Pictures 504 B, Videos 504 B, Music 504 B
 Last opened known for 1 of 80 apps; left out as unused: WinMerge x64 (Current user, 64-bit) (2024-01-15)

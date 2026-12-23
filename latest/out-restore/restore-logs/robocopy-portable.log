@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:15:50 PM
+  Started : Wednesday, December 23, 2026 5:58:41 PM
    Source : C:\Tools\Apache24\
      Dest : D:\RekitBundle\portable\portable-apache24\
 
@@ -20,19 +20,19 @@
     Dirs :        18        18         0         0         0         0
    Files :       821       821         0         0         0         0
    Bytes :   34.97 m   34.97 m         0         0         0         0
-   Times :   0:00:47   0:00:02                       0:00:00   0:00:00
+   Times :   0:00:46   0:00:02                       0:00:00   0:00:00
 
 
-   Speed :           13,602,514 Bytes/sec.
-   Speed :              778.342 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:15:53 PM
+   Speed :           13,981,081 Bytes/sec.
+   Speed :              800.004 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:58:44 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:15:53 PM
+  Started : Wednesday, December 23, 2026 5:58:44 PM
    Source : C:\Tools\HelloPortable\
      Dest : D:\RekitBundle\portable\portable-helloportable\
 
@@ -50,14 +50,18 @@
    Files :         2         2         0         0         0         0
    Bytes :    64.0 k    64.0 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-   Ended : Wednesday, December 23, 2026 5:15:53 PM
+
+
+   Speed :           65,562,000 Bytes/sec.
+   Speed :            3,751.488 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:58:44 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:15:53 PM
+  Started : Wednesday, December 23, 2026 5:58:44 PM
    Source : C:\Tools\nginx-1.31.11\
      Dest : D:\RekitBundle\portable\portable-nginx\
 
@@ -77,16 +81,16 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           250,667,806 Bytes/sec.
-   Speed :            14,343.327 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:15:53 PM
+   Speed :           131,706,813 Bytes/sec.
+   Speed :             7,536.324 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:58:44 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:15:53 PM
+  Started : Wednesday, December 23, 2026 5:58:44 PM
    Source : C:\Tools\php\
      Dest : D:\RekitBundle\portable\portable-php\
 
@@ -106,16 +110,16 @@
    Times :   0:00:09   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           192,676,183 Bytes/sec.
-   Speed :            11,025.020 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:15:54 PM
+   Speed :           186,623,528 Bytes/sec.
+   Speed :            10,678.684 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:58:45 PM
 
 
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:15:54 PM
+  Started : Wednesday, December 23, 2026 5:58:45 PM
    Source : C:\Tools\zstd\
      Dest : D:\RekitBundle\portable\portable-zstd\
 
@@ -135,7 +139,7 @@
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
 
 
-   Speed :           79,004,321 Bytes/sec.
-   Speed :            4,520.664 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:15:54 PM
+   Speed :           71,358,741 Bytes/sec.
+   Speed :            4,083.180 MegaBytes/min.
+   Ended : Wednesday, December 23, 2026 5:58:45 PM
 

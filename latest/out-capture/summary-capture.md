@@ -1,6 +1,6 @@
 ## Capture
 
-Apps: 65  (A 58, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  excluded: 15
+Apps: 64  (A 57, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  excluded: 16
 
 ### Tier D (manual)
 
@@ -16,6 +16,7 @@ Apps: 65  (A 58, B 0, C 0, D 2, E 5)  automatic: **96.9%**  to confirm: 2  exclu
 
 - IIS 10.0 Express (D)
 - Microsoft .NET SDK 11.0.101 (x64) from Visual Studio (D)
+- Microsoft Edge WebView2 Runtime (A)
 - Microsoft SQL Server 2016 Management Objects  (x64) (D)
 - Microsoft SQL Server 2025 LocalDB (D)
 - Microsoft System CLR Types for SQL Server 2016 (D)

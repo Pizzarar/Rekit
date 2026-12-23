@@ -1,0 +1,1109 @@
+{
+  "schema": 2,
+  "tool": "Rekit",
+  "toolVersion": "1.1.0",
+  "capturedAt": "2026-12-23T17:52:34.2444303Z",
+  "machine": {
+    "name": "runnervm8z2it",
+    "user": "runneradmin",
+    "osBuild": "26100.34034 (24H2)",
+    "osDrive": "C:",
+    "paths": {
+      "%APPDATA%": "C:\\Users\\runneradmin\\AppData\\Roaming",
+      "%LOCALAPPDATA%": "C:\\Users\\runneradmin\\AppData\\Local",
+      "%SAVEDGAMES%": "C:\\Users\\runneradmin\\Saved Games",
+      "%DOCUMENTS%": "C:\\Users\\runneradmin\\Documents",
+      "%PROGRAMFILES(X86)%": "C:\\Program Files (x86)",
+      "%USERPROFILE%": "C:\\Users\\runneradmin",
+      "%PROGRAMFILES%": "C:\\Program Files",
+      "%PROGRAMDATA%": "C:\\ProgramData",
+      "%SYSTEMDRIVE%": "C:"
+    }
+  },
+  "wingetVersion": "v1.11.510",
+  "apps": [
+    {
+      "id": "Microsoft.VCRedist.2013.x64",
+      "name": "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "12.0.40660.0",
+      "scope": "machine",
+      "category": "runtime",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.VCLibs.14",
+      "name": "Microsoft Visual C++ 2015 UWP Runtime P",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "14.0.33519.0",
+      "scope": "unknown",
+      "category": "runtime",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x64",
+      "name": "Microsoft Visual C++ v14 Redistributabl",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "14.52.37029.0",
+      "scope": "unknown",
+      "category": "runtime",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Microsoft.VCRedist.2015+.x86",
+      "name": "Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "14.52.37029.0",
+      "scope": "machine",
+      "category": "runtime",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "7zip.7zip",
+      "name": "7-Zip 26.06 (x64)",
+      "publisher": "Igor Pavlov",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "26.06",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.AppInstaller",
+      "name": "App Installer",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.26.510.0",
+      "scope": "unknown",
+      "category": "app",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Audacity.Audacity",
+      "name": "Audacity 4.0",
+      "publisher": "Audacity",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "4.0.2.263060742",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Amazon.AWSCLI",
+      "name": "AWS Command Line Interface v2",
+      "publisher": "Amazon Web Services",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.43.7.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Amazon.SAM-CLI",
+      "name": "AWS SAM Command Line Interface",
+      "publisher": "AWS Serverless Applications",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.175.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.Azure.CosmosEmulator",
+      "name": "Azure Cosmos DB Emulator",
+      "publisher": "Microsoft® Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.14.29",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Kitware.CMake",
+      "name": "CMake",
+      "publisher": "Kitware",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "4.5.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "voidtools.Everything",
+      "name": "Everything 1.4.1.1032 (x64)",
+      "publisher": "voidtools",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.4.1.1032",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Git.Git",
+      "name": "Git",
+      "publisher": "The Git Development Community",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.56.1.2",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)",
+      "recipes": [
+        "git"
+      ]
+    },
+    {
+      "id": "GitHub.cli",
+      "name": "GitHub CLI",
+      "publisher": "GitHub, Inc.",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.107.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Google.Chrome",
+      "name": "Google Chrome",
+      "publisher": "Google LLC",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "159.0.8154.59",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "ImageMagick.ImageMagick",
+      "name": "ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)",
+      "publisher": "ImageMagick Studio LLC",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "7.1.2.25",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "JRSoftware.InnoSetup",
+      "name": "Inno Setup version 6.7.1",
+      "publisher": "jrsoftware.org",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "6.7.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "KeePassXCTeam.KeePassXC",
+      "name": "KeePassXC",
+      "publisher": "KeePassXC Team",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.8.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "LLVM.LLVM",
+      "name": "LLVM",
+      "publisher": "LLVM",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "20.1.8",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.AzureCLI",
+      "name": "Microsoft Azure CLI (64-bit)",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.94.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.ServiceFabricRuntime",
+      "name": "Microsoft Azure Service Fabric",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "11.7.157.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "likely (winget search)"
+    },
+    {
+      "id": "Microsoft.ServiceFabricSDK",
+      "name": "Microsoft Azure Service Fabric SDK",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "8.7.157.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.Edge",
+      "name": "Microsoft Edge",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "159.0.4402.55",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.msodbcsql.17",
+      "name": "Microsoft ODBC Driver 17 for SQL Server",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "17.10.6.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.SQLServer.OLEDBDriver.19",
+      "name": "Microsoft OLE DB Driver 19 for SQL Server",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "19.4.1.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.SqlPackage.NETFramework",
+      "name": "Microsoft SQL Server Data-Tier Application Framework",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "170.6.60.2",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.DataTools.IntegrationServices",
+      "name": "Microsoft SQL Server Integration Services Projects",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "17.0.1016.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.CLRTypesSQLServer.2019",
+      "name": "Microsoft System CLR Types for SQL Server 2019",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "15.0.2000.5",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.VCLibs.Desktop.14",
+      "name": "Microsoft Visual C++ 2015 UWP Desktop R",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "14.0.33728.0",
+      "scope": "unknown",
+      "category": "app",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Microsoft.WebDeploy",
+      "name": "Microsoft Web Deploy 4.0",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "10.0.9419",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.webpicmd",
+      "name": "Microsoft Web Platform Installer 5.1",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "5.1.51515.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.UI.Xaml.2.8",
+      "name": "Microsoft.UI.Xaml.2.8",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "8.2511.26001.0",
+      "scope": "unknown",
+      "category": "app",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Anaconda.Miniconda3",
+      "name": "Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)",
+      "publisher": "Anaconda, Inc.",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "py314_26.10.0-0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "MongoDB.Server",
+      "name": "MongoDB 7.0.50 2008R2Plus SSL (64 bit)",
+      "publisher": "MongoDB Inc.",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "7.0.50",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "MongoDB.Shell",
+      "name": "MongoDB Shell",
+      "publisher": "MongoDB Inc.",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "2.14.4",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Mozilla.Firefox",
+      "name": "Mozilla Firefox (x64 en-US)",
+      "publisher": "Mozilla",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "162.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "likely (winget search)"
+    },
+    {
+      "id": "Oracle.MySQL",
+      "name": "MySQL Server 8.4",
+      "publisher": "Oracle Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "8.4.13",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "OpenJS.NodeJS.22",
+      "name": "Node.js",
+      "publisher": "Node.js Foundation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "22.24.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "name": "Notepad++ (64-bit x64)",
+      "publisher": "Notepad++ Team",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "8.9.9.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "name": "OBS Studio",
+      "publisher": "OBS Project",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "33.0.3",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "ShiningLight.OpenSSL.Dev",
+      "name": "OpenSSL 3.6.5 (64-bit)",
+      "publisher": "OpenSSL Win64 Installer Team",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "3.6.5",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "PostgreSQL.PostgreSQL.17",
+      "name": "PostgreSQL 17",
+      "publisher": "PostgreSQL Global Development Group",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "17.12-4",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.PowerShell",
+      "name": "PowerShell 7-x64",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "7.6.11.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)",
+      "recipes": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "Python.Launcher",
+      "name": "Python Launcher",
+      "publisher": "Python Software Foundation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "3.15.3150.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "qBittorrent.qBittorrent",
+      "name": "qBittorrent",
+      "publisher": "The qBittorrent project",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "5.3.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "RProject.R",
+      "name": "R for Windows 4.6.2",
+      "publisher": "R Core Team",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "4.6.2",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "RProject.Rtools",
+      "name": "Rtools 4.5 (6768-6492)",
+      "publisher": "The R Foundation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "4.5.6768",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "sbt.sbt",
+      "name": "sbt 1.12.12",
+      "publisher": "Scala Center",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.12.12",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Amazon.SessionManagerPlugin",
+      "name": "Session Manager Plugin",
+      "publisher": "Amazon Web Services",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.2.896.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "StrawberryPerl.StrawberryPerl",
+      "name": "Strawberry Perl (64-bit)",
+      "publisher": "strawberryperl.com project",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "5.42.1",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.VisualStudio.Enterprise",
+      "name": "Visual Studio Enterprise 2026",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "18.13.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "name": "VLC media player",
+      "publisher": "VideoLAN",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "3.0.24",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.WindowsApplicationDriver",
+      "name": "Windows Application Driver",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.2.1.0",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.WindowsSDK.10.0.26100",
+      "name": "Windows Software Development Kit - Windows 10.0.26100.9457",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "10.1.26100.9457",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "Microsoft.WSL",
+      "name": "Windows Subsystem for Linux",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "3.0.5.0",
+      "scope": "unknown",
+      "category": "app",
+      "match": "exact (winget export)"
+    },
+    {
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "publisher": "Microsoft Corporation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "1.23.20211.0",
+      "scope": "user",
+      "category": "store",
+      "match": "exact (winget list)",
+      "recipes": [
+        "windows-terminal"
+      ]
+    },
+    {
+      "id": "WiXToolset.WiXToolset",
+      "name": "WiX Toolset v3.14.1.8722",
+      "publisher": ".NET Foundation",
+      "tier": "A",
+      "source": "winget",
+      "capturedVersion": "3.14.1.8722",
+      "scope": "machine",
+      "category": "app",
+      "match": "exact (winget list)"
+    },
+    {
+      "id": "contoso-widget-studio",
+      "name": "Contoso Widget Studio",
+      "publisher": "Contoso Ltd",
+      "tier": "D",
+      "source": "manual",
+      "capturedVersion": "3.2.1",
+      "scope": "machine",
+      "category": "app",
+      "link": "https://example.com/widget"
+    },
+    {
+      "id": "development-kit",
+      "name": "Windows Software Development Kit - Windows 10.0.26100.7705",
+      "publisher": "Microsoft Corporation",
+      "tier": "D",
+      "source": "manual",
+      "capturedVersion": "10.1.26100.7705",
+      "scope": "machine",
+      "category": "app",
+      "link": "https://www.bing.com/search?q=Windows%20Software%20Development%20Kit%20-%20Windows%2010.0.26100.7705%20Microsoft%20Corporation%20download"
+    },
+    {
+      "id": "portable-apache24",
+      "name": "Apache24",
+      "tier": "E",
+      "source": "portable",
+      "scope": "unknown",
+      "category": "portable",
+      "path": "C:\\Tools\\Apache24"
+    },
+    {
+      "id": "portable-helloportable",
+      "name": "HelloPortable",
+      "tier": "E",
+      "source": "portable",
+      "scope": "unknown",
+      "category": "portable",
+      "path": "C:\\Tools\\HelloPortable"
+    },
+    {
+      "id": "portable-nginx",
+      "name": "nginx-1.31.11",
+      "tier": "E",
+      "source": "portable",
+      "scope": "unknown",
+      "category": "portable",
+      "path": "C:\\Tools\\nginx-1.31.11"
+    },
+    {
+      "id": "portable-php",
+      "name": "php",
+      "tier": "E",
+      "source": "portable",
+      "scope": "unknown",
+      "category": "portable",
+      "path": "C:\\Tools\\php"
+    },
+    {
+      "id": "portable-zstd",
+      "name": "zstd",
+      "tier": "E",
+      "source": "portable",
+      "scope": "unknown",
+      "category": "portable",
+      "path": "C:\\Tools\\zstd"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Microsoft Edge WebView2 Runtime",
+      "id": "Microsoft.EdgeWebView2Runtime",
+      "tier": "A",
+      "reason": "Part of Windows; it comes back with Windows itself"
+    },
+    {
+      "name": "WinMerge x64 (Current user, 64-bit)",
+      "id": "WinMerge.WinMerge",
+      "tier": "A",
+      "reason": "Not opened since 2024-01-15 (Start menu, taskbar and Explorer history)"
+    },
+    {
+      "name": "IIS 10.0 Express",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft .NET SDK 11.0.101 (x64) from Visual Studio",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft SQL Server 2016 Management Objects  (x64)",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft SQL Server 2025 LocalDB",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft System CLR Types for SQL Server 2016",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Visual Studio Installer",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Visual Studio Tools for Applications 2022",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Microsoft Windows Application Compatibility Fix Database",
+      "tier": "D",
+      "reason": "Part of Windows; it comes back with Windows itself"
+    },
+    {
+      "name": "Mozilla Maintenance Service",
+      "tier": "D",
+      "reason": "Installed by Firefox; it comes back when Mozilla Firefox (x64 en-US) reinstalls"
+    },
+    {
+      "name": "PowerShell Extensions for SQL Server 2016",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "vs_CoreEditorFonts",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Windows Feedback Hub",
+      "tier": "D",
+      "reason": "Probably comes with Windows or a driver"
+    },
+    {
+      "name": "Windows SDK AddOn",
+      "tier": "D",
+      "reason": "Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls"
+    },
+    {
+      "name": "Winget Source",
+      "tier": "D",
+      "reason": "Probably comes with Windows or a driver"
+    }
+  ],
+  "recipes": [
+    "cfg-notepad",
+    "git",
+    "powershell",
+    "windows-terminal"
+  ],
+  "suggestedConfigs": [
+    {
+      "id": "cfg-notepad",
+      "app": "Notepad++ (64-bit x64)",
+      "path": "%APPDATA%\\Notepad++",
+      "isFile": false,
+      "sizeBytes": 28070,
+      "exclude": [
+        "*Cache*",
+        "GPUCache",
+        "ShaderCache",
+        "Crashpad",
+        "CrashDumps",
+        "Crash Reports",
+        "logs",
+        "log",
+        "*.log",
+        "temp",
+        "tmp",
+        "*.tmp",
+        "*.dmp",
+        "Cookies",
+        "Cookies-journal",
+        "Login Data",
+        "Login Data-journal",
+        "Local Storage",
+        "Session Storage",
+        "IndexedDB",
+        "Service Worker",
+        "blob_storage",
+        "Network Persistent State",
+        "cookies.sqlite*",
+        "logins.json",
+        "logins-backup.json",
+        "key4.db",
+        "key3.db",
+        "webappsstore.sqlite*",
+        "sessionstore*",
+        "lock",
+        "*.lock",
+        "parent.lock",
+        ".parentlock",
+        "SkeletonUILock-*",
+        "LOCK",
+        "lockfile"
+      ]
+    }
+  ],
+  "libraries": [],
+  "settings": [
+    "darkMode",
+    "fileExtensions",
+    "hiddenFiles",
+    "searchBox",
+    "mouseAccel",
+    "mouseSpeed",
+    "keyRepeat",
+    "numLock",
+    "stickyKeys",
+    "fastStartup",
+    "powerPlan"
+  ],
+  "drivers": {
+    "exported": true,
+    "count": 12,
+    "network": [
+      {
+        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
+        "provider": "Mellanox Technologies Ltd.",
+        "version": "23.4.26054.1",
+        "inf": "oem5.inf"
+      }
+    ]
+  },
+  "userFolders": [
+    {
+      "name": "Desktop",
+      "path": "%USERPROFILE%\\Desktop",
+      "sizeBytes": 1464,
+      "fileCount": 2,
+      "action": "Copy",
+      "include": true
+    },
+    {
+      "name": "Documents",
+      "path": "%DOCUMENTS%",
+      "sizeBytes": 629146041,
+      "fileCount": 4,
+      "action": "Copy",
+      "include": true
+    },
+    {
+      "name": "Pictures",
+      "path": "%USERPROFILE%\\Pictures",
+      "sizeBytes": 504,
+      "fileCount": 1,
+      "action": "Copy",
+      "include": true
+    },
+    {
+      "name": "Videos",
+      "path": "%USERPROFILE%\\Videos",
+      "sizeBytes": 504,
+      "fileCount": 1,
+      "action": "Copy",
+      "include": true
+    },
+    {
+      "name": "Music",
+      "path": "%USERPROFILE%\\Music",
+      "sizeBytes": 504,
+      "fileCount": 1,
+      "action": "Copy",
+      "include": true
+    },
+    {
+      "name": "Downloads",
+      "path": "%USERPROFILE%\\Downloads",
+      "sizeBytes": 282,
+      "fileCount": 1,
+      "action": "Opt-in (usually mostly junk)",
+      "include": false
+    }
+  ],
+  "skipPaths": [
+    "%DOCUMENTS%\\rekit-ci-disk.iso"
+  ],
+  "warnings": [
+    {
+      "severity": "warning",
+      "area": "Matches",
+      "message": "2 app(s) were matched by name. Confirm them on the review screen."
+    }
+  ],
+  "bundle": {
+    "builtAt": "2026-12-23T17:58:35.3688409Z",
+    "toolVersion": "1.1.0",
+    "installers": [],
+    "portable": [
+      {
+        "appId": "portable-apache24",
+        "name": "Apache24",
+        "path": "%SYSTEMDRIVE%\\Tools\\Apache24",
+        "bundleDir": "portable\\portable-apache24",
+        "files": 821,
+        "bytes": 36672378
+      },
+      {
+        "appId": "portable-helloportable",
+        "name": "HelloPortable",
+        "path": "%SYSTEMDRIVE%\\Tools\\HelloPortable",
+        "bundleDir": "portable\\portable-helloportable",
+        "files": 2,
+        "bytes": 65562
+      },
+      {
+        "appId": "portable-nginx",
+        "name": "nginx-1.31.11",
+        "path": "%SYSTEMDRIVE%\\Tools\\nginx-1.31.11",
+        "bundleDir": "portable\\portable-nginx",
+        "files": 35,
+        "bytes": 7770702
+      },
+      {
+        "appId": "portable-php",
+        "name": "php",
+        "path": "%SYSTEMDRIVE%\\Tools\\php",
+        "bundleDir": "portable\\portable-php",
+        "files": 83,
+        "bytes": 106935282
+      },
+      {
+        "appId": "portable-zstd",
+        "name": "zstd",
+        "path": "%SYSTEMDRIVE%\\Tools\\zstd",
+        "bundleDir": "portable\\portable-zstd",
+        "files": 31,
+        "bytes": 4424242
+      }
+    ],
+    "configs": [
+      {
+        "recipeId": "cfg-notepad",
+        "name": "Notepad++ (64-bit x64) config",
+        "dir": "configs\\cfg-notepad",
+        "items": 1
+      },
+      {
+        "recipeId": "git",
+        "name": "Git",
+        "dir": "configs\\git",
+        "items": 1
+      },
+      {
+        "recipeId": "powershell",
+        "name": "PowerShell profiles",
+        "dir": "configs\\powershell",
+        "items": 1
+      },
+      {
+        "recipeId": "windows-terminal",
+        "name": "Windows Terminal",
+        "dir": "configs\\windows-terminal",
+        "items": 0,
+        "skipped": "WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings."
+      }
+    ],
+    "userData": [
+      {
+        "name": "Desktop",
+        "dir": "userdata\\Desktop",
+        "files": 2,
+        "bytes": 1464,
+        "verified": true
+      },
+      {
+        "name": "Documents",
+        "dir": "userdata\\Documents",
+        "files": 3,
+        "bytes": 441,
+        "verified": true
+      },
+      {
+        "name": "Pictures",
+        "dir": "userdata\\Pictures",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      },
+      {
+        "name": "Videos",
+        "dir": "userdata\\Videos",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      },
+      {
+        "name": "Music",
+        "dir": "userdata\\Music",
+        "files": 1,
+        "bytes": 504,
+        "verified": true
+      }
+    ],
+    "manualInstallers": [],
+    "driversExported": true,
+    "driverInfCount": 12,
+    "settingsFile": "settings\\settings.json",
+    "nvidiaSettingCount": 0,
+    "osDisk": {
+      "otherDrives": [],
+      "number": 0,
+      "model": "Msft Virtual Disk",
+      "sizeBytes": 161061273600,
+      "bus": "SAS"
+    },
+    "notCopied": [
+      "C:\\Users\\runneradmin\\Downloads (282 B, 1 files): Downloads isn't ticked.",
+      "C:\\Users\\runneradmin\\Documents\\rekit-ci-disk.iso: left out on the Big files tab.",
+      "C:\\actionarchivecache (291.7 MB, 203 files): not copied.",
+      "C:\\actions-runner (417.1 MB, 560 files): not copied.",
+      "C:\\azureCli (5.1 KB, 13 files): not copied.",
+      "C:\\cobertura-2.1.1 (4.6 MB, 36 files): not copied.",
+      "C:\\ghcup (4.2 GB, 20,814 files): not copied.",
+      "C:\\hostedtoolcache (over 4.2 GB, 178,791 files): not copied.",
+      "C:\\image (474.3 KB, 58 files): not copied.",
+      "C:\\Julia (1 GB, 5,206 files): not copied.",
+      "C:\\mingw32 (724.4 MB, 13,362 files): not copied.",
+      "C:\\mingw64 (738.7 MB, 13,887 files): not copied.",
+      "C:\\Miniconda (1.6 GB, 37,847 files): not copied.",
+      "C:\\Modules (577.4 MB, 2,705 files): not copied.",
+      "C:\\msys64 (275 MB, 13,954 files): not copied.",
+      "C:\\npm (217 MB, 15,878 files): not copied.",
+      "C:\\post-generation (754.8 KB, 8 files): not copied.",
+      "C:\\PostgreSQL (39.4 MB, 972 files): not copied.",
+      "C:\\PSModuleAnalysisCachePath (1.9 MB, 1 files): not copied.",
+      "C:\\rtools45 (3.1 GB, 52,479 files): not copied.",
+      "C:\\selenium (54.3 MB, 2 files): not copied.",
+      "C:\\SeleniumWebDrivers (62.8 MB, 13 files): not copied.",
+      "C:\\shells (186 B, 1 files): not copied.",
+      "C:\\Strawberry (980.3 MB, 20,669 files): not copied.",
+      "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
+      "C:\\vcpkg (156 MB, 14,780 files): not copied.",
+      "C:\\WindowsAzure (36.8 MB, 172 files): not copied.",
+      "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
+    ],
+    "autounattendWritten": true,
+    "priorityFile": "priority.json",
+    "problems": [
+      {
+        "severity": "warning",
+        "area": "Configs",
+        "message": "WindowsTerminal.exe was running. Close it and build again to capture Windows Terminal's settings."
+      }
+    ]
+  }
+}

@@ -1,22 +1,22 @@
 # Rekit inventory: runnervm8z2it
 
-Captured 2026-12-23 17:10 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
+Captured 2026-12-23 17:52 on `runnervm8z2it` as `runneradmin`, Windows build 26100.34034 (24H2), OS drive C:. winget v1.11.510. This scan is read-only: nothing on this PC was changed.
 
 ## Summary
 
 |  | Count |
 | --- | --- |
-| Apps included | 65 |
-| Reinstall automatically (A, B, C, E) | 63 (97%) |
-| Tier A: winget | 58 |
+| Apps included | 64 |
+| Reinstall automatically (A, B, C, E) | 62 (97%) |
+| Tier A: winget | 57 |
 | Tier B: Microsoft Store | 0 |
 | Tier C: recipe installer | 0 |
 | Tier D: manual | 2 |
 | Tier E: portable folder | 5 |
-| Excluded on review | 15 |
+| Excluded on review | 16 |
 | Matches to confirm | 2 |
 | Game libraries | 0 |
-| Third-party drivers | 2 |
+| Third-party drivers | 1 |
 | Config folders suggested (ticked) | 7 (1) |
 
 The spec target is at least 90% automatic. This PC meets it.
@@ -66,7 +66,6 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 | Microsoft Azure Service Fabric | 11.7.157.1 | Microsoft Corporation | A | `Microsoft.ServiceFabricRuntime` (to confirm) | unknown | 623.2 MB |  |  |
 | Microsoft Azure Service Fabric SDK | 8.7.157.1 | Microsoft Corporation | A | `Microsoft.ServiceFabricSDK` | unknown | 32.2 MB |  |  |
 | Microsoft Edge | 159.0.4402.55 | Microsoft Corporation | A | `Microsoft.Edge` | unknown | 3.1 GB |  |  |
-| Microsoft Edge WebView2 Runtime | 158.0.4370.61 |  | A | `Microsoft.EdgeWebView2Runtime` | unknown | ? |  |  |
 | Microsoft ODBC Driver 17 for SQL Server | 17.10.6.1 | Microsoft Corporation | A | `Microsoft.msodbcsql.17` | unknown | 7.3 MB |  |  |
 | Microsoft OLE DB Driver 19 for SQL Server | 19.4.1.0 | Microsoft Corporation | A | `Microsoft.SQLServer.OLEDBDriver.19` | unknown | 16.6 MB |  |  |
 | Microsoft SQL Server Data-Tier Application Framework | 170.6.60.2 | Microsoft Corporation | A | `Microsoft.SqlPackage.NETFramework` | unknown | 39.2 MB |  |  |
@@ -113,6 +112,7 @@ These were matched by name, not by winget itself. Confirm or correct them on the
 
 - IIS 10.0 Express (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft .NET SDK 11.0.101 (x64) from Visual Studio (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
+- Microsoft Edge WebView2 Runtime (A): Part of Windows; it comes back with Windows itself
 - Microsoft SQL Server 2016 Management Objects  (x64) (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft SQL Server 2025 LocalDB (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
 - Microsoft System CLR Types for SQL Server 2016 (D): Installed by Visual Studio; it comes back when Visual Studio Enterprise 2026 reinstalls
@@ -193,20 +193,19 @@ Exported with pnputil in M2. Network drivers matter most: Rekit installs them fi
 
 | Device | Class | Provider | Version | INF |
 | --- | --- | --- | --- | --- |
-| Mellanox ConnectX-5 Ex Virtual Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
-| ASAP NVM Express Controller | SCSIADAPTER | Microsoft | 6.70.2.29 | oem9.inf |
+| Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (network) | NET | Mellanox Technologies Ltd. | 23.4.26054.1 | oem5.inf |
 
 ## Drives
 
 | Drive | Type | Format | Label | Free | Total |
 | --- | --- | --- | --- | --- | --- |
-| C: (OS) | Fixed | NTFS | Windows | 21.8 GB | 149.9 GB |
-| D: | Fixed | NTFS | Temp | 219.8 GB | 220 GB |
+| C: (OS) | Fixed | NTFS | Windows | 24.6 GB | 149.9 GB |
+| D: | Fixed | NTFS | Temporary Storage | 146.9 GB | 150 GB |
 
 ## Scan notes
 
 - Scan: Running as administrator. If you elevated with a different account, per-user apps and AppData belong to that account.
 - Cleanup: 1 app(s) weren't opened in the last 90 days and were left out. Tick them on the Apps tab to keep them.
-- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-5 Ex Virtual Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
+- Drivers: Network driver(s) to keep for the network rescue step: Mellanox ConnectX-4 Lx Virtual Ethernet Adapter (Mellanox Technologies Ltd. 23.4.26054.1).
 - User folders: Desktop, Documents, Pictures, Videos, Music live on the OS drive (600 MB). M3 copies them into the bundle; M4 can move them to another drive permanently so future reinstalls need no copy.
 

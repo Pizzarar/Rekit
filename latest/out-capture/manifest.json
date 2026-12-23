@@ -2,7 +2,7 @@
   "schema": 2,
   "tool": "Rekit",
   "toolVersion": "1.1.0",
-  "capturedAt": "2026-12-23T17:10:57.0097227Z",
+  "capturedAt": "2026-12-23T17:52:34.2444303Z",
   "machine": {
     "name": "runnervm8z2it",
     "user": "runneradmin",
@@ -271,16 +271,6 @@
       "tier": "A",
       "source": "winget",
       "capturedVersion": "159.0.4402.55",
-      "scope": "machine",
-      "category": "app",
-      "match": "exact (winget list)"
-    },
-    {
-      "id": "Microsoft.EdgeWebView2Runtime",
-      "name": "Microsoft Edge WebView2 Runtime",
-      "tier": "A",
-      "source": "winget",
-      "capturedVersion": "158.0.4370.61",
       "scope": "machine",
       "category": "app",
       "match": "exact (winget list)"
@@ -732,6 +722,12 @@
   ],
   "excluded": [
     {
+      "name": "Microsoft Edge WebView2 Runtime",
+      "id": "Microsoft.EdgeWebView2Runtime",
+      "tier": "A",
+      "reason": "Part of Windows; it comes back with Windows itself"
+    },
+    {
       "name": "WinMerge x64 (Current user, 64-bit)",
       "id": "WinMerge.WinMerge",
       "tier": "A",
@@ -881,7 +877,7 @@
     "count": 12,
     "network": [
       {
-        "device": "Mellanox ConnectX-5 Ex Virtual Adapter",
+        "device": "Mellanox ConnectX-4 Lx Virtual Ethernet Adapter",
         "provider": "Mellanox Technologies Ltd.",
         "version": "23.4.26054.1",
         "inf": "oem5.inf"
@@ -949,7 +945,7 @@
     }
   ],
   "bundle": {
-    "builtAt": "2026-12-23T17:15:47.5237189Z",
+    "builtAt": "2026-12-23T17:58:35.3688409Z",
     "toolVersion": "1.1.0",
     "installers": [],
     "portable": [
@@ -1066,10 +1062,9 @@
     "osDisk": {
       "otherDrives": [],
       "number": 0,
-      "model": "Virtual_Disk NVME Premium",
+      "model": "Msft Virtual Disk",
       "sizeBytes": 161061273600,
-      "serial": "2083_797E_22CD_478B_98DD_4204_F810_B501.",
-      "bus": "NVMe"
+      "bus": "SAS"
     },
     "notCopied": [
       "C:\\Users\\runneradmin\\Downloads (282 B, 1 files): Downloads isn't ticked.",
@@ -1098,7 +1093,7 @@
       "C:\\Strawberry (980.3 MB, 20,669 files): not copied.",
       "C:\\tools (243.3 MB, 1,103 files): only partly copied.",
       "C:\\vcpkg (156 MB, 14,780 files): not copied.",
-      "C:\\WindowsAzure (38.3 MB, 174 files): not copied.",
+      "C:\\WindowsAzure (36.8 MB, 172 files): not copied.",
       "C:\\Users\\runneradmin\\AppData\\LocalLow (33.9 KB, 48 files): not copied; many Unity games keep saves here. Check yours have cloud saves."
     ],
     "autounattendWritten": true,

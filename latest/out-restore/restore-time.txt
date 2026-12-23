@@ -1,2 +1,2 @@
-restore exit 3 in 5 min
+restore exit 3 in 4 min
 second restore exit 3

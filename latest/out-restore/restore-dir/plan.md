@@ -1,7 +1,7 @@
 # Rekit restore plan (dry run)
 
 Bundle: D:\RekitBundle
-Captured 2026-12-23 17:10 UTC on runnervm8z2it
+Captured 2026-12-23 17:52 UTC on runnervm8z2it
 
 
 ## Pre-flight
@@ -37,7 +37,6 @@ Captured 2026-12-23 17:10 UTC on runnervm8z2it
 - **Install Microsoft Azure Service Fabric**: winget install --id Microsoft.ServiceFabricRuntime --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft Azure Service Fabric SDK**: winget install --id Microsoft.ServiceFabricSDK --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft Edge**: winget install --id Microsoft.Edge --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
-- **Install Microsoft Edge WebView2 Runtime**: winget install --id Microsoft.EdgeWebView2Runtime --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft ODBC Driver 17 for SQL Server**: winget install --id Microsoft.msodbcsql.17 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft OLE DB Driver 19 for SQL Server**: winget install --id Microsoft.SQLServer.OLEDBDriver.19 --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)
 - **Install Microsoft SQL Server Data-Tier Application Framework**: winget install --id Microsoft.SqlPackage.NETFramework --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --source winget (skipped when winget already lists it)

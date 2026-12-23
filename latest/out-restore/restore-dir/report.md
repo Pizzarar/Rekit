@@ -1,8 +1,8 @@
 # Rekit restore report
 
-Bundle from runnervm8z2it, captured 2026-12-23 17:10 UTC. Restore started 2026-12-23 17:16 UTC, 2 run(s), last update 2026-12-23 17:21 UTC.
+Bundle from runnervm8z2it, captured 2026-12-23 17:52 UTC. Restore started 2026-12-23 17:59 UTC, 2 run(s), last update 2026-12-23 18:03 UTC.
 
-24 done, 50 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
+24 done, 49 already in place, 1 failed, 0 need you, 0 waiting, 0 not run yet.
 
 ## Sign back in, in this order
 
@@ -68,7 +68,6 @@ Rekit doesn't copy saved logins or cookies from Chrome, Edge, Brave, Discord or 
 | Install Microsoft Azure Service Fabric | failed | the app's own installer reported an error; try installing it by hand |
 | Install Microsoft Azure Service Fabric SDK | already in place | Already installed. |
 | Install Microsoft Edge | already in place | Already installed. |
-| Install Microsoft Edge WebView2 Runtime | already in place | Already installed. |
 | Install Microsoft ODBC Driver 17 for SQL Server | already in place | Already installed. |
 | Install Microsoft OLE DB Driver 19 for SQL Server | already in place | Already installed. |
 | Install Microsoft SQL Server Data-Tier Application Framework | already in place | Already installed. |

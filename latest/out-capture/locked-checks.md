@@ -17,7 +17,7 @@ Scanning runnervm8z2it. This only reads; nothing on the PC changes.
   Finding game libraries
   Matching apps to winget
   Matching recipes
-  Left out 11 component(s) that come back with their parent app
+  Left out 12 component(s) that come back with their parent app
   Checking when each app was last opened
   Last opened known for 1 of 73 apps (Prefetch unreadable; run as administrator for more); 1 not opened in 90 days left out
   Sizing user folders
@@ -25,8 +25,8 @@ Scanning runnervm8z2it. This only reads; nothing on the PC changes.
   12 big items on C:; 1 kept out of the bundle (600 MB)
   Scan finished
 
-Apps to reinstall: 61  (A winget 56, B Store 0, C recipe 0, D manual 5, E portable 0)
-Excluded: 12   To confirm: 0
+Apps to reinstall: 60  (A winget 55, B Store 0, C recipe 0, D manual 5, E portable 0)
+Excluded: 13   To confirm: 0
 Game libraries: 0   Config folders ticked: 0 of 0
 User folders to copy: Desktop 0 B, Documents 0 B, Pictures 0 B, Videos 0 B, Music 0 B
 Last opened known for 1 of 73 apps; left out as unused: WinMerge x64 (Current user, 64-bit) (2024-01-15)
