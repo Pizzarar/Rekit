@@ -61,7 +61,7 @@
       <Grid.RowDefinitions>
         <RowDefinition x:Name="BenchRow" Height="46*" MinHeight="0" />
         <RowDefinition Height="Auto" />
-        <RowDefinition Height="54*" MinHeight="170" />
+        <RowDefinition Height="54*" MinHeight="290" />
       </Grid.RowDefinitions>
       <local:SceneView x:Name="Bench" Scene="{Binding Scene}" />
       <GridSplitter x:Name="Splitter" Grid.Row="1" />
@@ -71,15 +71,11 @@
         <DockPanel Margin="0">
           <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
             <TextBlock Text="Filter" VerticalAlignment="Center" Margin="0,0,6,0" />
-            <TextBox Width="200" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0" AutomationProperties.Name="Filter" />
+            <TextBox Width="200" Height="29" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0" AutomationProperties.Name="Filter" />
             <CheckBox Content="Show excluded" IsChecked="{Binding ShowExcluded}" />
             <CheckBox Content="Only matches to confirm" IsChecked="{Binding OnlyToConfirm}" />
             <CheckBox Content="Only not opened in 90 days" IsChecked="{Binding OnlyUnused}"
                       ToolTip="Apps Windows last saw starting more than 90 days ago. They start unticked, except Steam, Bitwarden and anything on the install-first list. Apps with no record show 'unknown' and stay ticked." />
-            <TextBlock Text="Publisher" VerticalAlignment="Center" Margin="6,0,6,0" />
-            <ComboBox Width="200" ItemsSource="{Binding Publishers}" SelectedItem="{Binding SelectedPublisher}" Margin="0,0,6,0" />
-            <Button Content="Exclude publisher" Command="{Binding ExcludePublisherCommand}" />
-            <Button Content="Include publisher" Command="{Binding IncludePublisherCommand}" />
           </WrapPanel>
           <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,4">
             <TextBlock Text="Selected rows:" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -89,10 +85,12 @@
             <TextBlock Text="Versions:" VerticalAlignment="Center" Margin="12,0,6,0" />
             <Button Content="Pin all" Command="{Binding PinAllCommand}" CommandParameter="pin" />
             <Button Content="Unpin all" Command="{Binding PinAllCommand}" CommandParameter="unpin" />
+            <TextBlock Text="Publisher" VerticalAlignment="Center" Margin="12,0,6,0" />
+            <ComboBox AutomationProperties.Name="Publisher" Width="180" ItemsSource="{Binding Publishers}" SelectedItem="{Binding SelectedPublisher}" Margin="0,0,6,0" />
+            <Button Content="Exclude all" Command="{Binding ExcludePublisherCommand}" />
+            <Button Content="Include all" Command="{Binding IncludePublisherCommand}" />
           </WrapPanel>
-          <TextBlock DockPanel.Dock="Bottom" Text="{Binding Counts}" Margin="0,6,0,0" Foreground="{DynamicResource Dim}" />
-          <TextBlock DockPanel.Dock="Bottom" TextWrapping="Wrap" Foreground="{DynamicResource Dim}" Margin="0,4,0,0"
-                     Text="Tiers: A winget · B Microsoft Store · C recipe installer · D manual (on the checklist) · E portable. Type a winget id in the winget id column to fix a match, or clear it to make the app manual. Fixes are saved to matches.json and reused next time." />
+          <TextBlock DockPanel.Dock="Bottom" Text="{Binding Counts}" TextWrapping="Wrap" ToolTip="Tiers. A: winget. B: Microsoft Store. C: recipe installer. D: manual, on the checklist. E: portable." Margin="0,6,0,0" Foreground="{DynamicResource Dim}" />
           <DataGrid x:Name="AppsGrid" ItemsSource="{Binding AppsView}" SelectionMode="Extended" SelectionChanged="AppsGrid_SelectionChanged"
                     CellEditEnding="AppsGrid_CellEditEnding" FrozenColumnCount="2">
             <DataGrid.RowStyle>
@@ -114,9 +112,17 @@
             <DataGrid.Columns>
               <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Include" Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Name" Binding="{Binding Name}" IsReadOnly="True" Width="260" />
-              <DataGridTextColumn Header="Tier" Binding="{Binding Tier}" IsReadOnly="True" />
+              <DataGridTextColumn Binding="{Binding Tier}" SortMemberPath="Tier" IsReadOnly="True">
+                <DataGridTextColumn.Header>
+                  <TextBlock Text="Tier" ToolTip="A: winget. B: Microsoft Store. C: recipe installer. D: manual, on the checklist. E: portable." />
+                </DataGridTextColumn.Header>
+              </DataGridTextColumn>
               <DataGridTextColumn Header="Source" Binding="{Binding Source}" IsReadOnly="True" />
-              <DataGridTextColumn Header="winget id" Binding="{Binding WingetId, UpdateSourceTrigger=LostFocus}" Width="220" />
+              <DataGridTextColumn Binding="{Binding WingetId, UpdateSourceTrigger=LostFocus}" SortMemberPath="WingetId" Width="220">
+                <DataGridTextColumn.Header>
+                  <TextBlock Text="winget id (editable)" ToolTip="Type a winget id to fix a match, or clear it to make the app manual. Fixes are saved to matches.json and reused next time." />
+                </DataGridTextColumn.Header>
+              </DataGridTextColumn>
               <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckShown}" EditingElementStyle="{StaticResource GridCheck}" Header="Confirmed" Binding="{Binding Confirmed, UpdateSourceTrigger=PropertyChanged}" />
               <DataGridTextColumn Header="Last opened" Binding="{Binding LastUsed}" IsReadOnly="True">
                 <DataGridTextColumn.CellStyle>

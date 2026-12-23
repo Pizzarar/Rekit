@@ -33,7 +33,7 @@
       <Grid.RowDefinitions>
         <RowDefinition x:Name="BenchRow" Height="52*" MinHeight="0" />
         <RowDefinition Height="Auto" />
-        <RowDefinition Height="48*" MinHeight="150" />
+        <RowDefinition Height="48*" MinHeight="190" />
       </Grid.RowDefinitions>
       <local:SceneView x:Name="Bench" Scene="{Binding Scene}" />
       <GridSplitter x:Name="Splitter" Grid.Row="1" />

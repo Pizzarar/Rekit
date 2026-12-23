@@ -51,15 +51,17 @@ public sealed partial class MainViewModel
         SceneCount();
     }
 
+    private static string Count(int n, string what) => $"{n} {what}{(n == 1 ? "" : "s")}";
+
     private void SceneCount()
     {
         if (Scene.Stage != Stage.Review || Scene.Trouble) return;
         Scene.ClearLog();
-        Scene.Say($"{Apps.Count(a => a.Include)} apps to reinstall");
-        if (Drivers.Count > 0) Scene.Say($"{Drivers.Count} drivers to pack");
-        Scene.Say($"{UserFolders.Count(u => u.Include && u.CanToggle)} user folders to copy");
-        Scene.Say($"{Configs.Count(c => c.Include)} settings folders to copy");
-        if (Apps.Count(a => a.NeedsConfirm && !a.Confirmed && a.Include) is > 0 and var n) Scene.Say($"{n} matches to confirm in the Apps tab");
+        Scene.Say(Count(Apps.Count(a => a.Include), "app") + " to reinstall");
+        if (Drivers.Count > 0) Scene.Say(Count(Drivers.Count, "driver") + " to pack");
+        Scene.Say(Count(UserFolders.Count(u => u.Include && u.CanToggle), "user folder") + " to copy");
+        Scene.Say(Count(Configs.Count(c => c.Include), "settings folder") + " to copy");
+        if (Apps.Count(a => a.NeedsConfirm && !a.Confirmed && a.Include) is > 0 and var n) Scene.Say($"{n} to confirm in the Apps tab");
         Scene.Say("Then press Save bundle");
     }
 
@@ -67,7 +69,7 @@ public sealed partial class MainViewModel
     {
         var list = new List<SceneItem>();
         _toggles.Clear();
-        if (Drivers.Count > 0) list.Add(new SceneItem("drivers", $"{Drivers.Count} drivers", Crew.Drivers, Icons.Net));
+        if (Drivers.Count > 0) list.Add(new SceneItem("drivers", Count(Drivers.Count, "driver"), Crew.Drivers, Icons.Net));
 
         var n = 0;
         // Things Windows brings along itself were never up for choice, so only what is ticked or unused shows up.

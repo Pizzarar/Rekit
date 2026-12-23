@@ -133,14 +133,18 @@ public static class ScenePainter
         c.Pop();
     }
 
+    /// <summary>Text never gets smaller than 11 pixels, however small the picture is.</summary>
+    private static double Readable(SceneModel m, double size) => Math.Max(size, 11 / .92 / m.Zoom);
+
     private static void Tag(ICanvas c, SceneModel m, double x, double y, string text, Ink fill)
     {
         if (text.Length > 60) text = text[..57] + "...";
-        var w = c.Measure(text, Face.Label, 13) + 14;
+        var size = Readable(m, 13);
+        var w = c.Measure(text, Face.Label, size) + 14;
         x = Math.Clamp(x, w / 2 + 4, Math.Max(w / 2 + 4, m.Width - w / 2 - 4));
         y = Math.Max(14, y);
-        c.Box(fill, x - w / 2, y - 11, w, 22, 4);
-        c.Text(text, Face.Label, 13, "#ffffff", x, y, Side.Center);
+        c.Box(fill, x - w / 2, y - size * .85, w, size * 1.7, 4);
+        c.Text(text, Face.Label, size, "#ffffff", x, y, Side.Center);
     }
 
     private static void OnDesk(ICanvas c, SceneModel m, SceneItem i)
@@ -162,7 +166,7 @@ public static class ScenePainter
                 break;
             case Spot.YourJob: Tag(c, m, i.X, i.Y - 54 - up, "your job", "#7a4bc0"); break;
             case Spot.Waiting: Tag(c, m, i.X, i.Y - 54 - up, "waiting", "#8a5a00"); break;
-            default: if (!i.On) Tag(c, m, i.X, i.Y - 18, "stays", "#4b545c"); break;
+            default: if (!i.On) Tag(c, m, i.X, i.Y - 6, "stays", "#4b545c"); break;
         }
     }
 
@@ -267,7 +271,7 @@ public static class ScenePainter
         c.Pop();
         c.Box("#0b0f12", g.X + 6, g.Bottom - 26, g.W - 12, 20, 4);
         c.Oval(!on ? "#cfeaf5" : m.PcLabelBad ? "#ff7a66" : Green, g.X + 18, g.Bottom - 16, 4, 4);
-        c.Text(on ? m.PcLabel : "Restarting", Face.Heading, 13, !on ? "#cfeaf5" : m.PcLabelBad ? "#ff7a66" : Green, g.X + 29, g.Bottom - 16, Side.Left, g.W - 48);
+        c.Text(on ? m.PcLabel : "Restarting", Face.Heading, Math.Min(13, g.W / 10), !on ? "#cfeaf5" : m.PcLabelBad ? "#ff7a66" : Green, g.X + 29, g.Bottom - 16, Side.Left, g.W - 38);
 
         // front fans and power button
         var fx = p.Right - 26 * m.U;
@@ -320,13 +324,15 @@ public static class ScenePainter
             c.Box(Orange, s.X + 16 + (bw + 90) * (m.Time * .5 % 1) - 90, by, 90, 6);
             c.Pop();
         }
-        var rows = (int)((s.H - 70) / 19);
+        var size = Readable(m, 13);
+        var line = size * 1.46;
+        var rows = Math.Max(0, (int)((s.H - 64) / line));
         var log = m.Log.Skip(Math.Max(0, m.Log.Count - rows)).ToList();
         for (var i = 0; i < log.Count; i++)
         {
-            var y = s.Y + 74 + i * 19;
-            c.Text(log[i].Text, Face.Mono, 13, i == log.Count - 1 ? "#ffffff" : "#a9b4bb", s.X + 16, y, Side.Left, bw - (log[i].Ok is null ? 0 : 60));
-            if (log[i].Ok is { } ok) c.Text(ok ? "ok" : "failed", Face.Mono, 13, ok ? Green : "#ff7a66", s.Right - 16, y, Side.Right);
+            var y = s.Y + 66 + line * (i + .5);
+            c.Text(log[i].Text, Face.Mono, size, i == log.Count - 1 ? "#ffffff" : "#a9b4bb", s.X + 16, y, Side.Left, bw - (log[i].Ok is null ? 0 : size * 4.4));
+            if (log[i].Ok is { } ok) c.Text(ok ? "ok" : "failed", Face.Mono, size, ok ? Green : "#ff7a66", s.Right - 16, y, Side.Right);
         }
         c.Pop();
     }

@@ -27,6 +27,9 @@ public static class Program
         System.Diagnostics.PresentationTraceSources.Refresh();
         System.Diagnostics.PresentationTraceSources.DataBindingSource.Switch.Level = System.Diagnostics.SourceLevels.Warning;
         System.Diagnostics.PresentationTraceSources.DataBindingSource.Listeners.Add(new Listener());
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => File.WriteAllText(Path.Combine(_out, "notes.txt"), "CRASH unhandled " + e.ExceptionObject);
+        File.WriteAllText(Path.Combine(_out, "notes.txt"), "CRASH ended early");
+        SceneView.AlwaysMove = true;
         try
         {
             var app = new Rekit.App.App();
@@ -175,7 +178,8 @@ public static class Program
         {
             var s = new StepState { Id = steps[i].Id, Title = steps[i].Title, Phase = steps[i].Phase, Status = StepStatus.Running };
             rv.OnStep(s);
-            Wait(i == 6 ? 4 : .6);
+            Wait(i == 6 ? 4 : i == 7 ? 2 : .6);
+            if (i == 13) Shot(r, theme + "-7b-folders");
             if (i == 6) Shot(r, theme + "-7-restoring");
             var end = steps[i].Title.Contains("VLC") ? StepStatus.Failed : steps[i].Title.Contains("Firefox") ? StepStatus.NeedsUser : StepStatus.Done;
             rv.OnStep(new StepState { Id = s.Id, Title = s.Title, Phase = s.Phase, Status = end, Message = end == StepStatus.Failed ? "winget said no (0x8A150011). Try the link." : "Installed.", Link = end == StepStatus.Failed ? "https://example.com" : null });
@@ -183,6 +187,7 @@ public static class Program
         Wait(3);
         Shot(r, theme + "-8-failed");
         foreach (var x in steps.Where(x => x.Code != StepStatus.Done)) rv.OnStep(new StepState { Id = x.Id, Title = x.Title, Phase = x.Phase, Status = StepStatus.Done, Message = "Installed." });
+        Wait(.5);
         rv.DemoFinished();
         Wait(3);
         Shot(r, theme + "-9-done");

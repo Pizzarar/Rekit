@@ -21,6 +21,9 @@ public sealed class SceneView : FrameworkElement
     /// <summary>A module was clicked.</summary>
     public event Action<SceneItem>? ModuleClicked;
 
+    /// <summary>For the CI picture tool: its machine has animations switched off.</summary>
+    internal static bool AlwaysMove { get; set; }
+
     private readonly DrawingVisual _back = new(), _front = new();
     private readonly WpfCanvas _backCanvas = new(), _frontCanvas = new();
     private readonly DispatcherTimer _timer = new(DispatcherPriority.Input);
@@ -87,7 +90,7 @@ public sealed class SceneView : FrameworkElement
     private void Step()
     {
         if (Scene is null) return;
-        Scene.Still = !SystemParameters.ClientAreaAnimation;
+        Scene.Still = !SystemParameters.ClientAreaAnimation && !AlwaysMove;
         var software = RenderCapability.Tier >> 16 == 0;
         var fps = Scene.Still ? 3 : _window is { IsActive: false } ? 10 : software ? 12 : 30;
         _timer.Interval = TimeSpan.FromMilliseconds(1000.0 / fps);

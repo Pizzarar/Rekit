@@ -42,7 +42,9 @@ jobs:
         run: |
           Get-Process msedge, firefox, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
           $p = Start-Process shots-bin\Rekit.Shots.exe 'ui\real', 'real', 'D:\UiBundle' -PassThru -Wait
-          Get-Content ui\real\notes.txt; exit $p.ExitCode
+          "exit $($p.ExitCode)"; Get-Content ui\real\notes.txt
+          if ($p.ExitCode) { Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object { $_.ProviderName -match 'Runtime|Error' } | Select-Object -First 3 | ForEach-Object { $_.Message.Substring(0, [Math]::Min(3000, $_.Message.Length)) } }
+          exit $p.ExitCode
       - name: Push the pictures to the ci-results branch
         if: always()
         shell: bash
