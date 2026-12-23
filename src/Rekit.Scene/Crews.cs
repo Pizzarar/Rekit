@@ -26,6 +26,7 @@ public static class Crews
     public static void Draw(ICanvas c, Crew crew, double x, double y, double scale, Pose o)
     {
         var col = Looks.CrewColor(crew);
+        if (o.Night && crew == Crew.You) col = "#8292a0"; // its dark grey would vanish against the wall at night
         double w = BodyW(crew), h = BodyH(crew), st = o.Walk != 0 ? Math.Sin(o.Walk) : 0, co = o.Walk != 0 ? Math.Cos(o.Walk) : 0;
         var leg = o.Asleep ? 1 : Build(crew).Leg - (o.Carry ? 0 : Math.Abs(st) * .9) + o.Longer;
         double t = -leg - h, time = o.Time + o.N;

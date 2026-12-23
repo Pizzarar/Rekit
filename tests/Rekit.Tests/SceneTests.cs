@@ -211,6 +211,7 @@ public class SceneTests
     public void The_packed_drive_gets_one_slap_on_the_lid(int w, int h, string name)
     {
         var m = Packed(w, h);
+        m.Night = name == "slap-low";
         m.Send("She's good to go!");
         var slaps = 0;
         for (var (t, was) = (0.0, false); t < 25; t += 1 / 30.0)
