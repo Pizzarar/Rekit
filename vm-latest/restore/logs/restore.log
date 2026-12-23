@@ -1,60 +1,7 @@
-17:30:53 Registered the sign-in task that resumes Rekit after a restart.
-17:30:53 [Pre-flight] Check admin rights, network and winget
-17:31:02 Updating winget (App Installer).
-17:36:42 winget v1.29.380
-17:36:42   -> Done: Admin, network and winget are ready.
-17:36:42 [Install first] Install Steam
-17:36:49   -> Done: Installed.
-17:36:49 [Install first] Install Bitwarden
-17:37:06   -> Done: Installed.
-17:37:06 [Runtimes] Install Microsoft .Net Native Runtime Package 2.2
-17:37:08   -> Skipped: Already installed.
-17:37:08 [Runtimes] Install Microsoft Visual C++ 2015 UWP Desktop Runtime Package
-17:37:09   -> Skipped: Already installed.
-17:37:09 [Runtimes] Install Microsoft Visual C++ 2015 UWP Runtime Package
-17:37:11   -> Skipped: Already installed.
-17:37:11 [Apps] Install 7-Zip 26.06 (x64 edition)
-17:37:20   -> Done: Installed.
-17:37:20 [Apps] Install App Installer
-17:37:22   -> Skipped: Already installed.
-17:37:22 [Apps] Install Copilot
-17:37:23   -> Skipped: Already installed.
-17:37:23 [Apps] Install Everything 1.4.1.1032 (x64)
-17:37:34   -> Done: Installed.
-17:37:34 [Apps] Install Microsoft Edge
-17:37:35   -> Skipped: Already installed.
-17:37:35 [Apps] Install Microsoft OneDrive
-17:37:36   -> Skipped: Already installed.
-17:37:36 [Apps] Install Microsoft Teams
-17:37:38   -> Skipped: Already installed.
-17:37:38 [Apps] Install Microsoft.EdgeWebView2Runtime
-17:37:39   -> Skipped: Already installed.
-17:37:39 [Apps] Install Microsoft.UI.Xaml.2.8
-17:37:42   -> Skipped: Already installed.
-17:37:42 [Apps] Install Notepad++ (x64)
-17:37:52   -> Done: Installed.
-17:37:52 [Apps] Install Outlook for Windows
-17:37:53   -> Skipped: Already installed.
-17:37:53 [Apps] Install Windows Terminal
-17:37:53   -> Skipped: Already installed.
-17:37:53 [Apps] Install WindowsAppRuntime.1.3
-17:37:54   -> Skipped: Already installed.
-17:37:55 [Apps] Install WindowsAppRuntime.2
-17:37:56   -> Skipped: Already installed.
-17:37:56 [Apps] Install Sysinternals Suite
-17:38:12   -> Done: Installed.
-17:38:12 [Portable apps] Put back HelloPortable
-17:38:12   -> Done: Copied to C:\Tools\HelloPortable. Pin or shortcut it yourself if you had one.
-17:38:12 [User folders] Copy back Desktop
-17:38:12   -> Done: Copied to C:\Users\rekit\Desktop.
-17:38:12 [User folders] Copy back Documents
-17:38:12   -> Done: Copied to C:\Users\rekit\Documents.
-17:38:12 [User folders] Copy back Pictures
-17:38:12   -> Done: Copied to C:\Users\rekit\Pictures.
-17:38:12 [User folders] Copy back Videos
-17:38:12   -> Done: Copied to C:\Users\rekit\Videos.
-17:38:12 [User folders] Copy back Music
-17:38:12   -> Done: Copied to C:\Users\rekit\Music.
-17:38:12 [Windows settings] Apply Windows settings
-17:38:12   -> Done: 2 setting(s) changed, 11 already matched. Power plan already Balanced. Sign out and back in to see the taskbar and Explorer ones.
-17:39:51 Registered the sign-in task that resumes Rekit after a restart.
+18:23:59 Registered the sign-in task that resumes Rekit after a restart.
+ERROR System.UnauthorizedAccessException: Access to the path is denied.
+   at System.IO.FileSystem.MoveFile(String sourceFullPath, String destFullPath, Boolean overwrite)
+   at Rekit.Engine.Windows.WindowsFileStore.WriteAllText(String path, String text)
+   at Rekit.Engine.Restore.RestoreEngine.Save()
+   at Rekit.Engine.Restore.RestoreEngine.RunAsync(RestoreRunOptions opt, CancellationToken ct)
+   at Rekit.App.ViewModels.RestoreViewModel.Run(Boolean retryFailed) in /home/runner/work/Rekit/Rekit/src/Rekit.App/ViewModels/RestoreViewModel.cs:line 150

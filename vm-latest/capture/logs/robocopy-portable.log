@@ -3,7 +3,7 @@
    ROBOCOPY     ::     Robust File Copy for Windows                              
 -------------------------------------------------------------------------------
 
-  Started : Wednesday, December 23, 2026 5:29:38 PM
+  Started : Wednesday, December 23, 2026 6:21:32 PM
    Source : C:\Tools\HelloPortable\
      Dest : D:\RekitBundle\portable\portable-helloportable\
 
@@ -21,9 +21,5 @@
    Files :         2         2         0         0         0         0
    Bytes :    64.0 k    64.0 k         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00   0:00:00
-
-
-   Speed :           32,781,000 Bytes/sec.
-   Speed :            1,875.744 MegaBytes/min.
-   Ended : Wednesday, December 23, 2026 5:29:38 PM
+   Ended : Wednesday, December 23, 2026 6:21:32 PM
 

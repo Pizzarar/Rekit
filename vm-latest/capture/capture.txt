@@ -4,15 +4,15 @@
   Reading registry uninstall keys
   Found 7 programs in the registry
   Running winget export and list
-  winget v1.29.380: 19 packages exported, 75 rows listed
+  winget v1.29.380: 19 packages exported, 76 rows listed
   Reading Store apps
   Finding game libraries
   Matching apps to winget
-  winget search 1/1: Microsoft Edge WebView2 Runtime
   Reading portable folders
   Matching recipes
+  Left out 1 component(s) that come back with their parent app
   Checking when each app was last opened
-  Last opened known for 7 of 61 apps; 0 not opened in 90 days left out
+  Last opened known for 8 of 60 apps; 0 not opened in 90 days left out
   Listing third-party drivers
   Sizing user folders
   Looking for config folders to carry over
@@ -20,11 +20,11 @@
   0 big items on C:; 0 kept out of the bundle (0 B)
   Scan finished
 
-Apps to reinstall: 21  (A winget 17, B Store 1, C recipe 0, D manual 2, E portable 1)
-Excluded: 40   To confirm: 0
+Apps to reinstall: 19  (A winget 16, B Store 1, C recipe 0, D manual 1, E portable 1)
+Excluded: 41   To confirm: 0
 Game libraries: 0   Config folders ticked: 0 of 1
 User folders to copy: Desktop 282 B, Documents 421 B, Pictures 504 B, Videos 504 B, Music 504 B
-Last opened known for 7 of 61 apps; left out as unused: none
+Last opened known for 8 of 60 apps; left out as unused: none
 
 Wrote D:\RekitBundle\manifest.json
 Wrote D:\RekitBundle\report.html
