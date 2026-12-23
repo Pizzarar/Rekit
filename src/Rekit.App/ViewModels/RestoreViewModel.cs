@@ -13,8 +13,17 @@ public sealed partial class StepRow : ObservableObject
     public string Phase { get; init; } = "";
     public string Title { get; init; } = "";
     [ObservableProperty] private string _status = "";
+    [ObservableProperty] private StepStatus _code;
     [ObservableProperty] private string? _message;
     [ObservableProperty] private string? _link;
+
+    public void Take(StepState s)
+    {
+        Code = s.Status;
+        Status = s.Status == StepStatus.Running ? "running…" : RestoreReport.Label(s.Status);
+        Message = s.Message;
+        Link = s.Link;
+    }
 }
 
 public sealed partial class RestoreViewModel : ObservableObject
@@ -61,6 +70,7 @@ public sealed partial class RestoreViewModel : ObservableObject
         if (value || !_restartScheduled) return;
         AppServices.CancelRestart();
         _restartScheduled = false;
+        SceneEnd(Ending.NeedsRestart);
         Status = "Restart cancelled. Restart Windows yourself when you're ready; Rekit carries on after you sign in.";
     }
 
@@ -73,10 +83,17 @@ public sealed partial class RestoreViewModel : ObservableObject
     private void Load()
     {
         var e = NewEngine(true, _ => { });
-        Steps.Clear();
-        foreach (var s in e.State.Steps)
-            Steps.Add(new StepRow { Id = s.Id, Phase = s.Phase, Title = s.Title, Status = RestoreReport.Label(s.Status), Message = s.Message, Link = s.Link });
+        if (Steps.Select(r => r.Id).SequenceEqual(e.State.Steps.Select(x => x.Id)))
+        {
+            foreach (var (row, s) in Steps.Zip(e.State.Steps)) row.Take(s);
+        }
+        else
+        {
+            Steps.Clear();
+            foreach (var s in e.State.Steps) { var row = new StepRow { Id = s.Id, Phase = s.Phase, Title = s.Title }; row.Take(s); Steps.Add(row); }
+        }
         UpdateCounts();
+        SceneLoad();
     }
 
     private void UpdateCounts()
@@ -85,14 +102,13 @@ public sealed partial class RestoreViewModel : ObservableObject
         Counts = $"{C("done")} done · {C("already in place")} already in place · {C("failed")} failed · {C("needs you")} need you · {C("waiting")} waiting · {C("not run yet")} to go";
     }
 
-    private void OnStep(StepState s) => Application.Current.Dispatcher.BeginInvoke(() =>
+    internal void OnStep(StepState s) => Application.Current.Dispatcher.BeginInvoke(() =>
     {
         var row = Steps.FirstOrDefault(r => r.Id == s.Id);
         if (row is null) return;
-        row.Status = s.Status == StepStatus.Running ? "running…" : RestoreReport.Label(s.Status);
-        row.Message = s.Message;
-        row.Link = s.Link;
+        row.Take(s);
         UpdateCounts();
+        SceneStep(row);
     });
 
     private void AddLog(string line) => Application.Current.Dispatcher.BeginInvoke(() =>
@@ -122,11 +138,13 @@ public sealed partial class RestoreViewModel : ObservableObject
         }
 
         Busy = true;
+        _ending = Ending.Stopped;
         _cts = new CancellationTokenSource();
         var log = AppServices.FileLog(Path.Combine(_bundle, "logs", "restore.log"), AddLog);
         try
         {
             var engine = NewEngine(false, log);
+            SceneRunning();
             engine.StepChanged += OnStep;
             Status = "Restoring. Leave this window open; if Windows restarts, Rekit opens again after you sign in.";
             var r = await Task.Run(() => engine.RunAsync(new RestoreRunOptions
@@ -139,8 +157,10 @@ public sealed partial class RestoreViewModel : ObservableObject
             {
                 _restartScheduled = true;
                 Status = "Windows restarts in one minute to finish; Rekit carries on after you sign in. Untick \"Restart by itself\" to stop it.";
+                _ending = Ending.Restarting;
                 return;
             }
+            _ending = r.RebootNeeded ? Ending.NeedsRestart : Ending.Finished;
             Status = r.RebootNeeded
                 ? "Windows needs a restart to finish. Restart now; Rekit carries on after you sign in."
                 : r.Deferred > 0
@@ -161,6 +181,7 @@ public sealed partial class RestoreViewModel : ObservableObject
         {
             Busy = false;
             Load();
+            SceneEnd(_ending);
         }
     }
 

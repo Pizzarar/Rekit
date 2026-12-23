@@ -6,6 +6,7 @@
     <Project Path="src/Rekit.Engine/Rekit.Engine.csproj" />
     <Project Path="src/Rekit.Inventory/Rekit.Inventory.csproj" />
     <Project Path="src/Rekit.Recipes/Rekit.Recipes.csproj" />
+    <Project Path="src/Rekit.Scene/Rekit.Scene.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Rekit.Tests/Rekit.Tests.csproj" />

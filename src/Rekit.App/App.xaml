@@ -4,8 +4,13 @@
              xmlns:local="clr-namespace:Rekit.App"
              ShutdownMode="OnMainWindowClose">
   <Application.Resources>
-    <local:BytesConverter x:Key="Bytes" />
-    <local:DateConverter x:Key="Date" />
-    <BooleanToVisibilityConverter x:Key="BoolVis" />
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Styles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <local:BytesConverter x:Key="Bytes" />
+      <local:DateConverter x:Key="Date" />
+      <BooleanToVisibilityConverter x:Key="BoolVis" />
+    </ResourceDictionary>
   </Application.Resources>
 </Application>

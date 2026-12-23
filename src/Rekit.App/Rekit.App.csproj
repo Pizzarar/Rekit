@@ -21,6 +21,14 @@
     <ProjectReference Include="..\Rekit.Inventory\Rekit.Inventory.csproj" />
     <ProjectReference Include="..\Rekit.Recipes\Rekit.Recipes.csproj" />
     <ProjectReference Include="..\Rekit.Engine\Rekit.Engine.csproj" />
+    <ProjectReference Include="..\Rekit.Scene\Rekit.Scene.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Chakra Petch, SIL Open Font License 1.1 (Fonts/OFL.txt travels inside the exe with it). -->
+    <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Fonts\OFL.txt" />
+    <InternalsVisibleTo Include="Rekit.Shots" />
   </ItemGroup>
 
   <!-- Rekit.com, the console front (see src/Rekit.Cli), goes next to Rekit.exe on every publish. -->
