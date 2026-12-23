@@ -1,16 +1,17 @@
-3.6 s light-1-start, frame cost 7 ms
-7.8 s light-2-review, frame cost 10 ms
-8.4 s light-3-options, frame cost 10 ms
-8.9 s light-4-tab1, frame cost 10 ms
-10.3 s light-4-tab4, frame cost 11 ms
-13.1 s light-5-small, frame cost 11 ms
-20.2 s light-5b-slap, frame cost 10 ms
-20.4 s closed
-20.5 s bundle
-20.8 s restore window
-22.5 s light-6-restore, frame cost 8 ms
-30.2 s light-7-restoring, frame cost 7 ms
-36.0 s light-7b-folders, frame cost 6 ms
-42.1 s light-8-failed, frame cost 6 ms
-45.7 s light-9-done, frame cost 4 ms
-45.8 s end
+3.9 s light-1-start, frame cost 7 ms
+8.1 s light-2-review, frame cost 10 ms
+8.7 s light-3-options, frame cost 11 ms
+9.2 s light-4-tab1, frame cost 11 ms
+10.5 s light-4-tab4, frame cost 11 ms
+12.9 s light-5-small, frame cost 11 ms
+21.2 s light-5b-slap, frame cost 9 ms
+21.4 s closed
+21.5 s bundle
+21.8 s restore window
+23.5 s light-6-restore, frame cost 7 ms
+31.3 s light-7-restoring, frame cost 6 ms
+37.0 s light-7b-folders, frame cost 6 ms
+43.1 s light-8-failed, frame cost 5 ms
+51.0 s light-8b-slap, frame cost 4 ms
+55.1 s light-9-done, frame cost 3 ms
+55.2 s end
