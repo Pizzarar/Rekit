@@ -181,7 +181,7 @@ public sealed partial class RestoreViewModel : ObservableObject
         {
             Busy = false;
             Load();
-            SceneEnd(_ending);
+            SceneFinish(_ending);
         }
     }
 

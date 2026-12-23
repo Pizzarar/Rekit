@@ -101,17 +101,12 @@ public static class ScenePainter
         if (m.Width <= 0) return;
         c.Scale(m.Zoom, m.Zoom);
         Monitor(c, m);
-        Tower(c, m);
-        if (m.Stage == Stage.Done) Lodgers(c, m);
-        if (m.SendOff is { There: true } hit)
+        Dented(c, m, true, () =>
         {
-            c.Move(0, m.Drive.Bottom + 5);
-            c.Scale(1, 1 - .045 * hit.Dent);
-            c.Move(0, -m.Drive.Bottom - 5);
-            DriveBox(c, m);
-            c.Pop(3);
-        }
-        else DriveBox(c, m);
+            Tower(c, m);
+            if (m.Stage == Stage.Done) Lodgers(c, m);
+        });
+        Dented(c, m, false, () => DriveBox(c, m));
         if (m.Stage != Stage.Done) Scaffold(c, m);
 
         var asleep = m.Stage == Stage.Restarting;
@@ -124,7 +119,7 @@ public static class ScenePainter
         }
         foreach (var b in m.Bits)
         {
-            if (m.Stage == Stage.Done && b.N % 2 == 0) continue; // half of them have moved in
+            if (m.Stage == Stage.Done && b.N % 2 == 0 && b.Crew != Crew.You) continue; // half of them have moved in
             if (b.Crew == Crew.You && m.SendOff is { There: true } bye) { draw.Add((b.Y, () => Slap(c, m, b, bye))); continue; }
             var pose = new Pose(m.Time, b.N, b.Moving ? b.Phase : 0, b.Facing, b.Job?.Carrying == true, b.Hello > 0, false, asleep, m.Night);
             draw.Add((b.Y, () => Crews.Draw(c, b.Crew, b.X, b.Y, SceneModel.BitScale, pose)));
@@ -136,7 +131,7 @@ public static class ScenePainter
 
         foreach (var p in m.Sparks) c.Box(p.Color.Fade(Math.Clamp(p.Life * 2.5, 0, 1)), p.X - p.R, p.Y - p.R, p.R * 2, p.R * 2);
 
-        if (m.SendOff is { T: > SendOff.Hit } said) Tag(c, m, m.Drive.X + m.Drive.W * .5, m.Drive.Y + 26, said.Words, "#1f7a49");
+        if (m.SendOff is { T: > SendOff.Hit } said) Tag(c, m, m.Lid(said).Box.X + m.Lid(said).Box.W * .5, m.Lid(said).Box.Y + 26, said.Words, "#1f7a49");
 
         var hidden = m.NotShown + m.Items.Count(i => SceneModel.OnDesk(i.Spot) && i.Size <= 0);
         if (hidden > 0) Tag(c, m, m.Mat.Right - 60, m.Mat.Bottom - 2, $"+{hidden} more", "#4b545c");
@@ -293,28 +288,42 @@ public static class ScenePainter
         c.Box(on ? led : "#59636b", fx - 1.2, p.Y + p.H * .12 - 9 * m.U, 2.4, 8 * m.U, 1);
     }
 
+    /// <summary>Draws the PC or the drive, squashed for a moment if it has just been slapped.</summary>
+    private static void Dented(ICanvas c, SceneModel m, bool pc, Action draw)
+    {
+        if (m.SendOff is not { There: true } s || s.Pc != pc) { draw(); return; }
+        var foot = m.Lid(s).Box.Bottom + 5;
+        c.Move(0, foot);
+        c.Scale(1, 1 - .045 * s.Dent);
+        c.Move(0, -foot);
+        draw();
+        c.Pop(3);
+    }
+
     /// <summary>The site manager on very long legs, clipboard over the lid.</summary>
     private static void Slap(ICanvas c, SceneModel m, Bit b, SendOff s)
     {
-        // The whole worker grows, the legs most of all. The boots stand in front of the drive; the body ends up level with
+        var (lid, edge, side) = m.Lid(s);
+        // The whole worker grows, the legs most of all. The boots stand beside the PC or the drive; the body ends up level with
         // its top edge, or a little lower in a flat window so the hard hat stays in the picture.
         double up = Math.Clamp(s.Reach, 0, 1.1), k = SceneModel.BitScale * (1 + .75 * up);
-        var hips = Math.Max(m.Drive.Y + 4, 44);
+        var hips = Math.Max(lid.Y + 4, 44);
         var longer = ((b.Y - hips) / k - 14) * s.Reach;
         var lean = 2 * up + 3 * s.Down - 3 * s.Raise;
-        Crews.Draw(c, Crew.You, b.X, b.Y, k, new Pose(m.Time, b.N, Hello: s.T > SendOff.Hit && s.T < SendOff.Lifted, Night: m.Night, Longer: longer, Lean: lean, Tool: false));
+        Crews.Draw(c, Crew.You, b.X, b.Y, k, new Pose(m.Time, b.N, Facing: side, Hello: s.T > SendOff.Hit && s.T < SendOff.Lifted, Night: m.Night, Longer: longer, Lean: lean, Tool: false));
 
         // The clipboard floats beside the body: upright, raised, or flat on the lid. Its near end is the hinge.
-        double sideX = b.X + (lean + 15) * k, sideY = b.Y - (longer + 15) * k;
-        double x = sideX + (m.Drive.X + 16 - sideX) * s.Down, y = sideY - 12 * s.Raise + (m.Drive.Y - 1 - sideY + 12 * s.Raise) * s.Down;
+        double sideX = b.X + side * (lean + 15) * k, sideY = b.Y - (longer + 15) * k;
+        double x = sideX + (edge + side * 16 - sideX) * s.Down, y = sideY - 12 * s.Raise + (lid.Y - 1 - sideY + 12 * s.Raise) * s.Down;
         c.Move(x, y);
+        c.Scale(side, 1);
         c.Turn(-90 - 15 * s.Raise + 90 * s.Down);
         c.Scale(k, k);
         c.Box("#7a4a22", -1, -8, 17, 8, 1.2);
         c.Box("#f3f5f2", .4, -7, 13, 6, .5);
         foreach (var line in new[] { 3.0, 6, 9 }) c.Box("#aeb7be", line, -6, .9, 4);
         c.Box("#ff6a13", 13, -5.6, 2.6, 3.2, .7);
-        c.Pop(3);
+        c.Pop(4);
     }
 
     private static void DriveBox(ICanvas c, SceneModel m)
@@ -407,7 +416,7 @@ public static class ScenePainter
     {
         for (var i = 0; i < 7; i++)
             if (m.Pc.Y > 26)
-                Crews.Draw(c, (Crew)(i % 6), m.Pc.X + m.Pc.W * (.16 + i * .11), m.Pc.Y, 1.05 * Math.Max(m.U, .72), new Pose(m.Time, i * 3 + 1, Facing: i % 2 == 0 ? -1 : 1, Hello: i is 2 or 5, Night: m.Night));
+                Crews.Draw(c, (Crew)(i % 6), m.Pc.X + m.Pc.W * (.1 + i * .095), m.Pc.Y - 13 * (m.SendOff?.Toss ?? 0), 1.05 * Math.Max(m.U, .72), new Pose(m.Time, i * 3 + 1, Facing: i % 2 == 0 ? -1 : 1, Hello: i is 2 or 5, Night: m.Night));
         var size = m.PcSlot(0).Size;
         if (size < 26) return;
         var free = Enumerable.Range(0, m.PcCols * m.PcRows).Where(i => i >= m.Items.Count || m.Items[i].Spot != Spot.InPc).Take(4);

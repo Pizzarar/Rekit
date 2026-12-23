@@ -208,7 +208,10 @@ public static class Program
         foreach (var x in steps.Where(x => x.Code != StepStatus.Done)) rv.OnStep(new StepState { Id = x.Id, Title = x.Title, Phase = x.Phase, Status = StepStatus.Done, Message = "Installed." });
         Wait(.5);
         rv.DemoFinished();
-        Wait(3);
+        if (!WaitFor(() => rv.Scene.Slapped, 30)) Notes.Add("CRASH nobody slapped the PC");
+        Wait(.3);
+        Shot(r, theme + "-8b-slap");
+        Wait(4);
         Shot(r, theme + "-9-done");
         r.Close();
     }

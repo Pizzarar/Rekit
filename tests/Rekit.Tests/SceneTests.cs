@@ -196,11 +196,11 @@ public class SceneTests
             }
     }
 
-    private static SceneModel Packed(double w = 1200, double h = 560)
+    private static SceneModel Packed(double w = 1200, double h = 560, bool pc = false)
     {
-        var m = Model(Stage.Packing, w, h);
+        var m = Model(pc ? Stage.Restoring : Stage.Packing, w, h);
         foreach (var i in m.Items) m.Finish(i.Id, Result.Placed);
-        m.GoTo(Stage.Packed);
+        m.GoTo(pc ? Stage.Done : Stage.Packed);
         return m;
     }
 
@@ -208,10 +208,13 @@ public class SceneTests
     [InlineData(1200, 560, "slap")]
     [InlineData(1008, 263, "slap-low")]
     [InlineData(1900, 620, "slap-wide")]
-    public void The_packed_drive_gets_one_slap_on_the_lid(int w, int h, string name)
+    [InlineData(1200, 560, "pc")]
+    [InlineData(1008, 263, "pc-low")]
+    [InlineData(1900, 620, "pc-wide")]
+    public void The_drive_or_the_PC_gets_one_slap_on_the_lid(int w, int h, string name)
     {
-        var m = Packed(w, h);
-        m.Night = name == "slap-low";
+        var m = Packed(w, h, name.StartsWith("pc"));
+        m.Night = name.EndsWith("low");
         m.Send("She's good to go!");
         var slaps = 0;
         for (var (t, was) = (0.0, false); t < 25; t += 1 / 30.0)

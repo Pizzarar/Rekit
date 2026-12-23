@@ -86,7 +86,15 @@ public sealed partial class RestoreViewModel
 
     /// <summary>For the CI picture tool, which plays a restore without running one.</summary>
     internal void DemoRunning() => SceneRunning();
-    internal void DemoFinished() => SceneEnd(Ending.Finished);
+    internal void DemoFinished() => SceneFinish(Ending.Finished);
+
+    /// <summary>A run has just ended, as opposed to a finished one being opened again.</summary>
+    private void SceneFinish(Ending how)
+    {
+        SceneEnd(how);
+        var yours = Steps.Count(s => s.Code == StepStatus.NeedsUser);
+        if (how == Ending.Finished) Scene.Send(yours > 0 ? $"She's back! {yours} left for you" : "She's good to go!");
+    }
 
     private void SceneEnd(Ending how)
     {
