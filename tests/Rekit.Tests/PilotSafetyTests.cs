@@ -5,6 +5,7 @@ using Rekit.Engine.Bundle;
 using Rekit.Engine.Capture;
 using Rekit.Engine.Docs;
 using Rekit.Engine.Restore;
+using Rekit.Engine.Windows;
 using Rekit.Inventory.Scanners;
 using Rekit.Tests.Fakes;
 
@@ -155,5 +156,70 @@ public class NotCopiedTests
         var text = t.Fs.ReadAllText(t.Layout.Checklist);
         Assert.Equal(shared, text.Contains("do NOT delete every partition"));
         Assert.Equal(shared, t.Manifest.Bundle!.Problems.Any(p => p.Message.Contains("same physical disk")));
+    }
+
+    [Fact]
+    public async Task A_progress_file_held_by_another_program_doesnt_stop_the_restore()
+    {
+        var t = new TestRestore().NoPriority();
+        t.App("Git.Git", "Git");
+        var writes = 0;
+        t.Fs.BeforeWrite = p => { if (p == t.Layout.State && ++writes == 2) throw new UnauthorizedAccessException("Access to the path is denied."); };
+        var engine = t.Engine();
+        await engine.RunAsync(new RestoreRunOptions());
+        Assert.True(writes > 2);
+        Assert.All(engine.State.Steps, s => Assert.True(s.IsFinal));
+        Assert.True(RestoreState.Load(t.Fs.ReadAllText(t.Layout.State)).Finished);
+    }
+
+    [Fact]
+    public async Task A_run_that_can_never_save_its_progress_stops_before_changing_anything()
+    {
+        var t = new TestRestore().NoPriority();
+        t.App("Git.Git", "Git");
+        t.Fs.BeforeWrite = p => { if (p == t.Layout.State) throw new UnauthorizedAccessException("denied"); };
+        var engine = t.Engine();
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => engine.RunAsync(new RestoreRunOptions()));
+        Assert.All(engine.State.Steps, s => Assert.Equal(0, s.Attempts));
+    }
+
+    [Fact]
+    public void Replacing_a_busy_file_waits_and_tries_again_but_not_for_other_errors()
+    {
+        int tries = 0, waited = 0;
+        Swap.Try(() => { if (++tries < 4) throw new IOException("in use", unchecked((int)0x80070020)); }, ms => waited += ms);
+        Assert.Equal(4, tries);
+        Assert.True(waited > 0);
+
+        tries = 0;
+        Assert.Throws<UnauthorizedAccessException>(() => Swap.Try(() => { tries++; throw new UnauthorizedAccessException(); }, _ => { }));
+        Assert.True(tries > 5);
+
+        tries = 0;
+        Assert.Throws<IOException>(() => Swap.Try(() => { tries++; throw new IOException("disk full", unchecked((int)0x80070070)); }, _ => { }));
+        Assert.Equal(1, tries);
+    }
+
+    /// <summary>Only Windows refuses the swap while a reader has the file open; elsewhere this just checks the write.</summary>
+    [Fact]
+    public async Task Writing_waits_for_a_reader_that_blocks_replacing_the_file()
+    {
+        var dir = Directory.CreateTempSubdirectory("rekit-swap");
+        try
+        {
+            var f = Path.Combine(dir.FullName, "state.json");
+            var store = new WindowsFileStore();
+            store.WriteAllText(f, "old");
+            var reader = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite); // no Delete: how Get-Content opens it
+            if (OperatingSystem.IsWindows())
+                Assert.ThrowsAny<UnauthorizedAccessException>(() => { File.WriteAllText(f + ".x", "x"); File.Move(f + ".x", f, true); });
+            var write = Task.Run(() => store.WriteAllText(f, "new"));
+            await Task.Delay(400);
+            if (OperatingSystem.IsWindows()) Assert.False(write.IsCompleted);
+            reader.Dispose();
+            await write;
+            Assert.Equal("new", File.ReadAllText(f));
+        }
+        finally { dir.Delete(true); }
     }
 }

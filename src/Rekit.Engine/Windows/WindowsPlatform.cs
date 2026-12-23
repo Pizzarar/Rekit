@@ -148,6 +148,6 @@ public sealed partial class WindowsPlatform : IPlatform
             await using var fs = File.Create(tmp);
             await src.CopyToAsync(fs, ct);
         }
-        File.Move(tmp, dest, overwrite: true);
+        Swap.Move(tmp, dest);
     }
 }

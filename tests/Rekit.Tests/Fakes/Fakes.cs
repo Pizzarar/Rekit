@@ -99,7 +99,14 @@ public sealed class FakeFileSystem : IFileStore
 
     public void CreateDirectory(string path) => Dir(path);
     public void WriteAllBytes(string path, byte[] data) { Bytes(path, data); Writes.Add(N(path)); }
-    public void WriteAllText(string path, string text) => WriteAllBytes(path, System.Text.Encoding.UTF8.GetBytes(text));
+    /// <summary>Throw from here to act like a file another program is holding.</summary>
+    public Action<string>? BeforeWrite { get; set; }
+
+    public void WriteAllText(string path, string text)
+    {
+        BeforeWrite?.Invoke(path);
+        WriteAllBytes(path, System.Text.Encoding.UTF8.GetBytes(text));
+    }
 
     public void CopyFile(string source, string dest, bool overwrite)
     {
