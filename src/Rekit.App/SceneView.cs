@@ -26,7 +26,10 @@ public sealed class SceneView : FrameworkElement
 
     private readonly DrawingVisual _back = new(), _front = new();
     private readonly WpfCanvas _backCanvas = new(), _frontCanvas = new();
-    private readonly DispatcherTimer _timer = new(DispatcherPriority.Input);
+    private readonly DispatcherTimer _timer = new(DispatcherPriority.Background);
+    private readonly Stopwatch _cost = new();
+    /// <summary>What one frame costs the window's thread, layout and input included.</summary>
+    internal TimeSpan FrameCost { get; private set; }
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private Window? _window;
     private int _drawnLayout = -1;
@@ -83,22 +86,32 @@ public sealed class SceneView : FrameworkElement
 
     private void Wake()
     {
-        if (IsVisible && _window is { WindowState: not WindowState.Minimized }) { _clock.Restart(); _timer.Start(); }
+        if (IsVisible && _window is { WindowState: not WindowState.Minimized }) { _clock.Restart(); _timer.Interval = TimeSpan.FromMilliseconds(30); _timer.Start(); }
         else _timer.Stop();
     }
 
     private void Step()
     {
+        _timer.Stop();
         if (Scene is null) return;
+        _cost.Restart();
         Scene.Still = !SystemParameters.ClientAreaAnimation && !AlwaysMove;
         var software = RenderCapability.Tier >> 16 == 0;
         var fps = Scene.Still ? 3 : _window is { IsActive: false } ? 10 : software ? 12 : 30;
-        _timer.Interval = TimeSpan.FromMilliseconds(1000.0 / fps);
         var dt = _clock.Elapsed.TotalSeconds;
         _clock.Restart();
         // Longer steps than the model takes at once would slow the crew down at low frame rates.
         for (dt = Math.Min(dt, .5); dt > 0; dt -= .05) Scene.Tick(Math.Min(dt, .05));
         Draw();
+        // The next frame is planned only once this one is on screen and all waiting input is handled, and it leaves the
+        // window's thread free at least two thirds of the time. On a slow PC the crew stutters; the buttons never do.
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+        {
+            FrameCost = _cost.Elapsed;
+            if (!IsVisible || _window is not { WindowState: not WindowState.Minimized }) return;
+            _timer.Interval = TimeSpan.FromMilliseconds(Math.Max(1000.0 / fps, FrameCost.TotalMilliseconds * 3));
+            _timer.Start();
+        });
     }
 
     internal void Draw()

@@ -12,7 +12,7 @@ using Rekit.Engine.Restore;
 
 namespace Rekit.Shots;
 
-/// <summary>Rekit.Shots &lt;out folder&gt; [demo | real &lt;bundle folder&gt;]</summary>
+/// <summary>Rekit.Shots &lt;out folder&gt; light | dark | real &lt;bundle folder&gt;</summary>
 public static class Program
 {
     private static string _out = "";
@@ -34,13 +34,16 @@ public static class Program
         {
             var app = new Rekit.App.App();
             app.InitializeComponent();
+            // As in a real click: work that finishes on another thread reports back on the window's thread.
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(app.Dispatcher));
             app.ShutdownMode = ShutdownMode.OnExplicitShutdown; // after App.xaml, which sets its own
             Wait(1); // the app opens its own window as soon as messages are pumped
             foreach (Window own in app.Windows) own.Close();
             if (args.ElementAtOrDefault(1) == "real") Real(args[2]);
-            else foreach (var dark in new[] { false, true }) { Theme.Apply(app.Resources, dark); Demo(dark ? "dark" : "light"); }
+            else { Theme.Apply(app.Resources, args[1] == "dark"); Demo(args[1]); }
         }
         catch (Exception ex) { Notes.Add("CRASH " + ex); }
+        Step("end");
         File.WriteAllLines(Path.Combine(_out, "notes.txt"), Notes.Count == 0 ? ["no problems"] : Notes.Distinct());
         Environment.Exit(Notes.Any(n => n.StartsWith("CRASH") || n.StartsWith("BINDING")) ? 1 : 0);
         return 0;
@@ -67,8 +70,12 @@ public static class Program
         return done();
     }
 
+    private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
+    private static void Step(string what) => File.AppendAllText(Path.Combine(_out, "steps.txt"), $"{Clock.Elapsed.TotalSeconds:0.0} s {what}\n");
+
     private static void Shot(Window w, string name)
     {
+        Step($"{name}, frame cost {Find<SceneView>(w)?.FrameCost.TotalMilliseconds:0} ms");
         var root = (FrameworkElement)VisualTreeHelper.GetChild(w, 0);
         var b = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         b.Render(root);
@@ -115,9 +122,9 @@ public static class Program
         return r;
     }
 
-    private static string DemoBundle()
+    private static string DemoBundle(string theme)
     {
-        var dir = Path.Combine(Path.GetTempPath(), "RekitBundle");
+        var dir = Path.Combine(Path.GetTempPath(), "rekit-" + theme, "RekitBundle");
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
         Directory.CreateDirectory(dir);
         var s = DemoScan();
@@ -165,8 +172,11 @@ public static class Program
         Wait(1);
         Shot(w, theme + "-5-small");
         w.Close();
-
-        var r = new RestoreWindow(DemoBundle(), autoStart: false);
+        Step("closed");
+        var bundle = DemoBundle(theme);
+        Step("bundle");
+        var r = new RestoreWindow(bundle, autoStart: false);
+        Step("restore window");
         r.Width = 1200; r.Height = 900;
         r.Show();
         Wait(1.5);

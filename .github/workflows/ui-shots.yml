@@ -29,22 +29,21 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: dotnet build tools/Rekit.Shots -c Release -o shots-bin
-      - name: Made-up data
-        timeout-minutes: 6
-        shell: pwsh
-        run: |
-          $p = Start-Process shots-bin\Rekit.Shots.exe 'ui\demo' -PassThru -Wait
-          Get-Content ui\demo\notes.txt; exit $p.ExitCode
-      - name: Real scan and build through the window
-        if: success() || failure()
-        timeout-minutes: 17
+      - name: Take the pictures (made-up data in light and dark, and a real scan and build)
+        timeout-minutes: 18
         shell: pwsh
         run: |
           Get-Process msedge, firefox, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
-          $p = Start-Process shots-bin\Rekit.Shots.exe 'ui\real', 'real', 'D:\UiBundle' -PassThru -Wait
-          "exit $($p.ExitCode)"; Get-Content ui\real\notes.txt
-          if ($p.ExitCode) { Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object { $_.ProviderName -match 'Runtime|Error' } | Select-Object -First 3 | ForEach-Object { $_.Message.Substring(0, [Math]::Min(3000, $_.Message.Length)) } }
-          exit $p.ExitCode
+          $runs = @{ light = 240; dark = 240; real = 900 }
+          $p = @{}
+          foreach ($n in $runs.Keys) { $p[$n] = Start-Process shots-bin\Rekit.Shots.exe "ui\$n $n D:\UiBundle" -PassThru; $null = $p[$n].Handle }
+          $bad = 0
+          foreach ($n in 'light', 'dark', 'real') {
+            $done = $p[$n].WaitForExit($runs[$n] * 1000)
+            if (-not $done) { $p[$n].Kill(); "${n}: HUNG"; $bad++ } else { "${n}: exit $($p[$n].ExitCode)"; if ($p[$n].ExitCode) { $bad++ } }
+            Get-Content "ui\$n\steps.txt", "ui\$n\notes.txt" -ErrorAction Continue
+          }
+          exit $bad
       - name: Push the pictures to the ci-results branch
         if: always()
         shell: bash
